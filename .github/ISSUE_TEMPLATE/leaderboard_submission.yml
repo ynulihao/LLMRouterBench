@@ -8,13 +8,12 @@ body:
         Put your **router name** in the title. Submit one version and track per Issue.
         Host the ZIP yourself and submit its download link here. Do not attach files to the Issue.
         Maintainers recompute metrics and may rerun your router before accepting it.
-  - type: dropdown
+  - type: input
     id: track
     attributes:
       label: Evaluation track
-      options:
-        - Performance–Cost
-        - Performance
+      description: Use Performance–Cost for the 13-model pool or Performance for the 20-model pool.
+      placeholder: Performance–Cost or Performance
     validations:
       required: true
   - type: input
