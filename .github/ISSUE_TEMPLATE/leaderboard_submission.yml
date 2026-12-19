@@ -1,13 +1,16 @@
-name: Leaderboard submission
-description: Request independent review of a router run using an externally hosted results package.
+name: Submit a Router
+description: Submit your router for verification and inclusion on the LLMRouterBench leaderboard.
 title: "[Leaderboard] "
 body:
   - type: markdown
     attributes:
       value: |
-        Put your **router name** in the title. Submit one version and track per Issue.
-        Host the ZIP yourself and submit its download link here. Do not attach files to the Issue.
-        Maintainers recompute metrics and may rerun your router before accepting it.
+        **We recommend using the Agent Guide to generate `submission.zip` and `issue.md` (your Issue draft).**
+        Open the guide for [Performance–Cost](https://ynulihao.github.io/LLMRouterBench/?track=cost&guide=1) or [Performance](https://ynulihao.github.io/LLMRouterBench/?track=performance&guide=1), then select **Copy for agent**.
+
+        Enter your router name in the title. Host the ZIP on GitHub Releases, Hugging Face or Zenodo, then paste its download link below. You submit this Issue yourself.
+
+        **Your results will appear on the leaderboard only after the project maintainer verifies them.** The maintainer calculates all metrics.
   - type: input
     id: track
     attributes:
@@ -22,19 +25,6 @@ body:
       label: Results package URL
       description: Direct public link to a versioned ZIP on your own GitHub Release, Hugging Face dataset, Zenodo or equivalent. Include per-query decisions and reproduction instructions.
       placeholder: https://github.com/owner/router/releases/download/v1/submission.zip
-    validations:
-      required: true
-  - type: input
-    id: artifact_sha256
-    attributes:
-      label: Archive SHA-256
-      description: Recommended. Paste the digest from the Agent's local draft so reviewers can confirm the file.
-      placeholder: 64 hexadecimal characters
-  - type: input
-    id: benchmark_ref
-    attributes:
-      label: LLMRouterBench revision
-      description: Commit or tag used for the run. Include the data revision in the ZIP README.
     validations:
       required: true
   - type: input

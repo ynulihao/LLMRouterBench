@@ -491,7 +491,7 @@ dialog::backdrop{background:#10234061;backdrop-filter:blur(3px)}
 <!-- Download: AGENT_EVAL.md -->
 <script id="agent-doc" type="text/plain"># LLMRouterBench · Agent guide
 
-Work in the submitter's router repository. Connect their actual method to LLMRouterBench, train or reuse the router, export its test decisions and write a local Issue draft for the selected track. The maintainer computes all leaderboard metrics from the official data.
+Work in the submitter's router repository. Connect their actual method to LLMRouterBench, train or reuse the router, export its test decisions and write a local Issue draft for the selected track. The project maintainer computes all metrics from the official data. Results appear on the leaderboard only after the maintainer verifies them.
 
 **Your work ends with local files. The user submits the GitHub Issue manually.** Do not create or edit an Issue, post a comment, upload artifacts or push code as part of this workflow.
 
@@ -638,52 +638,42 @@ submission.zip
 ```
 
 - Include **one** decision file with the fields from step 5. For JSON, use an array of decision objects. The example directory names are flexible.
-- Document the actual benchmark commit or tag, archive revision, selected track, model pool or subset, five seeds, split ratio, configuration IDs and parameters, training sources, embedding revision, dependencies and any deviations. Include exact commands or a precise pointer to versioned instructions for preparing data, fitting the router and exporting the decisions.
+- Document the selected track, model pool or subset, five seeds, split ratio, configuration IDs and parameters, training sources, embedding revision, dependencies and any deviations. Include exact commands or a precise pointer to versioned instructions for preparing data, fitting the router and exporting the decisions.
 - Link the exact public commit containing the router and adaptor, including the subdirectory for a monorepo. If any code needed to reproduce the run is absent from that commit, include it in the ZIP. Preserve the native structure. Link versioned checkpoints if needed.
 - Exclude credentials, `.env`, raw prompts, answers, generated caches, the benchmark archive, training data and unrelated private files. Inspect the final ZIP contents before handoff.
 
-Generate a SHA-256 for the **finished ZIP** and put it in the draft. Keep the checksum and `issue.md` **outside** the archive. For example, run this from the local output directory.
-
-```sh
-shasum -a 256 submission.zip > submission.zip.sha256
-```
-
-Use the digest of this ZIP, not the benchmark dataset digest. Recalculate if the bytes change. The digest is recommended for review. Do not invent missing provenance or a download URL.
-
-Prepare `issue.md` for the user with these fields. Leave the external URL as a placeholder until the user hosts the file.
+Keep `issue.md` **outside** the archive. Use the following fields and leave the URL as a placeholder until the user hosts the ZIP.
 
 ```text
 [Leaderboard] <router name> · <Performance or Performance–Cost>
 
 Evaluation track — <selected track>
 Results package URL — <user inserts a versioned direct download URL>
-Archive SHA-256 — <digest of submission.zip>
-LLMRouterBench revision — <actual commit or tag>
 Router and adaptor — <pinned commit URL or path inside the ZIP>
 Reproduction commands — <exact commands or README section>
 ```
 
-Return the local paths, any coverage concerns and the [GitHub Issue link](https://github.com/ynulihao/LLMRouterBench/issues/new). Do not upload the files, push code, create or edit an Issue, or attest on behalf of the user. Stop here.
+Return the local paths, any coverage concerns and the [GitHub Issue link](https://github.com/ynulihao/LLMRouterBench/issues/new?template=leaderboard_submission.yml). Do not upload the files, push code, create or edit an Issue, or attest on behalf of the user. Stop here.
 
 ## For the user · Manual submission and review
 
 1. Inspect the ZIP and draft. Manually host the ZIP on your own GitHub Release, versioned Hugging Face dataset, Zenodo or another durable host. Do not upload to the LLMRouterBench dataset or attach an archive to the Issue.
-2. Test the public download without signing in. Confirm the downloaded file matches the local SHA-256. Use the direct URL for that version.
-3. Select the track and choose **Submit via GitHub Issue** on the leaderboard. Copy the details from `issue.md`, paste the external download link, check the public content and submit manually. No self-computed metrics are required.
-4. Maintainers verify the package and test coverage, recompute scores and costs from official data, and may request evidence or rerun the router. Publication requires maintainer approval. For changes, share a new versioned URL and digest in the same Issue for fresh review.
+2. Test the public download without signing in. Use the direct URL for that version.
+3. Select the track and choose **Submit a Router** on the leaderboard. Copy the details from `issue.md`, paste the external download link, check the public content and submit manually. No self-computed metrics are required.
+4. **Your results will appear on the leaderboard only after the project maintainer verifies them.** The maintainer checks test coverage and recomputes scores and costs. For corrections, share a new versioned URL in the same Issue for review.
 </script>
 
 <!-- Download: SUBMISSION.md -->
 <script id="submit-doc" type="text/plain"># Submit a router to LLMRouterBench
 
-Submit one router version and one track per [GitHub Issue](https://github.com/ynulihao/LLMRouterBench/issues/new). The Issue records your request. The run package lives at a separate download URL. Maintainers review the evidence and recompute metrics before publishing any entry.
+Submit one router version and one track per [GitHub Issue](https://github.com/ynulihao/LLMRouterBench/issues/new?template=leaderboard_submission.yml). The Issue records your request. The run package lives at a separate download URL. **Your results will appear on the leaderboard only after the project maintainer verifies them.**
 
 ## 1. Prepare a reproducible run
 
-Use the leaderboard’s **Agent guide** to prepare these files locally. Compatible existing runs are welcome. No self-reported scores are needed.
+We recommend using the Agent Guide for [Performance–Cost](https://ynulihao.github.io/LLMRouterBench/?track=cost&guide=1) or [Performance](https://ynulihao.github.io/LLMRouterBench/?track=performance&guide=1) to prepare these files locally. Compatible existing runs are welcome. No self-reported scores are needed.
 
-- `submission.zip` contains the per-query decisions, a short README with the benchmark and data revisions, split seeds, configurations, dependencies and exact reproduction commands. Include the router and adaptor in their original layout or link the exact source commit in the README.
-- `issue.md` contains the draft title, track, code reference, benchmark revision, archive SHA-256 and reproduction instructions. Keep this file outside the ZIP.
+- `submission.zip` contains the per-query decisions, a short README with split seeds, configurations, dependencies and exact reproduction commands. Include the router and adaptor in their original layout or link the exact source commit in the README.
+- `issue.md` contains the draft title, track, results URL placeholder, code reference and reproduction instructions. Keep this file outside the ZIP.
 
 For single-choice routing, supply `decisions.csv` or `decisions.json` with `seed,dataset,index,model`. Use original IDs. Add `split` if needed to disambiguate the index and `config` when reporting several settings. For cascades, use JSON and include all calls in order, including repeats. The final answer's model must appear in those calls.
 
@@ -693,17 +683,17 @@ Both tracks use 70% training and 30% test splits for seeds 42, 999, 2024, 2025 a
 
 After checking the files, manually upload the final ZIP to your own GitHub Release, a versioned Hugging Face dataset, Zenodo or another durable host. Use a direct, public download URL for a specific version. Test the link while signed out. Do not attach the package to the Issue or upload it to the official dataset.
 
-Keep prompts, answers, credentials, training data and caches private. If you rebuild the ZIP, update the link and SHA-256 together. SHA-256 is recommended and can be generated locally with `shasum -a 256 submission.zip`.
+Keep prompts, answers, credentials, training data and caches private.
 
 ## 3. Open the Issue manually
 
-Select your track on the leaderboard and click **Submit via GitHub Issue**. Enter the router name in the title and copy the prepared fields from `issue.md`. Replace the URL placeholder with your hosted ZIP link. Review and submit using your own GitHub account.
+Select your track on the leaderboard and click **Submit a Router**. Enter the router name in the title and copy the prepared fields from `issue.md`. Replace the URL placeholder with your hosted ZIP link. Review and submit using your own GitHub account.
 
 ## 4. Maintainer review
 
-Maintainers check that the archive matches the supplied digest, verify test coverage and model IDs, and independently recompute the scores and costs from the benchmark records. They may ask for missing evidence or rerun the router in isolation. A successful checksum confirms file integrity only. Publication requires a separate maintainer decision.
+The project maintainer checks the test coverage and model IDs, independently recomputes scores and costs, and may ask for missing evidence or rerun the router before updating the leaderboard.
 
-For corrections, update the same Issue with a new versioned URL and digest. The revised package needs review again.
+For corrections, update the same Issue with a new versioned URL. The revised package needs review again.
 </script>
 
 <!-- Download: decisions.csv -->
@@ -3001,7 +2991,7 @@ function banner() {
     </div></div>`;
   $("masthead").innerHTML=`${routingArt()}<div class="wrap intro">
     <div class="intro-title"><h1>${t("LLM Routing Leaderboard","大语言模型路由排行榜")}</h1></div>
-    <div class="resources">${link(data.paper,t('Paper','论文'),'paper')}${link(dataset,t('Dataset','数据集'),'dataset')}<button data-act="cite" title="BibTeX">${icon("copy",16)}${t("Cite","引用")}</button><button data-act="guide">${icon("code",18)}${t('Agent guide','Agent 指南')}</button>
+    <div class="resources">${link(data.paper,t('Paper','论文'),'paper')}${link(dataset,t('Dataset','数据集'),'dataset')}<button data-act="cite" title="BibTeX">${icon("copy",16)}${t("Cite","引用")}</button><button data-act="guide">${icon("code",18)}${t('Agent Guide','Agent 指南')}</button>
     </div></div>`;
   $("footer").innerHTML=`<div class="wrap"><span>LLMRouterBench</span><div>
     <button data-act="metrics">${t('Metrics','指标')}</button>
@@ -3285,45 +3275,20 @@ function makeDownload(text, type) {
 const guideFile = makeDownload(guideText, "text/markdown");
 const submissionFile = makeDownload($("submit-doc").textContent, "text/markdown");
 const templateFile = makeDownload($("example-csv").textContent, "text/csv");
-// The direct Issue draft also works before the repository installs its YAML form.
 const issueTemplate = "leaderboard_submission.yml";
-let issueFormAvailable = false;
 
-function issueUrl() {
-  const track = currentTrack();
-  const params = new URLSearchParams({
-    title: `[Leaderboard] ${t("<router name>","<路由器名称>")} · ${track}`
+function issueUrl(){
+  const track=currentTrack();
+  const params=new URLSearchParams({
+    template:issueTemplate,
+    title:`[Leaderboard] ${t("<router name>","<路由器名称>")} · ${track}`,
+    track
   });
-  if (issueFormAvailable) {
-    params.set("template", issueTemplate);
-    params.set("track", track);
-  } else {
-    const instructions=t(
-      "Put the router name in the title. Host submission.zip on your own GitHub Release, Hugging Face or Zenodo. Paste the download link below. No Issue attachments or self-reported scores. Maintainers verify and may rerun before publication.",
-      "请在标题填写路由器名称。将 submission.zip 托管到自己的 GitHub Release、Hugging Face 或 Zenodo，在下方填写下载直链。请勿上传 Issue 附件，无需计算指标。维护者复核后决定是否上榜。"
-    );
-    params.set("body", [
-      `<!-- ${instructions} -->`,
-      `**Track** ${track}`,
-      "### Results package URL",
-      t("<!-- Direct URL of the versioned ZIP containing decisions and README -->","<!-- 包含逐题选模记录与复现说明的固定版本 ZIP 下载直链 -->"),
-      "### Archive SHA-256",
-      t("<!-- Recommended. Copy from issue.md. -->","<!-- 建议粘贴 issue.md 中的结果包校验值 -->"),
-      "### LLMRouterBench revision",
-      t("<!-- Commit or tag used for the run -->","<!-- 实验所用的 commit 或 tag -->"),
-      "### Router and adaptor",
-      t("<!-- Exact commit URL or code path inside the ZIP -->","<!-- 代码 commit 链接或 ZIP 内的源码路径 -->"),
-      "### Reproduction commands",
-      t("<!-- Exact commands or the README section inside the ZIP -->","<!-- 复现命令或 ZIP 内 README 中的具体章节 -->"),
-      "### Review checklist",
-      t("- [ ] All decisions are included and deviations disclosed.\n- [ ] I checked the download and removed private data and secrets.","- [ ] 已提供逐题决策并说明与标准设置的差异。\n- [ ] 已确认链接可下载并移除隐私数据和密钥。")
-    ].join("\n\n"));
-  }
   return github+"/issues/new?"+params.toString();
 }
 
 function issueEntry(style=""){
-  return link(issueUrl(),t("Submit via GitHub Issue","提交 GitHub Issue"),"issue",(style+" issue-entry").trim());
+  return link(issueUrl(),t("Submit a Router","提交路由结果"),"issue",(style+" issue-entry").trim());
 }
 
 function refreshIssueEntries(){
@@ -3331,31 +3296,15 @@ function refreshIssueEntries(){
   document.querySelectorAll("a.issue-entry").forEach(a=>{a.href=url});
 }
 
-async function detectIssueForm(){
-  if(location.protocol!=="https:" && location.protocol!=="http:")return;
-  const root=github.replace("https://github.com/","https://raw.githubusercontent.com/");
-  try{
-    const response=await fetch(root+"/main/.github/ISSUE_TEMPLATE/"+issueTemplate,{
-      credentials:"omit",referrerPolicy:"no-referrer"
-    });
-    if(response.ok && (await response.text()).includes("id: artifact_url")){
-      issueFormAvailable=true;
-      refreshIssueEntries();
-    }
-  }catch{
-    // A blocked or unavailable template still leaves a usable GitHub Issue link.
-  }
-}
-
 function agentTask(track) {
   return t(
-    `Follow AGENT_EVAL.md for the ${track} track of LLMRouterBench in this router repository. Keep the existing project layout and entry points. Integrate the adaptor, load the benchmark, train the router and export test decisions. Reuse compatible runs. Prepare submission.zip with the decisions, code or commit link, and reproduction steps. Compute the ZIP SHA-256 and create a local issue.md draft, then stop. I will submit manually using an external download URL. Do not upload files, push code or create or edit any GitHub Issue.`,
-    `请按 AGENT_EVAL.md 在当前路由器仓库完成 LLMRouterBench 的 ${track} 赛道。保留项目原有目录和运行入口，接入 adaptor，读取数据，训练路由器并导出逐题决策。优先复用已有的兼容结果。将选模记录、代码或 commit 链接、复现说明打包为 submission.zip，计算 ZIP 的 SHA-256 并生成本地 issue.md 草稿，然后停止。我会手动提交外部下载链接。不要上传文件、推送代码、创建或修改 GitHub Issue。`
+    `Follow AGENT_EVAL.md for the ${track} track of LLMRouterBench in this router repository. Keep the existing project layout and entry points. Integrate the adaptor, load the benchmark, train the router and export test decisions. Reuse compatible runs. Prepare submission.zip with the decisions, code or commit link, and reproduction steps. Write a local issue.md draft, then stop. I will submit manually using an external download URL. Do not upload files, push code or create or edit any GitHub Issue.`,
+    `请按 AGENT_EVAL.md 在当前路由器仓库完成 LLMRouterBench 的 ${track} 赛道。保留项目原有目录和运行入口，接入 adaptor，读取数据，训练路由器并导出逐题决策。优先复用已有的兼容结果。将选模记录、代码或 commit 链接、复现说明打包为 submission.zip，生成本地 issue.md 草稿，然后停止。我会手动提交外部下载链接。不要上传文件、推送代码、创建或修改 GitHub Issue。`
   );
 }
 
 function guideDialog(track){
-  modal(t("Agent guide","Agent 指南"),`<div class="guide-steps">
+  modal(t("Agent Guide","Agent 指南"),`<div class="guide-steps">
     <span class="guide-track">${track}</span>
     <p>${t("Open your router repository and give your coding agent the guide.","打开你的路由器仓库，把下面的指南交给编程 Agent。")}</p>
     <ol>
@@ -3364,9 +3313,9 @@ function guideDialog(track){
       <li><b>${t("Train and route","训练与推理")}</b>
         <span>${t("Train on five 70/30 splits and export one selection per test query. Reuse matching runs.","按五组种子分别划分 70% 训练集和 30% 测试集，导出逐题选模记录。可复用已有结果。")}</span></li>
       <li><b>${t("Prepare a local submission package","在本地准备提交材料")}</b>
-        <span>${t("The agent prepares a ZIP, its SHA-256 and an Issue draft with reproduction steps. Your source layout stays intact.","Agent 保留项目结构，打包逐题决策与复现说明，生成 SHA-256 和 Issue 草稿。")}</span></li>
+        <span>${t("The agent prepares submission.zip and an issue.md draft with reproduction steps. Your project keeps its existing layout.","Agent 会保留原项目结构，在本地生成 submission.zip 结果包和 issue.md 投稿草稿。")}</span></li>
       <li><b>${t("Host the ZIP and submit its link","托管结果包，手动提交链接")}</b>
-        <span>${t("Upload the ZIP to your own GitHub Release, Hugging Face or Zenodo. Paste its link into a GitHub Issue. Maintainers check the records and recompute scores before publication.","请将 ZIP 上传至自己的 GitHub Release、Hugging Face 或 Zenodo，在 GitHub Issue 中填写直链。维护者核验记录并复算成绩，审核通过后才会上榜。")}</span></li>
+        <span>${t("Upload the ZIP to your own GitHub Release, Hugging Face or Zenodo. Paste its link into a GitHub Issue. Your results will appear on the leaderboard only after the project maintainer verifies them.","请将 ZIP 上传至自己的 GitHub Release、Hugging Face 或 Zenodo，在 GitHub Issue 中填写直链。结果经项目维护者核验通过后才会更新到榜单。")}</span></li>
     </ol></div>
     <div class="actions guide-actions">
       <a class="bordered" href="${guideFile}" download="AGENT_EVAL.md">${icon("download")}AGENT_EVAL.md</a>
@@ -3663,7 +3612,13 @@ document.addEventListener("pointermove",e=>{
 });
 document.addEventListener("scroll",()=>$("tooltip").hidden=true,true);
 document.addEventListener("pointerleave",()=>$("tooltip").hidden=true);
-banner();render();detectIssueForm();
+banner();render();
+if(params.get("guide")==="1"){
+  guideDialog(currentTrack());
+  const url=new URL(location.href);
+  url.searchParams.delete("guide");
+  try{history.replaceState(null,"",url)}catch{}
+}
 </script>
 </body>
 </html>
