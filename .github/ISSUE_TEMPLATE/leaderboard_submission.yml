@@ -1,0 +1,66 @@
+name: Leaderboard submission
+description: Request independent review of a router run using an externally hosted results package.
+title: "[Leaderboard] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Put your **router name** in the title. Submit one version and track per Issue.
+        Host the ZIP yourself and submit its download link here. Do not attach files to the Issue.
+        Maintainers recompute metrics and may rerun your router before accepting it.
+  - type: dropdown
+    id: track
+    attributes:
+      label: Evaluation track
+      options:
+        - Performance–Cost
+        - Performance
+    validations:
+      required: true
+  - type: input
+    id: artifact_url
+    attributes:
+      label: Results package URL
+      description: Direct public link to a versioned ZIP on your own GitHub Release, Hugging Face dataset, Zenodo or equivalent. Include per-query decisions and reproduction instructions.
+      placeholder: https://github.com/owner/router/releases/download/v1/submission.zip
+    validations:
+      required: true
+  - type: input
+    id: artifact_sha256
+    attributes:
+      label: Archive SHA-256
+      description: Recommended. Paste the digest from the Agent's local draft so reviewers can confirm the file.
+      placeholder: 64 hexadecimal characters
+  - type: input
+    id: benchmark_ref
+    attributes:
+      label: LLMRouterBench revision
+      description: Commit or tag used for the run. Include the data revision in the ZIP README.
+    validations:
+      required: true
+  - type: input
+    id: code_url
+    attributes:
+      label: Router and adaptor
+      description: Link the exact source commit or enter the path to the code in the ZIP. Existing project layouts are welcome.
+      placeholder: https://github.com/owner/router/commit/…
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Reproduction commands
+      description: Paste the commands or give the README path and section containing them. Exclude credentials.
+      placeholder: README.md — Reproduce
+      render: text
+    validations:
+      required: true
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Review checklist
+      options:
+        - label: The package contains all test decisions for the reported settings and seeds. I disclosed any deviations.
+          required: true
+        - label: I checked that the download works and contains no secrets or private data.
+          required: true

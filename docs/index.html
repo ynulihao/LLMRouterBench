@@ -1,0 +1,3669 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>LLM Routing Leaderboard · LLMRouterBench</title>
+  <meta name="description" content="Explore LLMRouterBench results. Compare routing accuracy, inference cost, and per-dataset scores across 33 language models and 21 datasets.">
+  <link rel="icon" href="https://raw.githubusercontent.com/ynulihao/LLMRouterBench/811df08b1b37646064eeb8cb6acfd498bf99885a/assets/logo.png">
+  <style>
+*{box-sizing:border-box}
+:root{font-family:-apple-system,BlinkMacSystemFont,"Inter","Helvetica Neue","Segoe UI","PingFang SC",Arial,sans-serif;color:#131d30;background:white;font-size:100%;--blue:#2854dc;--line:#e0e5ed;--mid:#57657a;--light:#f6f8fb;--dark:#122038;--serif:Georgia,"Times New Roman","Songti SC",serif}
+body,h1,h2,h3,p{margin:0}
+body{font-size:1rem;line-height:1.48;-webkit-font-smoothing:antialiased}
+button,a,input,select{font:inherit;color:inherit}
+button,a{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;cursor:pointer;transition:color .14s,background-color .14s,border-color .14s}
+button{background:none;border:0;padding:0}
+button:hover,a:hover,.link,.active{color:var(--blue)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,.wide:focus-visible,circle:focus-visible{outline:3px solid #90b0ff;outline-offset:2px}
+button:disabled{opacity:.5;cursor:default}
+svg{vertical-align:middle;flex:none}
+.wrap{width:min(90%,1280px);margin-inline:auto}
+header{position:relative;z-index:2;border-bottom:1px solid var(--line);background:white}
+.top,.top-actions,nav,.intro-title,.resources,.metadata,.tracks,#tracks,#toolbar,.tools,.switch,.sh,footer .wrap,footer .wrap>div,.heading,.actions,.details-name,.legend,.legend>span,.range,.flex-line{display:flex;align-items:center}
+.top{height:70px;gap:clamp(38px,5vw,88px);font-size:.91rem;font-weight:500}
+.brand{font-weight:710;letter-spacing:-.8px;font-size:1.23rem;color:#102337;gap:10px}
+.lr{display:flex;width:46px;height:46px;flex:none}
+.lr img{width:100%;height:100%;object-fit:contain}
+nav{height:100%;gap:32px;color:#4e586a}
+nav button{height:100%;position:relative}
+nav .on{color:var(--blue);font-weight:600}
+nav .on:after{content:"";height:3px;position:absolute;left:0;right:0;bottom:-1px;background:var(--blue);border-radius:4px 4px 0 0}
+.push{margin-left:auto}
+.top-actions{gap:24px}
+.language{font-size:.84rem;gap:5px}
+.git .ico{width:19px;height:19px}
+.primary,.bordered{display:inline-flex;min-height:38px;padding:7px 15px;border:1px solid var(--line);border-radius:8px;font-weight:550;font-size:.88rem;white-space:nowrap;box-shadow:0 1px 2px #15295308}
+.primary{background:var(--blue);border-color:var(--blue);color:white}
+.primary:hover{background:#1843cb;color:white}
+.bordered:hover{background:var(--light);border-color:#cdd6e5}
+.mobile{display:none}
+#masthead{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(104deg,#f5f8fd 25%,#edf3ff 80%,#edfafb);border-bottom:1px solid #e0e7f4}
+.intro{padding-block:39px 37px}
+.art{position:absolute;right:0;top:0;width:47%;height:100%;pointer-events:none;z-index:-1;background:radial-gradient(#6586bc35 .8px,transparent 1px) 0 0/15px 15px;mask-image:linear-gradient(90deg,transparent,#000 27%,#000 88%,#0007)}
+.art svg{width:100%;height:100%}
+.intro-title{gap:19px;flex-wrap:wrap}
+h1,h2{font-family:var(--serif);font-weight:500;line-height:1.13;letter-spacing:-.038em;color:#101d32}
+h1{font-size:clamp(2.55rem,3.48vw,3.55rem)}
+:lang(zh-Hans) h1,:lang(zh-Hans) h2{font-weight:650;letter-spacing:-.02em}
+.resources{margin-top:18px;gap:22px;font-size:.9rem;font-weight:550;color:#263852}
+.resources .ico{color:#45608c}
+.resources a:hover .ico,.resources button:hover .ico{color:inherit}
+h2{font-size:2rem}
+#tracks{border-bottom:1px solid var(--line);justify-content:space-between;gap:12px;padding-top:10px}
+.tracks{gap:30px}
+.tracks button{position:relative;min-height:60px;gap:10px;font-size:1.02rem;color:#59677d;font-weight:550}
+.tracks button:hover,.tracks [aria-pressed=true]{color:var(--blue)}
+.tracks [aria-pressed=true]:after{content:"";position:absolute;bottom:-1px;left:0;right:0;height:3px;background:var(--blue);border-radius:3px 3px 0 0}
+.metadata{color:#5d6b82;gap:12px;font-size:.875rem}
+.metadata i{width:3px;height:3px;background:#8391a5;border-radius:100%}
+#toolbar{justify-content:space-between;gap:14px;padding:22px 0 18px}
+.switch{background:#f0f3f7;padding:4px;gap:3px;border-radius:9px}
+.switch button{font-weight:500;font-size:.875rem;line-height:1.3;min-height:32px;border-radius:6px;padding:6px 15px;color:var(--mid);white-space:nowrap}
+.switch button:hover{color:#0d1e39;background:#e7ecf4}
+.switch button span{font-size:.79rem;color:#607087;font-variant-numeric:tabular-nums}
+.switch button[aria-pressed=true]{font-weight:600;color:#162239;background:white;box-shadow:0 1px 3px #1d2f5620,0 0 0 1px #1d2f560b}
+.switch button[aria-pressed=true] span{color:var(--blue)}
+.tools{gap:10px}
+.search{display:flex;align-items:center;gap:9px;border:1px solid #d9e0eb;border-radius:8px;padding-inline:12px;color:#808b9d;min-height:38px;background:white}
+.search:focus-within{border-color:#80a1ed;box-shadow:0 0 0 3px #2552d012}
+.search input{padding:0;outline:none;border:0;font-size:.89rem;background:transparent;color:var(--dark);width:clamp(130px,14vw,220px)}
+.search input::placeholder{color:#758098}
+#rankings,.grid-box,.chart-area,.subtable{border:1px solid #dbe1eb;border-radius:12px;overflow:hidden}
+.wide{overflow-x:auto;scrollbar-width:thin;scrollbar-color:#c9d2e1 transparent}
+table{border-collapse:separate;border-spacing:0;width:100%;font-variant-numeric:tabular-nums;font-size:.94rem;white-space:nowrap;text-align:left}
+th{font-weight:550;font-size:.86rem;color:#4c5970;background:#f5f7fb;white-space:nowrap}
+th,td{padding:0 12px}
+thead th{height:46px;border-bottom:1px solid var(--line)}
+tbody td,tbody th{height:62px;border-bottom:1px solid #e7ebf2;background:white}
+tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
+.rank tr[data-row]{cursor:pointer}
+.rank tbody tr:hover td,.rank tr.picked td{background:#f5f8ff}
+.rank .sort{gap:4px;vertical-align:middle}
+.sort:not(.active)>.ico,.pick .ico,.end .ico{color:#97a3b6}
+.flip{transform:rotate(180deg);display:inline-flex}
+.pick{width:44px;text-align:center;padding:0 8px 0 18px}
+input[type=checkbox]{width:16px;height:16px;cursor:pointer;appearance:none;border-radius:4px;border:1.4px solid #bdc8d8;margin:0;display:inline-grid;vertical-align:middle;place-content:center;background:white}
+input[type=checkbox]:hover{border-color:var(--blue)}
+input[type=checkbox]:checked{background:var(--blue);border-color:var(--blue)}
+input[type=checkbox]:checked:before{content:"";width:8px;height:4px;transform:translateY(-1px) rotate(-45deg);border:solid white;border-width:0 0 2px 2px}
+.end{width:40px;padding:0 16px 0 6px}
+.m-rank{width:5%;text-align:center;font-size:.89rem;color:var(--mid)}
+.m-name{padding-left:25px;width:21%}
+.rank td.m-name{padding-left:24px}
+.m-avg{width:21%}
+.m-profile{width:15%;text-align:center}
+.entity,.details-name{gap:12px}
+.entity b{font-size:.956rem;font-weight:600;letter-spacing:-.015em}
+.entity small{font-size:.768rem;background:#f2f4fa;color:#445372;padding:2px 6px;border-radius:4px}
+sup{color:#6a768b;font-size:.76em;margin-left:3px}
+.mark{display:inline-flex;align-items:center;justify-content:center;border-radius:8px;color:var(--ink);width:32px;height:32px;flex-shrink:0;font-size:.875rem;font-weight:650;background:color-mix(in srgb,var(--ink) 9%,white)}
+.av,.rail{display:flex;align-items:center}
+.av{gap:14px}
+.av strong{font-weight:630;min-width:55px}
+.rail{width:clamp(72px,7.2vw,124px);height:7px;border-radius:10px;background:#edf0f5;overflow:hidden}
+.rail i{height:100%;border-radius:10px;background:var(--ink)}
+.positive{color:#008062}
+.negative{color:#c34052}
+.profile{display:flex;justify-content:center;align-items:flex-end;gap:3px;height:31px;margin-inline:auto;width:max-content}
+.profile span{height:100%;width:5px;display:flex;align-items:flex-end}
+.profile span:after{content:"";display:block;width:100%;height:var(--h);border-radius:1.5px 1.5px 0 0;background:color-mix(in srgb,var(--ink) 78%,white)}
+.profile span:hover:after{background:var(--ink)}
+.profile span.missing:after{height:1px;background:#8b93a3}
+.rank.with-cost .m-name{width:21%;padding-left:14px}
+.rank.with-cost .m-avg{width:auto}
+.rank.with-cost .rail{display:none}
+.rank.with-cost .m-profile{width:auto}
+.rank.with-cost td,.rank.with-cost th{padding-inline:10px}
+.rank.with-cost .pick{padding-left:17px}
+.rank.with-cost .m-rank{width:3%}
+.rank.with-cost .entity{gap:8px}
+.empty{padding:44px;text-align:center;color:var(--mid)}
+#matrix,.sh,#explore:not(:empty){margin-top:44px}
+#matrix:empty{display:none}
+.sh{margin:0 0 19px;justify-content:space-between;gap:20px}
+.sh p,.descr{font-size:.92rem;color:var(--mid);margin-top:8px}
+.grid td,.grid th{text-align:center;font-size:.81rem;padding:0 8px;height:41px}
+.grid .category{color:var(--col);background:color-mix(in srgb,var(--col) 6%,white);font-weight:600;border-bottom-color:color-mix(in srgb,var(--col) 24%,white)}
+.grid .identity{position:sticky;left:0;z-index:1;text-align:left;min-width:151px;padding:0 17px;box-shadow:1px 0 0 #e0e5ed;font-size:.875rem}
+.grid tbody th{color:#182844}
+.grid tbody td{background:rgba(61,112,237,var(--a));border-bottom:1px solid #fff;border-right:1px solid #fff}
+.grid td:hover{box-shadow:inset 0 0 0 1px var(--blue)}
+.grid thead tr:nth-child(2) th{background:white}
+.grid th button{height:100%}
+footer{margin-top:60px;border-top:1px solid var(--line);color:var(--mid);font-size:.855rem}
+footer .wrap{justify-content:space-between;gap:14px;padding:26px 0 40px;flex-wrap:wrap}
+footer .wrap>div{gap:21px}
+footer em{margin-inline:6px}
+[hidden]{display:none!important}
+#tooltip,#status:not(:empty){color:white;background:#162640;font-size:.84rem;position:fixed;box-shadow:0 3px 15px #16325220;padding:7px 11px;border-radius:6px;line-height:1.5;pointer-events:none;z-index:100;max-width:min(280px,90vw)}
+#status:not(:empty){left:50%;bottom:32px;transform:translateX(-50%)}
+.muted{color:#6b778b}
+
+/* Cost explorer */
+.chart-area{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,29%)}
+.ref-toggle{display:inline-flex;align-items:center;gap:9px;padding:8px 12px;cursor:pointer;flex:none;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:.89rem;font-weight:550;color:#40506a;user-select:none}
+.ref-toggle:hover,.ref-toggle:has(input:checked){background:#f3f7ff;border-color:#c6d6fd;color:var(--blue)}
+.chart-left{padding:24px 28px;min-width:0}
+.legend{flex-wrap:wrap;gap:9px 15px;font-size:.813rem;color:#3d4e65}
+.legend>span{gap:6px}
+.legend i{border-radius:50%;display:inline-block;width:9px;height:9px;background:var(--ink)}
+#plot{margin:18px 0 12px;overflow-x:auto}
+#plot svg{min-width:480px;display:block;width:100%;font:13px -apple-system,BlinkMacSystemFont,Arial,sans-serif;fill:#59687d}
+#plot [data-act="point"]{cursor:pointer}
+#plot .plot-ref text{font-size:14px;font-weight:600;stroke:white;stroke-width:4px;paint-order:stroke;stroke-linejoin:round}
+#plot .plot-ref:is(.chosen,:hover,:focus-visible){opacity:1}
+#plot .plot-ref:is(.chosen,:hover,:focus-visible) .diamond{fill:currentColor;stroke:#152d4f}
+#plot .plot-ref:focus-visible{outline:2px solid #92afff;outline-offset:3px}
+#plot circle.chosen,#plot circle:hover{stroke:#162c55;stroke-width:1.7;opacity:1}
+#point{min-height:24px;text-align:center;color:#3158aa;font-size:.89rem;font-weight:600}
+.budget{background:#f6f9fe;border-left:1px solid var(--line);padding:30px 24px}
+.budget label{font-size:1rem;display:flex;align-items:center;justify-content:space-between;font-weight:600}
+.budget label span{font-weight:500;font-size:.84rem;color:var(--mid)}
+.range{gap:5px;margin:16px 0 10px;padding:5px 12px;border-radius:8px;border:1px solid #d7dfeb;background:white;font-size:1.3rem}
+.range input{width:100%;border:none;font-weight:570;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--blue);margin:6px 0;cursor:pointer}
+.flex-line{justify-content:space-between;gap:12px}
+.small{font-size:.86rem}
+#recommend{padding-top:21px;margin-top:20px;border-top:1px solid #d8e1ed}
+#recommend .details-name{margin-top:14px;font-weight:600;gap:9px}
+#recommend p,#recommend .sub{font-size:.9rem;color:var(--mid)}
+#recommend p{margin:6px 0 19px}
+#recommend .flex-line{margin-top:8px;font-size:.91rem}
+#recommend b{font-size:1.03rem;font-weight:600;font-variant-numeric:tabular-nums}
+/* Detail, comparison and source dialogs */
+body:has(dialog[open]){overflow:hidden}
+dialog{padding:0;border:0;color:inherit;border-radius:16px;box-shadow:0 18px 65px #051a4033;width:min(620px,95vw);max-height:88dvh;overscroll-behavior:contain}
+dialog.large{width:min(1050px,95vw)}
+dialog::backdrop{background:#10234061;backdrop-filter:blur(3px)}
+.heading{justify-content:space-between;gap:15px;padding:20px 26px;background:white;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:2}
+.heading h2{font-size:1.67rem}
+.heading .details-name{font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif;font-weight:600;font-size:1.24rem;letter-spacing:-.02em}
+.x{width:32px;height:32px;border-radius:8px;background:#f2f5f9}
+.inner{padding:22px 26px}
+.prose{color:#465771;font-size:1rem;line-height:1.6}
+.prose p+p,.prose li+li{margin-top:10px}
+.prose h3{font-size:1.01rem;margin:20px 0 8px;color:var(--dark)}
+.prose ol{padding-left:23px}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.actions{justify-content:end;margin-top:20px}
+.actions .muted{margin-right:auto}
+.choose{position:relative;display:flex;align-items:center;gap:10px;font-size:.92rem;color:var(--mid)}
+.choose select{border-radius:7px;background:white;border:1px solid var(--line);padding:9px 30px 9px 12px;appearance:none;min-width:0;flex:1;color:var(--dark);cursor:pointer}
+.choose svg{position:absolute;right:10px;pointer-events:none}
+.choose+p{margin-top:10px}
+.facts{display:flex;gap:12px 24px;flex-wrap:wrap}
+.inner>p+.facts,.facts+p{margin-top:16px}
+.facts span{display:block;font-size:.83rem;color:var(--mid)}
+.facts strong{font-size:1.17rem;display:block;font-weight:600}
+.subtable{margin:19px auto 12px}
+.subtable th,.subtable td{height:40px;font-size:.89rem;padding-inline:15px}
+.subtable .av span{min-width:58px}
+.subtable .rail{width:72px}
+.comparison th,.comparison td{height:37px;text-align:center;padding-inline:11px}
+.comparison th:first-child{position:sticky;left:0;text-align:left;box-shadow:1px 0 0 var(--line);z-index:1}
+.comparison .choose{margin-block:9px;font-size:.86rem}
+.comparison .choose select{width:100%;min-width:164px}
+.winner{color:#06735d;background:#ebf9f5;font-weight:600}
+.nav-menu{display:grid}
+.nav-menu>*{padding:12px;justify-content:start;gap:15px}
+.selected{position:fixed;z-index:4;bottom:22px;left:50%;transform:translateX(-50%);background:#14223a;box-shadow:0 8px 32px #1328492b;border-radius:13px;display:flex;align-items:center;padding:10px 10px 10px 20px;color:white;gap:24px;white-space:nowrap;font-size:.89rem}
+.selected button:not(.primary){color:#d6e1fa}
+.selected button:hover:not(.primary){color:white}
+@media(max-width:1150px){
+  .wrap{width:93%}
+  .top{gap:35px}
+  nav{gap:22px}
+  .top-actions{gap:17px}
+  .art{width:44%}
+  .rank.with-cost .m-profile{display:none}
+  .rank .m-name{padding-left:14px}
+  .rank td.m-name{padding-left:13px}
+  .rank.with-cost .entity small{display:none}
+  .m-avg{width:auto}
+}
+@media(max-width:960px){
+  .top{gap:23px;height:64px}
+  .top-actions{gap:15px}
+  .git span{display:none}
+  nav{gap:18px}
+  .brand{font-size:1.12rem}
+  .art{width:42%;mask-image:linear-gradient(to right,transparent 0%,#000 56%)}
+  .rank .rail{display:none}
+  .rank .m-profile{display:none}
+  .m-avg{width:auto}
+  .m-name{width:auto}
+  #toolbar{flex-wrap:wrap}
+  .switch button{padding:6px 10px}
+  .chart-left{padding:18px}
+  .intro-title{gap:14px}
+  .rank.with-cost td,.rank.with-cost th{padding-inline:7px}
+}
+@media(max-width:840px){
+  .wrap{width:92%}
+  nav{display:none}
+  .mobile{display:inline-flex}
+  .rank th,.rank td{padding-inline:9px}
+  .top{gap:14px}
+  .metadata{font-size:.8rem;gap:7px}
+  .tracks{gap:18px}
+  .tracks button{font-size:.93rem}
+  .chart-area{display:block}
+  .budget{border-left:none;border-top:1px solid var(--line);padding:23px}
+  .art{opacity:.62;width:36%}
+  .intro{padding-block:28px}
+  h1{font-size:2.34rem}
+  .rank.with-cost .m-total,.rank.with-cost .m-paretoDist{display:none}
+}
+@media(max-width:710px){
+  .top-actions .git,.top-actions .primary{display:none}
+  .brand{font-size:1.07rem}
+  .top{height:59px}
+  h1{font-size:clamp(1.7rem,6.9vw,2.2rem)}
+  .intro-title{flex-direction:column-reverse;align-items:start;gap:10px}
+  .intro{padding-block:22px}
+  .art{top:0;height:72px;width:53%;opacity:.78;mask-image:linear-gradient(90deg,transparent,#000 65%);clip-path:polygon(0 0,100% 0,100% 90%,0 55%)}
+  .resources{margin-top:14px;font-size:.84rem;gap:17px}
+  .resources>*{gap:5px}
+  #tracks{padding-top:0}
+  .tracks{width:100%;gap:26px}
+  .tracks button{min-height:56px;font-size:.93rem;gap:7px}
+  .tracks svg{width:17px}
+  .metadata{display:none}
+  #toolbar{align-items:stretch;flex-direction:column;padding:16px 0 13px;gap:13px}
+  .tools{width:100%}
+  .tools .search,.tools .search input{flex:1;min-width:0;max-width:100%}
+  .switch{gap:1px;padding:3px}
+  .switch button{flex:1;gap:5px;font-size:.845rem;padding:6px}
+  .switch span{font-size:.76rem}
+  .rank .m-gainR,.rank .m-gapO,.rank.with-cost .m-perfGain{display:none}
+  .rank:not(:has(.m-perfGain)) .m-total{display:table-cell}
+  .rank td,.rank th,.rank.with-cost td,.rank.with-cost th{padding-inline:6px}
+  .rank .pick,.rank.with-cost .pick{width:28px;padding:0 4px 0 12px}
+  .rank .m-rank{width:7%}
+  .rank .m-name,.rank.with-cost .m-name,.rank td.m-name{padding-left:4px;width:38%}
+  .rank .m-avg{width:auto}
+  .rank td{height:53px;font-size:.85rem}
+  .rank th{font-size:.78rem;height:41px}
+  .rank .sort{gap:1px}
+  .rank .end{width:21px;padding-right:9px}
+  .entity{gap:7px}
+  .entity b{font-size:.865rem}
+  .entity .mark{width:26px;height:26px;border-radius:7px}
+  .entity .mark svg{width:16px;height:16px}
+  .rank .sort>.ico{display:none}
+  .rank .m-avg .sort{font-size:0;gap:2px}
+  .rank .m-avg .sort:before{content:"AvgAcc";font-size:.79rem}
+  :lang(zh-Hans) .rank .m-gainB .sort{font-size:0}
+  :lang(zh-Hans) .rank .m-gainB .sort:before{content:"Gain@B";font-size:.79rem}
+  .sh{align-items:flex-start;flex-direction:column;gap:10px;margin-bottom:14px}
+  h2{font-size:1.65rem}
+  .sh p{font-size:.87rem}
+  #matrix,#explore:not(:empty){margin-top:32px}
+  .grid .identity{min-width:119px;padding-inline:10px;font-size:.81rem}
+  .heading,.inner{padding:17px}
+  .heading h2{font-size:1.4rem}
+  .subtable td,.subtable th{font-size:.835rem;padding-inline:9px}
+  .subtable .rail{display:none}
+  .subtable{overflow-x:auto}
+  .facts{gap:10px 18px}
+  .facts strong{font-size:1rem}
+  .choose{font-size:.85rem}
+  .actions{justify-content:flex-start}
+  .actions a,.actions button{flex:1}
+  .selected{gap:16px}
+  footer .wrap{padding-bottom:76px}
+}
+@media(max-width:480px){
+  .rank .end,.rank .pick,.rank.with-cost .pick{display:none}
+  .rank .m-rank,.rank.with-cost .m-rank{width:8%;padding-left:10px}
+  .rank .m-name,.rank.with-cost .m-name{width:auto}
+  .rank .m-costSave,.rank .m-gainB{padding-right:9px}
+  .rank .entity{gap:6px}
+  .rank .entity b{font-size:.82rem}
+  .rank .av strong{min-width:0}
+  .rank .sort svg{width:12px}
+  .chart-left{padding:14px 10px}
+  #plot svg{min-width:410px}
+}
+@media(max-width:392px){
+  .rank .mark,.switch:not(.small) span{display:none}
+  .rank td{font-size:.825rem}
+  .rank .m-avg .sort:before{font-size:.75rem}
+  .rank td,.rank th{padding-inline:4px}
+  .tracks button{font-size:.855rem}
+  .tracks{gap:15px}
+  .resources{gap:12px}
+  .rank th{font-size:.74rem}
+  .brand{font-size:1rem;gap:6px}
+  .top-actions{gap:10px}
+  .rank sup{margin-left:1px}
+}
+
+.m-sources{text-align:center;width:8%;padding-inline:5px}
+.ref-links{display:flex;justify-content:center;align-items:center;gap:4px}
+.ref-links a{padding:6px;min-width:30px;min-height:30px;color:#485c78;border-radius:6px}
+.ref-links a:hover{background:#e6eeff;color:var(--blue)}
+.text-links{justify-content:flex-start;gap:10px;margin:0 0 17px;flex-wrap:wrap}
+.text-links a{border:1px solid var(--line);padding:6px 12px;min-height:36px;font-size:.89rem}
+#citation{width:100%;min-height:230px;margin-top:12px}
+@media(min-width:961px) and (max-width:1270px){
+  .rank .m-name{width:18%;padding-left:12px}
+  .rank .m-avg{width:auto}
+  .rank.with-cost .m-profile{display:none}
+  .rank .m-profile{width:auto}
+  .rank .rail{width:70px}
+}
+@media(max-width:710px){
+  .lr{width:39px;height:39px}
+  .intro-title{align-items:start}
+  .art{top:-12px;right:-6%;width:36%;height:74px;opacity:.36;clip-path:none;mask-image:linear-gradient(to right,transparent,#000 80%)}
+  .resources{gap:15px}
+  .rank .m-sources{padding-inline:5px}
+  .ref-links:not(.text-links){gap:0}
+  .ref-links:not(.text-links) a{min-width:26px;min-height:34px;padding:4px}
+  .ref-links:not(.text-links) .ico{width:16px}
+}
+@media(max-width:545px){
+  .rank .m-gainB{display:none}
+  .rank.with-cost .m-avg{display:none}
+  .rank.with-cost:not(:has(.m-sources)) .m-avg{display:table-cell}
+  .rank .entity .mark{display:inline-flex}
+  .rank .m-name,.rank.with-cost .m-name{width:auto}
+  .rank .m-sources,.rank.with-cost .m-sources{padding-right:8px}
+  .rank.with-cost .m-costSave{padding-right:4px}
+}
+@media(max-width:405px){
+  .resources{gap:11px;font-size:.8rem}
+  .resources .ico{width:14px}
+  .resources>*{gap:4px}
+}
+@media(max-width:365px){
+  .resources{gap:14px}
+  .resources .ico,.rank .entity .mark{display:none}
+}
+
+/* Unranked entries share the leaderboard frame and selection controls. */
+.reference-strip{background:#f6f8fc;padding:14px 0 15px}
+.wide+.reference-strip{border-top:1px solid #dbe1eb}
+.reference-heading,.reference-list,.reference-item,.reference-detail{display:flex;align-items:center}
+.reference-heading{margin:0 19px 10px;gap:14px;color:#5f6e85}
+.reference-heading h3{font-size:.86rem;line-height:1.4;letter-spacing:.01em;font-weight:600;margin:0;color:#445574}
+.reference-heading:before{content:"";height:1px;background:#dfe5ef;order:1;flex:1}
+.reference-heading>span{font-size:.79rem;order:2}
+.reference-item{flex:1;min-width:0;position:relative;gap:13px;padding:6px 18px}
+.reference-item+.reference-item{border-left:1px solid #dce3ee}
+.reference-item:hover,.reference-item.picked{background:#ebf1fd}
+.reference-item .pick{display:grid;place-items:center;padding:0;width:16px;flex:none;cursor:pointer}
+.reference-detail{flex:1;justify-content:flex-start;gap:11px;text-align:left;min-width:0}
+.reference-detail .mark{width:34px;height:34px;border-radius:50%}
+.reference-detail .mark svg{width:19px;height:19px}
+.reference-label,.reference-value{display:grid;gap:2px;font-size:.91rem;line-height:1.38}
+.reference-detail b{font-weight:600}
+.reference-value{margin-left:auto;text-align:right;font-variant-numeric:tabular-nums;font-size:1.04rem}
+.reference-detail span span{color:#5a6a83;font-weight:400;font-size:.805rem}
+.reference-detail>.ico{color:#96a5bb}
+.reference-detail:hover>.ico{color:var(--blue)}
+@media(max-width:1120px){
+  .reference-item{gap:10px;padding-inline:14px}
+  .reference-heading{margin-inline:14px}
+  .reference-detail{gap:8px}
+  .reference-detail>.ico{display:none}
+  .reference-label{font-size:.88rem}
+  .reference-value{font-size:.96rem}
+}
+@media(max-width:940px){
+  .reference-item .mark{display:none}
+  .reference-item{gap:9px;padding-inline:11px}
+  .reference-heading{margin-inline:11px}
+}
+@media(max-width:780px){
+  .reference-strip{padding:12px 0 4px}
+  .reference-heading{margin:0 13px 3px}
+  .reference-list{display:block}
+  .reference-item{padding:10px 13px;gap:13px}
+  .reference-item+.reference-item{border-left:0;border-top:1px solid #e4e9f2}
+  .reference-detail{gap:10px}
+  .reference-item .mark{display:inline-flex;width:29px;height:29px}
+  .reference-detail>.ico{display:inline-flex}
+  .reference-item .reference-value{font-size:.94rem}
+}
+@media(max-width:480px){
+  .reference-item .pick{display:none}
+  .reference-item .reference-label{font-size:.855rem}
+  .reference-detail span span{font-size:.78rem}
+}
+
+.metric-tracks button{flex:1}
+.metric-list{margin:12px 0 0}
+.metric-list>div{display:grid;grid-template-columns:136px 1fr;gap:12px;padding:16px 0;align-items:baseline}
+.metric-list>div+div{border-top:1px solid var(--line)}
+.metric-list>div:last-child{padding-bottom:4px}
+.metric-list dt{font-size:.94rem;font-weight:620}
+.metric-list dt span{color:var(--blue);margin-left:2px}
+.metric-list dd{margin:0;color:#465771;line-height:1.55}
+@media(max-width:560px){
+  .metric-list>div{grid-template-columns:1fr;gap:4px;padding:12px 0}
+  .metric-tracks button{font-size:.82rem;padding-inline:4px}
+}
+
+.guide-track{color:var(--blue);font-weight:600;font-size:.9rem}
+.guide-steps p{margin-top:6px}
+.guide-steps ol{counter-reset:stage;list-style:none;margin:20px 0 0;padding:0}
+.guide-steps li{position:relative;padding:0 0 17px 42px;counter-increment:stage}
+.guide-steps li:last-child{padding-bottom:0}
+.guide-steps li:before{content:counter(stage);display:grid;place-items:center;position:absolute;left:0;top:1px;width:28px;height:28px;border-radius:50%;color:var(--blue);background:#ebf1ff;font-weight:600;font-size:.9rem}
+.guide-steps b{font-weight:600}
+.guide-steps li span{display:block;margin-top:3px;font-size:.93rem;color:var(--mid);line-height:1.5;overflow-wrap:anywhere}
+.guide-actions{padding-top:18px;border-top:1px solid var(--line)}
+.guide-actions>*{flex:1}
+.guide-end{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:12px;font-size:.88rem}
+.guide-links{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
+.guide-links a{white-space:nowrap}
+@media(max-width:1060px){.top-actions .git span{display:none}}
+@media(max-width:570px){.guide-end{flex-wrap:wrap;gap:8px}.guide-links{justify-content:space-between;width:100%}.guide-end #guideNotice:empty{display:none}}
+#guideNotice{color:#087156}
+#taskText{width:100%;height:38vh;margin-top:15px}
+</style>
+</head>
+<body>
+  <header id="header"></header>
+  <main>
+    <section id="masthead"></section>
+    <div class="wrap" id="content">
+      <div id="tracks"></div>
+      <section id="board">
+        <div id="toolbar"></div>
+        <div id="rankings"></div>
+      </section>
+      <section id="explore"></section>
+      <section id="matrix"></section>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <div id="selection"></div>
+  <div id="tooltip" role="tooltip" hidden></div>
+  <div role="status" id="status" aria-live="polite"></div>
+  <dialog id="panel"></dialog>
+  <noscript>This interactive leaderboard requires JavaScript. <a href="https://aclanthology.org/2026.findings-acl.1881.pdf#page=19">Read the published result tables.</a></noscript>
+
+<!-- Download: AGENT_EVAL.md -->
+<script id="agent-doc" type="text/plain"># LLMRouterBench · Agent guide
+
+Work in the submitter's router repository. Connect their actual method to LLMRouterBench, train or reuse the router, export its test decisions and write a local Issue draft for the selected track. The maintainer computes all leaderboard metrics from the official data.
+
+**Your work ends with local files. The user submits the GitHub Issue manually.** Do not create or edit an Issue, post a comment, upload artifacts or push code as part of this workflow.
+
+## 1. Inspect the router and select a track
+
+Find the training entry point, feature encoder, inference API, model ID mapping and any existing decisions or checkpoints. Use the track selected on the leaderboard. If unspecified, infer it from the candidate model IDs and clarify only if ambiguous.
+
+| Track | Configuration in LLMRouterBench | Coverage |
+| --- | --- | --- |
+| Performance–Cost | [config/baseline_config_performance_cost.yaml](https://github.com/ynulihao/LLMRouterBench/blob/main/config/baseline_config_performance_cost.yaml) | 13 flagship models, 10 datasets |
+| Performance | [config/baseline_config.yaml](https://github.com/ynulihao/LLMRouterBench/blob/main/config/baseline_config.yaml) | 20 lightweight models, 15 datasets |
+
+- **Existing decisions** — if the track, split and model IDs match, reuse the logs. Locate or add the adaptor and export path, validate the decisions in step 5 and proceed to submission. Never retrain just to repackage a run.
+- **Existing checkpoints** — verify the originating seed, split and configuration. Run only missing predictions with matching weights.
+- **New method** — follow steps 2–5. Train only the router. The candidate LLM outputs are already collected. Do not invoke the collector, regenerate answers or call paid model APIs.
+
+## 2. Obtain the benchmark and precomputed records
+
+Use a clean benchmark checkout beside the router project. Reuse a matching checkout and data bundle if present. The commands below assume a fresh working directory, an isolated Python environment and the published data snapshot.
+
+```sh
+git clone https://github.com/ynulihao/LLMRouterBench.git
+cd LLMRouterBench
+git checkout --detach 811df08b1b37646064eeb8cb6acfd498bf99885a
+python -m pip install -r requirements.txt
+curl -fL --retry 3 https://huggingface.co/datasets/NPULH/LLMRouterBench/resolve/374c617392605287a451c308a6042e758a651f41/bench-release.tar.gz -o bench-release.tar.gz
+echo "b79f8cde1a6f029c2efa663a3a3b6f7748defb22341fe59f328cebef6648c8f1  bench-release.tar.gz" | shasum -a 256 -c -
+tar -tzf bench-release.tar.gz | head
+```
+
+Check each command before continuing. The [archive](https://huggingface.co/datasets/NPULH/LLMRouterBench/blob/374c617392605287a451c308a6042e758a651f41/bench-release.tar.gz) is about 1.28 GB. If its root is `results/bench/`, extract with `tar -xzf bench-release.tar.gz`. If it starts at `bench/`, create `results/` and extract with `tar -xzf bench-release.tar.gz -C results`. Verify that `results/bench/<dataset>/<split>/<model>/*.json` exists. Do not mix releases. Run the loader from the benchmark root and install the router's own dependencies in a compatible environment.
+
+## 3. Implement the adaptor
+
+Read [the baseline API](https://github.com/ynulihao/LLMRouterBench/blob/main/baselines/README.md), [BaselineRecord](https://github.com/ynulihao/LLMRouterBench/blob/main/baselines/schema.py) and [the Avengers-Pro adaptor](https://github.com/ynulihao/LLMRouterBench/blob/main/baselines/adaptors/avengerspro_adaptor.py). Reuse the project's existing integration if possible. Otherwise add the adaptor wherever it fits the project, for example in its data pipeline or a benchmark plugin. Keep the project's native file names, entry points and package structure. Keep changes outside the official loader and scoring logic.
+
+If the adaptor is outside the benchmark, install the router package into this environment or add its source directory and the benchmark root to the Python import path. Use the actual repository APIs below. Set `config_path` to the track YAML in step 1. The loader defaults to 80% training, so pass `train_ratio=0.7` explicitly. Split **before** converting the records to the router's format. Keep the loader's record order.
+
+```python
+from collections import defaultdict
+from baselines.data_loader import BaselineDataLoader
+
+SEEDS = (42, 999, 2024, 2025, 3407)
+
+def load_track(config_path):
+    loader = BaselineDataLoader(config_path=config_path)
+    records = loader.load_all_records()
+    if {r.dataset_id for r in records} != set(loader.filters["datasets"]):
+        raise ValueError("Check dataset coverage and loader errors")
+    if {r.model_name for r in records} != set(loader.filters["models"]):
+        raise ValueError("Check model coverage and loader errors")
+    return loader, records
+
+def group_questions(records):
+    groups = defaultdict(dict)
+    for r in records:
+        key = (r.dataset_id, r.split, r.record_index)
+        if r.model_name in groups[key]:
+            raise ValueError(f"Duplicate model record in {key}")
+        groups[key][r.model_name] = r
+    return groups
+
+def adapt(loader, records, seed):
+    train, test = loader.split_by_dataset_then_prompt(
+        records, train_ratio=0.7, random_seed=seed, ood_datasets=[]
+    )
+    if {(r.dataset_id, r.prompt) for r in train}.intersection(
+        (r.dataset_id, r.prompt) for r in test
+    ):
+        raise ValueError("Prompt leakage")
+    train_groups, test_groups = group_questions(train), group_questions(test)
+    if train_groups.keys() & test_groups.keys():
+        raise ValueError("Question appears on both sides of the split")
+    return train_groups, test_groups
+```
+
+For each question, check that its model records refer to the same prompt. Preserve the original IDs for joining. Do not silently merge conflicting rows, renumber after shuffling or assign zero cost to an unavailable model.
+
+| Stage | What the adaptor must produce |
+| --- | --- |
+| Training | One example per training prompt with the available models and their scores. Include training costs if the method uses them. Convert into the method's native tensors, pairs, rankings or cluster statistics. |
+| Prediction | Only the query representation and eligible model IDs. Keep the dataset, split and index in the runner for the output join. |
+| Export | One selected model ID per test query and setting. Preserve the model IDs exactly as they appear in the YAML. |
+
+The example adaptor's test files can contain labels and usage. **Never pass the full test records to the router.** Keep ground truth, candidate outputs, correctness, token counts, realized costs and test-derived baseline scores outside single-choice inference.
+
+## 4. Train, predict and export
+
+Use the project's native training and inference interfaces. The following Python example illustrates the data flow. Adapt it to the existing CLI, service or distributed jobs. Function names such as `build_router`, `make_training_examples`, `fit` and `route` are illustrative.
+
+```python
+import csv
+
+def run_one_seed(loader, records, seed, output_path, build_router, make_training_examples):
+    train, test = adapt(loader, records, seed)
+    router = build_router(seed)
+    router.fit(make_training_examples(train))
+    with open(output_path, "x", newline="", encoding="utf-8") as out:
+        writer = csv.writer(out)
+        writer.writerow(["seed", "dataset", "index", "model", "split"])
+        for (dataset, split, index), by_model in test.items():
+            prompts = {r.prompt for r in by_model.values()}
+            if len(prompts) != 1:
+                raise ValueError("Resolve conflicting prompts before routing")
+            candidates = [m for m in loader.filters["models"] if m in by_model]
+            selected = router.route(prompts.pop(), candidates)
+            if selected not in candidates:
+                raise ValueError(f"Unavailable selection for {dataset}/{split}/{index}")
+            writer.writerow([seed, dataset, index, selected, split])
+```
+
+1. Smoke-test the transformation and model mapping on a training-only fixture. Check the router's native command or API before invoking it. Do not substitute a dummy policy for the submission.
+2. Load the track once. For each seed in `SEEDS`, use a fresh model and distinct output path. Seed the method's RNGs and keep supervised caches, validation sets and checkpoints separate. Select hyperparameters only within that seed's training split. For a training-free router, skip fitting. For a validated checkpoint, load it instead of fitting.
+3. For a paper-comparable embedding setup use `gte-Qwen2-7B-instruct`. For a binary router in the paper setup use `gpt-5` and `qwen3-235b-a22b-2507`. Restrict candidates to the method's declared subset where applicable. Disclose changes to the setup in the existing documentation or Issue draft.
+4. For a cost sweep, freeze settings before test inference and repeat for each setting. Merge the seed outputs into one file with a single header. Keep a `config` column for multiple settings. Record the actual commands for conversion, training and export, or point to the existing instructions.
+5. For cascades, adapt the single-choice example. Only expose a prior model's cached response after choosing that model. Log every call in order, including repeats, in a JSON `calls` array and put the final answer's model in `model`. Never pick the answer by looking at its gold score.
+
+## 5. Validate the decisions
+
+The compact CSV below illustrates the schema only. Supply actual decisions from the chosen track.
+
+```csv
+seed,dataset,index,model
+42,aime,7,gpt-5
+```
+
+- Use the original `dataset_id`, `record_index` and `model_name`. Include `split` when needed to identify the record unambiguously. The example runner always preserves it.
+- For every seed and configuration, compare the exported keys against the expected held-out question keys. Reject missing, extra or duplicate decisions and models unavailable for that question. Verify the same five seeds and settings throughout. Report gaps rather than inventing rows.
+- Save `decisions.csv` or `decisions.json`. Omit raw prompts, answers, labels, credentials and per-model result tables. Do not compute or request leaderboard metrics.
+
+## 6. Prepare a local run package and stop
+
+**Keep the router's existing project layout.** A `code/` directory is optional. Never flatten a project or rename files to match an example. Preserve import paths, launcher scripts and configs.
+
+Prepare one externally hostable `submission.zip` for this router version and track. For example:
+
+```text
+submission.zip
+├── README.md               # Instructions and run metadata
+├── results/
+│   └── decisions.csv        # Or decisions.json
+└── my-router/               # Optional when the exact code is linked
+    └── ...
+```
+
+- Include **one** decision file with the fields from step 5. For JSON, use an array of decision objects. The example directory names are flexible.
+- Document the actual benchmark commit or tag, archive revision, selected track, model pool or subset, five seeds, split ratio, configuration IDs and parameters, training sources, embedding revision, dependencies and any deviations. Include exact commands or a precise pointer to versioned instructions for preparing data, fitting the router and exporting the decisions.
+- Link the exact public commit containing the router and adaptor, including the subdirectory for a monorepo. If any code needed to reproduce the run is absent from that commit, include it in the ZIP. Preserve the native structure. Link versioned checkpoints if needed.
+- Exclude credentials, `.env`, raw prompts, answers, generated caches, the benchmark archive, training data and unrelated private files. Inspect the final ZIP contents before handoff.
+
+Generate a SHA-256 for the **finished ZIP** and put it in the draft. Keep the checksum and `issue.md` **outside** the archive. For example, run this from the local output directory.
+
+```sh
+shasum -a 256 submission.zip > submission.zip.sha256
+```
+
+Use the digest of this ZIP, not the benchmark dataset digest. Recalculate if the bytes change. The digest is recommended for review. Do not invent missing provenance or a download URL.
+
+Prepare `issue.md` for the user with these fields. Leave the external URL as a placeholder until the user hosts the file.
+
+```text
+[Leaderboard] <router name> · <Performance or Performance–Cost>
+
+Evaluation track — <selected track>
+Results package URL — <user inserts a versioned direct download URL>
+Archive SHA-256 — <digest of submission.zip>
+LLMRouterBench revision — <actual commit or tag>
+Router and adaptor — <pinned commit URL or path inside the ZIP>
+Reproduction commands — <exact commands or README section>
+```
+
+Return the local paths, any coverage concerns and the [GitHub Issue link](https://github.com/ynulihao/LLMRouterBench/issues/new). Do not upload the files, push code, create or edit an Issue, or attest on behalf of the user. Stop here.
+
+## For the user · Manual submission and review
+
+1. Inspect the ZIP and draft. Manually host the ZIP on your own GitHub Release, versioned Hugging Face dataset, Zenodo or another durable host. Do not upload to the LLMRouterBench dataset or attach an archive to the Issue.
+2. Test the public download without signing in. Confirm the downloaded file matches the local SHA-256. Use the direct URL for that version.
+3. Select the track and choose **Submit via GitHub Issue** on the leaderboard. Copy the details from `issue.md`, paste the external download link, check the public content and submit manually. No self-computed metrics are required.
+4. Maintainers verify the package and test coverage, recompute scores and costs from official data, and may request evidence or rerun the router. Publication requires maintainer approval. For changes, share a new versioned URL and digest in the same Issue for fresh review.
+</script>
+
+<!-- Download: SUBMISSION.md -->
+<script id="submit-doc" type="text/plain"># Submit a router to LLMRouterBench
+
+Submit one router version and one track per [GitHub Issue](https://github.com/ynulihao/LLMRouterBench/issues/new). The Issue records your request. The run package lives at a separate download URL. Maintainers review the evidence and recompute metrics before publishing any entry.
+
+## 1. Prepare a reproducible run
+
+Use the leaderboard’s **Agent guide** to prepare these files locally. Compatible existing runs are welcome. No self-reported scores are needed.
+
+- `submission.zip` contains the per-query decisions, a short README with the benchmark and data revisions, split seeds, configurations, dependencies and exact reproduction commands. Include the router and adaptor in their original layout or link the exact source commit in the README.
+- `issue.md` contains the draft title, track, code reference, benchmark revision, archive SHA-256 and reproduction instructions. Keep this file outside the ZIP.
+
+For single-choice routing, supply `decisions.csv` or `decisions.json` with `seed,dataset,index,model`. Use original IDs. Add `split` if needed to disambiguate the index and `config` when reporting several settings. For cascades, use JSON and include all calls in order, including repeats. The final answer's model must appear in those calls.
+
+Both tracks use 70% training and 30% test splits for seeds 42, 999, 2024, 2025 and 3407. The maintainer uses the original score and cost records for the selected track.
+
+## 2. Host the ZIP yourself
+
+After checking the files, manually upload the final ZIP to your own GitHub Release, a versioned Hugging Face dataset, Zenodo or another durable host. Use a direct, public download URL for a specific version. Test the link while signed out. Do not attach the package to the Issue or upload it to the official dataset.
+
+Keep prompts, answers, credentials, training data and caches private. If you rebuild the ZIP, update the link and SHA-256 together. SHA-256 is recommended and can be generated locally with `shasum -a 256 submission.zip`.
+
+## 3. Open the Issue manually
+
+Select your track on the leaderboard and click **Submit via GitHub Issue**. Enter the router name in the title and copy the prepared fields from `issue.md`. Replace the URL placeholder with your hosted ZIP link. Review and submit using your own GitHub account.
+
+## 4. Maintainer review
+
+Maintainers check that the archive matches the supplied digest, verify test coverage and model IDs, and independently recompute the scores and costs from the benchmark records. They may ask for missing evidence or rerun the router in isolation. A successful checksum confirms file integrity only. Publication requires a separate maintainer decision.
+
+For corrections, update the same Issue with a new versioned URL and digest. The revised package needs review again.
+</script>
+
+<!-- Download: decisions.csv -->
+<script id="example-csv" type="text/plain">seed,dataset,index,model
+</script>
+
+<!-- results.js -->
+<script>
+// Published values from LLMRouterBench, Tables 13–15 and Figures 3, 6, 7.
+window.LRB_RESULTS = {
+  "paper": "https://aclanthology.org/2026.findings-acl.1881.pdf",
+  "sha256": "8f4359f7f06f1b660455291f34a5d50f17dfc5f1fd33b7de8588cf52afb0658b",
+  "seeds": [
+    42,
+    999,
+    2024,
+    2025,
+    3407
+  ],
+  "performance": {
+    "datasets": [
+      "AIME",
+      "MATH500",
+      "MathBench",
+      "MBPP",
+      "HumanEval",
+      "LiveCodeBench",
+      "KORBench",
+      "Knights and Knaves",
+      "BBH",
+      "MMLU-Pro",
+      "GPQA",
+      "FinQA",
+      "MedQA",
+      "EmoryNLP",
+      "MELD"
+    ],
+    "categories": [
+      [
+        "Math",
+        3
+      ],
+      [
+        "Code",
+        3
+      ],
+      [
+        "Logic",
+        3
+      ],
+      [
+        "Knowledge",
+        4
+      ],
+      [
+        "Affective",
+        2
+      ]
+    ],
+    "records": [
+      {
+        "name": "DH-Llama3-it",
+        "group": "models",
+        "config": "",
+        "avg": 36.46,
+        "scores": [
+          0.0,
+          28.0,
+          38.22,
+          54.74,
+          51.6,
+          12.81,
+          32.73,
+          15.45,
+          51.11,
+          36.53,
+          31.0,
+          50.87,
+          57.17,
+          38.53,
+          48.16
+        ]
+      },
+      {
+        "name": "DS-Qwen3",
+        "group": "models",
+        "config": "",
+        "avg": 64.39,
+        "scores": [
+          76.67,
+          94.67,
+          92.0,
+          36.86,
+          25.6,
+          64.35,
+          55.88,
+          60.19,
+          89.07,
+          71.27,
+          59.33,
+          70.56,
+          79.9,
+          38.53,
+          50.97
+        ]
+      },
+      {
+        "name": "DS-Qwen",
+        "group": "models",
+        "config": "",
+        "avg": 50.69,
+        "scores": [
+          40.0,
+          87.87,
+          88.0,
+          53.65,
+          42.4,
+          40.95,
+          44.12,
+          50.33,
+          69.51,
+          47.6,
+          34.33,
+          64.05,
+          34.55,
+          29.35,
+          33.62
+        ]
+      },
+      {
+        "name": "Fin-R1",
+        "group": "models",
+        "config": "",
+        "avg": 47.87,
+        "scores": [
+          15.56,
+          75.33,
+          66.67,
+          68.81,
+          76.4,
+          7.51,
+          33.69,
+          18.29,
+          61.91,
+          48.93,
+          26.33,
+          68.58,
+          61.73,
+          36.81,
+          51.46
+        ]
+      },
+      {
+        "name": "GLM-Z1",
+        "group": "models",
+        "config": "",
+        "avg": 63.82,
+        "scores": [
+          62.22,
+          95.6,
+          94.22,
+          61.57,
+          60.8,
+          60.13,
+          53.48,
+          48.15,
+          83.83,
+          66.33,
+          53.67,
+          68.41,
+          70.26,
+          34.13,
+          44.43
+        ]
+      },
+      {
+        "name": "Intern-S1-mini",
+        "group": "models",
+        "config": "",
+        "avg": 59.56,
+        "scores": [
+          78.89,
+          91.2,
+          63.56,
+          45.87,
+          42.0,
+          25.24,
+          58.27,
+          79.34,
+          84.07,
+          54.8,
+          44.0,
+          70.96,
+          68.27,
+          37.19,
+          49.78
+        ]
+      },
+      {
+        "name": "Llama-3.1-it",
+        "group": "models",
+        "config": "",
+        "avg": 41.1,
+        "scores": [
+          8.89,
+          49.47,
+          44.44,
+          61.84,
+          61.6,
+          17.03,
+          23.95,
+          13.46,
+          60.56,
+          48.67,
+          25.0,
+          53.6,
+          67.33,
+          33.75,
+          46.86
+        ]
+      },
+      {
+        "name": "UltraMedical",
+        "group": "models",
+        "config": "",
+        "avg": 34.96,
+        "scores": [
+          0.0,
+          41.2,
+          25.33,
+          54.74,
+          52.4,
+          12.68,
+          14.37,
+          14.88,
+          41.42,
+          41.47,
+          26.0,
+          54.36,
+          69.63,
+          33.65,
+          42.27
+        ]
+      },
+      {
+        "name": "Llama-Nemo",
+        "group": "models",
+        "config": "",
+        "avg": 43.1,
+        "scores": [
+          46.67,
+          90.53,
+          47.11,
+          61.64,
+          60.4,
+          44.98,
+          30.28,
+          23.03,
+          26.98,
+          41.27,
+          34.0,
+          30.84,
+          40.63,
+          29.92,
+          38.22
+        ]
+      },
+      {
+        "name": "MiMo-RL",
+        "group": "models",
+        "config": "",
+        "avg": 23.73,
+        "scores": [
+          0.0,
+          24.67,
+          12.89,
+          57.06,
+          50.4,
+          5.99,
+          30.01,
+          2.65,
+          32.84,
+          20.73,
+          4.0,
+          17.19,
+          30.31,
+          28.11,
+          39.08
+        ]
+      },
+      {
+        "name": "MiniCPM",
+        "group": "models",
+        "config": "",
+        "avg": 60.25,
+        "scores": [
+          71.11,
+          93.6,
+          95.56,
+          34.81,
+          30.8,
+          61.96,
+          30.01,
+          60.28,
+          87.78,
+          69.13,
+          51.33,
+          67.71,
+          65.86,
+          32.98,
+          50.81
+        ]
+      },
+      {
+        "name": "NVIDIA-Nemo",
+        "group": "models",
+        "config": "",
+        "avg": 65.26,
+        "scores": [
+          71.11,
+          93.6,
+          95.56,
+          43.62,
+          46.8,
+          64.73,
+          56.15,
+          70.62,
+          87.22,
+          69.13,
+          50.33,
+          71.2,
+          74.03,
+          38.53,
+          46.22
+        ]
+      },
+      {
+        "name": "OpenThinker",
+        "group": "models",
+        "config": "",
+        "avg": 37.81,
+        "scores": [
+          40.0,
+          85.33,
+          63.56,
+          12.29,
+          8.0,
+          43.28,
+          11.28,
+          17.16,
+          44.57,
+          42.2,
+          28.33,
+          61.44,
+          53.25,
+          24.0,
+          32.49
+        ]
+      },
+      {
+        "name": "Qwen-Coder",
+        "group": "models",
+        "config": "",
+        "avg": 47.5,
+        "scores": [
+          4.44,
+          64.8,
+          66.67,
+          75.49,
+          76.4,
+          27.63,
+          34.91,
+          20.76,
+          59.14,
+          44.47,
+          34.67,
+          63.47,
+          49.27,
+          39.1,
+          51.73
+        ]
+      },
+      {
+        "name": "Qwen3-8B",
+        "group": "models",
+        "config": "",
+        "avg": 68.01,
+        "scores": [
+          73.33,
+          93.47,
+          92.89,
+          53.92,
+          58.4,
+          67.57,
+          54.28,
+          75.36,
+          83.83,
+          67.73,
+          54.0,
+          74.51,
+          77.8,
+          39.58,
+          53.51
+        ]
+      },
+      {
+        "name": "Cogito-v1",
+        "group": "models",
+        "config": "",
+        "avg": 46.35,
+        "scores": [
+          0.0,
+          50.0,
+          53.33,
+          51.81,
+          69.2,
+          15.9,
+          42.68,
+          23.41,
+          71.23,
+          57.8,
+          38.67,
+          63.36,
+          64.97,
+          38.82,
+          54.05
+        ]
+      },
+      {
+        "name": "Gemma-2-it",
+        "group": "models",
+        "config": "",
+        "avg": 43.83,
+        "scores": [
+          2.22,
+          46.27,
+          52.44,
+          61.77,
+          67.2,
+          16.85,
+          35.92,
+          9.19,
+          62.84,
+          53.67,
+          28.0,
+          65.91,
+          64.29,
+          39.58,
+          51.24
+        ]
+      },
+      {
+        "name": "Glm-4-chat",
+        "group": "models",
+        "config": "",
+        "avg": 42.36,
+        "scores": [
+          3.33,
+          48.0,
+          47.56,
+          64.3,
+          72.0,
+          16.72,
+          37.41,
+          13.18,
+          48.02,
+          46.6,
+          25.67,
+          57.32,
+          60.99,
+          38.53,
+          55.78
+        ]
+      },
+      {
+        "name": "Granite-3.3-it",
+        "group": "models",
+        "config": "",
+        "avg": 40.21,
+        "scores": [
+          10.0,
+          68.4,
+          57.33,
+          36.11,
+          48.8,
+          13.12,
+          33.37,
+          21.9,
+          30.37,
+          44.13,
+          31.0,
+          62.02,
+          60.73,
+          36.33,
+          49.51
+        ]
+      },
+      {
+        "name": "Internlm3-it",
+        "group": "models",
+        "config": "",
+        "avg": 47.11,
+        "scores": [
+          8.89,
+          69.87,
+          56.44,
+          60.61,
+          62.4,
+          20.82,
+          34.06,
+          26.16,
+          63.21,
+          56.0,
+          33.0,
+          61.85,
+          66.75,
+          36.52,
+          50.05
+        ]
+      },
+      {
+        "name": "Dataset Oracle",
+        "group": "references",
+        "config": "",
+        "avg": 73.1,
+        "scores": [
+          78.89,
+          95.6,
+          95.56,
+          75.49,
+          76.4,
+          67.57,
+          58.27,
+          79.34,
+          89.07,
+          71.27,
+          59.33,
+          74.51,
+          79.9,
+          39.58,
+          55.78
+        ],
+        "gainR": 69.3,
+        "gainB": 8.3,
+        "gapO": 20.7,
+        "peak": false
+      },
+      {
+        "name": "Oracle",
+        "group": "references",
+        "config": "",
+        "avg": 91.64,
+        "scores": [
+          87.78,
+          98.67,
+          100.0,
+          93.65,
+          96.8,
+          79.68,
+          77.43,
+          99.91,
+          99.32,
+          93.93,
+          97.0,
+          88.21,
+          98.06,
+          76.48,
+          87.62
+        ]
+      },
+      {
+        "name": "Random Router",
+        "group": "references",
+        "config": "",
+        "avg": 48.79,
+        "scores": [
+          15.56,
+          70.67,
+          68.44,
+          54.06,
+          58.4,
+          34.51,
+          36.94,
+          35.55,
+          61.42,
+          51.47,
+          43.33,
+          58.13,
+          59.95,
+          35.85,
+          47.51
+        ]
+      },
+      {
+        "name": "RouterDC",
+        "group": "routers",
+        "config": "",
+        "avg": 61.33,
+        "scores": [
+          80.0,
+          89.47,
+          57.78,
+          63.0,
+          69.6,
+          49.72,
+          48.21,
+          76.87,
+          71.67,
+          55.8,
+          33.34,
+          66.84,
+          66.33,
+          39.71,
+          51.57
+        ],
+        "gainR": 46.6,
+        "gainB": -8.8,
+        "gapO": 33.3,
+        "peak": true
+      },
+      {
+        "name": "EmbedLLM",
+        "group": "routers",
+        "config": "",
+        "avg": 71.24,
+        "scores": [
+          81.11,
+          94.67,
+          93.78,
+          69.42,
+          73.2,
+          64.16,
+          57.76,
+          77.35,
+          88.03,
+          69.2,
+          63.0,
+          71.11,
+          75.81,
+          38.37,
+          51.62
+        ],
+        "gainR": 66.2,
+        "gainB": 5.4,
+        "gapO": 22.8,
+        "peak": true
+      },
+      {
+        "name": "GraphRouter",
+        "group": "routers",
+        "config": "",
+        "avg": 70.29,
+        "scores": [
+          77.78,
+          92.93,
+          93.78,
+          66.62,
+          74.0,
+          65.49,
+          58.83,
+          80.76,
+          85.74,
+          66.73,
+          53.33,
+          73.1,
+          74.66,
+          39.23,
+          51.3
+        ],
+        "gainR": 63.6,
+        "gainB": 3.9,
+        "gapO": 23.7,
+        "peak": true
+      },
+      {
+        "name": "MODEL-SAT",
+        "group": "routers",
+        "config": "",
+        "avg": 71.88,
+        "scores": [
+          70.0,
+          93.87,
+          93.34,
+          73.11,
+          76.4,
+          67.26,
+          61.07,
+          79.24,
+          89.75,
+          70.0,
+          61.33,
+          73.33,
+          79.32,
+          38.09,
+          52.11
+        ],
+        "gainR": 64.4,
+        "gainB": 6.5,
+        "gapO": 22.1,
+        "peak": true
+      },
+      {
+        "name": "Avengers",
+        "group": "routers",
+        "config": "",
+        "avg": 71.94,
+        "scores": [
+          71.11,
+          93.2,
+          94.22,
+          76.04,
+          75.2,
+          65.17,
+          61.49,
+          77.25,
+          90.31,
+          70.0,
+          59.33,
+          73.98,
+          79.42,
+          37.8,
+          54.54
+        ],
+        "gainR": 64.6,
+        "gainB": 6.7,
+        "gapO": 22.0,
+        "peak": false
+      }
+    ]
+  },
+  "cost": {
+    "datasets": [
+      "AIME",
+      "LiveMathBench",
+      "LiveCodeBench",
+      "SWE-Bench",
+      "GPQA",
+      "HLE",
+      "MMLU-Pro",
+      "SimpleQA",
+      "ArenaHard",
+      "τ²-Bench"
+    ],
+    "categories": [
+      [
+        "Math",
+        2
+      ],
+      [
+        "Code",
+        2
+      ],
+      [
+        "Knowledge",
+        4
+      ],
+      [
+        "Instructions",
+        1
+      ],
+      [
+        "Tool use",
+        1
+      ]
+    ],
+    "records": [
+      {
+        "name": "Claude-v4",
+        "group": "models",
+        "config": "",
+        "avg": 47.27,
+        "scores": [
+          41.11,
+          61.62,
+          56.34,
+          35.33,
+          71.33,
+          4.79,
+          83.76,
+          15.55,
+          54.08,
+          48.81
+        ],
+        "total": 70.56,
+        "costs": [
+          0.37,
+          0.57,
+          4.35,
+          10.89,
+          0.85,
+          6.98,
+          7.04,
+          2.21,
+          4.88,
+          32.43
+        ]
+      },
+      {
+        "name": "DeepSeek-R1",
+        "group": "models",
+        "config": "",
+        "avg": 57.86,
+        "scores": [
+          84.44,
+          77.84,
+          78.42,
+          28.4,
+          80.67,
+          16.46,
+          85.11,
+          27.7,
+          64.81,
+          34.76
+        ],
+        "total": 59.6,
+        "costs": [
+          0.62,
+          0.83,
+          9.5,
+          3.05,
+          0.97,
+          21.31,
+          7.46,
+          1.85,
+          2.53,
+          11.49
+        ]
+      },
+      {
+        "name": "DeepSeek-V3",
+        "group": "models",
+        "config": "",
+        "avg": 44.41,
+        "scores": [
+          45.56,
+          67.57,
+          65.17,
+          25.2,
+          62.67,
+          3.83,
+          78.87,
+          28.18,
+          60.59,
+          6.43
+        ],
+        "total": 5.0,
+        "costs": [
+          0.04,
+          0.05,
+          0.47,
+          0.7,
+          0.05,
+          0.57,
+          0.53,
+          0.14,
+          0.24,
+          2.2
+        ]
+      },
+      {
+        "name": "DS-V3.1-Tms",
+        "group": "models",
+        "config": "",
+        "avg": 53.11,
+        "scores": [
+          56.67,
+          76.76,
+          65.55,
+          25.47,
+          77.0,
+          9.08,
+          84.49,
+          24.98,
+          66.14,
+          45.0
+        ],
+        "total": 9.05,
+        "costs": [
+          0.05,
+          0.06,
+          0.37,
+          0.7,
+          0.07,
+          1.27,
+          0.5,
+          0.24,
+          0.32,
+          5.45
+        ]
+      },
+      {
+        "name": "Gemini-Flash",
+        "group": "models",
+        "config": "",
+        "avg": 47.84,
+        "scores": [
+          60.0,
+          71.89,
+          58.49,
+          20.27,
+          62.67,
+          7.69,
+          81.33,
+          29.86,
+          55.45,
+          30.71
+        ],
+        "total": 32.88,
+        "costs": [
+          0.7,
+          0.65,
+          2.08,
+          1.21,
+          0.78,
+          20.56,
+          3.35,
+          0.17,
+          1.57,
+          1.81
+        ]
+      },
+      {
+        "name": "Gemini-Pro",
+        "group": "models",
+        "config": "",
+        "avg": 60.8,
+        "scores": [
+          82.22,
+          46.49,
+          77.54,
+          34.53,
+          84.0,
+          21.43,
+          86.73,
+          54.51,
+          77.17,
+          43.33
+        ],
+        "total": 229.89,
+        "costs": [
+          2.8,
+          3.34,
+          43.08,
+          24.09,
+          4.84,
+          81.62,
+          35.5,
+          12.31,
+          10.18,
+          12.13
+        ]
+      },
+      {
+        "name": "GLM-4.6",
+        "group": "models",
+        "config": "",
+        "avg": 55.61,
+        "scores": [
+          86.67,
+          65.41,
+          61.51,
+          21.6,
+          76.67,
+          15.16,
+          81.04,
+          26.36,
+          66.18,
+          55.48
+        ],
+        "total": 62.9,
+        "costs": [
+          0.75,
+          1.27,
+          0.7,
+          1.55,
+          1.59,
+          30.38,
+          9.3,
+          8.01,
+          0.76,
+          8.59
+        ]
+      },
+      {
+        "name": "GPT-5",
+        "group": "models",
+        "config": "",
+        "avg": 65.96,
+        "scores": [
+          87.78,
+          82.16,
+          85.68,
+          16.67,
+          84.33,
+          26.57,
+          88.49,
+          48.47,
+          69.9,
+          69.52
+        ],
+        "total": 125.6,
+        "costs": [
+          1.36,
+          1.43,
+          17.65,
+          7.31,
+          2.3,
+          40.27,
+          10.87,
+          17.09,
+          8.32,
+          18.99
+        ]
+      },
+      {
+        "name": "GPT-5-Chat",
+        "group": "models",
+        "config": "",
+        "avg": 52.47,
+        "scores": [
+          73.33,
+          57.84,
+          60.32,
+          10.13,
+          75.0,
+          5.74,
+          82.13,
+          40.69,
+          67.02,
+          null
+        ],
+        "total": 18.04,
+        "costs": [
+          0.02,
+          0.46,
+          1.23,
+          3.52,
+          0.57,
+          5.35,
+          4.06,
+          0.71,
+          2.12,
+          null
+        ]
+      },
+      {
+        "name": "Intern-S1",
+        "group": "models",
+        "config": "",
+        "avg": 44.57,
+        "scores": [
+          50.0,
+          69.19,
+          47.63,
+          7.6,
+          67.67,
+          9.05,
+          82.13,
+          14.92,
+          67.06,
+          30.48
+        ],
+        "total": 14.02,
+        "costs": [
+          0.14,
+          0.16,
+          2.18,
+          0.85,
+          0.24,
+          3.2,
+          1.68,
+          1.12,
+          0.59,
+          3.88
+        ]
+      },
+      {
+        "name": "Kimi-K2",
+        "group": "models",
+        "config": "",
+        "avg": 54.59,
+        "scores": [
+          70.0,
+          73.51,
+          66.12,
+          24.4,
+          74.67,
+          5.93,
+          80.47,
+          29.24,
+          73.45,
+          48.1
+        ],
+        "total": 14.37,
+        "costs": [
+          0.16,
+          0.19,
+          1.22,
+          1.47,
+          0.18,
+          0.68,
+          1.16,
+          0.14,
+          0.52,
+          8.65
+        ]
+      },
+      {
+        "name": "Qwen3-235B",
+        "group": "models",
+        "config": "",
+        "avg": 55.74,
+        "scores": [
+          80.0,
+          78.92,
+          62.78,
+          16.4,
+          58.67,
+          9.48,
+          83.8,
+          54.33,
+          74.2,
+          38.81
+        ],
+        "total": 6.93,
+        "costs": [
+          0.09,
+          0.07,
+          0.32,
+          0.42,
+          0.02,
+          1.33,
+          0.55,
+          0.06,
+          0.22,
+          3.85
+        ]
+      },
+      {
+        "name": "Qwen3-Thinking",
+        "group": "models",
+        "config": "",
+        "avg": 57.65,
+        "scores": [
+          82.22,
+          53.51,
+          76.78,
+          21.33,
+          80.0,
+          7.69,
+          80.36,
+          49.03,
+          75.09,
+          50.48
+        ],
+        "total": 36.43,
+        "costs": [
+          0.3,
+          0.32,
+          4.45,
+          2.68,
+          0.69,
+          5.39,
+          7.7,
+          3.61,
+          2.39,
+          8.9
+        ]
+      },
+      {
+        "name": "Dataset Oracle",
+        "group": "references",
+        "config": "",
+        "avg": 69.16,
+        "scores": [
+          87.78,
+          82.16,
+          85.68,
+          35.33,
+          84.33,
+          26.57,
+          88.49,
+          54.51,
+          77.17,
+          69.52
+        ],
+        "total": 126.26,
+        "costs": [
+          1.36,
+          1.43,
+          17.65,
+          10.89,
+          2.3,
+          40.27,
+          10.87,
+          12.31,
+          10.18,
+          18.99
+        ]
+      },
+      {
+        "name": "Oracle",
+        "group": "references",
+        "config": "",
+        "avg": 85.66,
+        "scores": [
+          93.33,
+          84.32,
+          91.61,
+          66.0,
+          97.0,
+          50.96,
+          95.2,
+          85.12,
+          99.47,
+          93.57
+        ],
+        "total": 23.04,
+        "costs": [
+          0.12,
+          0.09,
+          3.56,
+          1.86,
+          0.13,
+          9.78,
+          0.65,
+          1.07,
+          0.26,
+          5.52
+        ]
+      },
+      {
+        "name": "OpenRouter",
+        "group": "routers",
+        "config": "",
+        "avg": 49.67,
+        "scores": [
+          43.33,
+          57.3,
+          59.12,
+          11.33,
+          76.33,
+          13.25,
+          86.02,
+          42.91,
+          57.4,
+          null
+        ],
+        "total": 82.31,
+        "costs": [
+          1.8,
+          2.9,
+          4.22,
+          4.44,
+          2.49,
+          37.47,
+          18.06,
+          2.98,
+          7.95,
+          null
+        ]
+      },
+      {
+        "name": "Random Router",
+        "group": "references",
+        "config": "",
+        "avg": 53.45,
+        "scores": [
+          66.67,
+          67.57,
+          66.69,
+          23.33,
+          74.0,
+          10.65,
+          83.16,
+          35.16,
+          68.03,
+          39.29
+        ],
+        "total": 52.17,
+        "costs": [
+          0.27,
+          0.76,
+          6.9,
+          4.8,
+          1.03,
+          16.35,
+          6.98,
+          3.81,
+          2.56,
+          8.72
+        ]
+      },
+      {
+        "name": "HybridLLM",
+        "group": "routers",
+        "config": "",
+        "avg": 57.56,
+        "scores": [
+          80.0,
+          78.91,
+          64.11,
+          16.26,
+          60.67,
+          11.05,
+          83.73,
+          54.24,
+          74.26,
+          52.38
+        ],
+        "total": 18.65,
+        "costs": [
+          0.14,
+          0.29,
+          1.71,
+          0.96,
+          0.2,
+          4.68,
+          0.84,
+          0.08,
+          0.92,
+          8.82
+        ]
+      },
+      {
+        "name": "FrugalGPT",
+        "group": "routers",
+        "config": "",
+        "avg": 59.71,
+        "scores": [
+          80.0,
+          81.08,
+          65.74,
+          15.87,
+          59.67,
+          23.92,
+          83.67,
+          55.22,
+          84.8,
+          47.14
+        ],
+        "total": 59.15,
+        "costs": [
+          0.1,
+          0.11,
+          4.08,
+          4.45,
+          0.29,
+          37.05,
+          0.67,
+          3.23,
+          0.41,
+          8.77
+        ]
+      },
+      {
+        "name": "RouteLLM",
+        "group": "routers",
+        "config": "",
+        "avg": 67.67,
+        "scores": [
+          87.78,
+          81.62,
+          85.74,
+          16.67,
+          84.33,
+          26.14,
+          88.44,
+          55.3,
+          81.16,
+          69.52
+        ],
+        "total": 111.26,
+        "costs": [
+          1.36,
+          1.4,
+          17.65,
+          7.31,
+          2.3,
+          40.67,
+          10.92,
+          2.26,
+          8.41,
+          18.99
+        ]
+      },
+      {
+        "name": "GraphRouter",
+        "group": "routers",
+        "config": "CF",
+        "avg": 56.98,
+        "scores": [
+          80.0,
+          78.92,
+          63.41,
+          16.4,
+          58.67,
+          9.44,
+          83.71,
+          54.19,
+          85.07,
+          40.0
+        ],
+        "total": 6.94,
+        "costs": [
+          0.09,
+          0.07,
+          0.33,
+          0.42,
+          0.02,
+          1.34,
+          0.56,
+          0.06,
+          0.22,
+          3.84
+        ]
+      },
+      {
+        "name": "GraphRouter",
+        "group": "routers",
+        "config": "BL",
+        "avg": 59.7,
+        "scores": [
+          81.11,
+          78.92,
+          72.68,
+          16.4,
+          58.67,
+          17.65,
+          83.73,
+          54.88,
+          84.62,
+          48.33
+        ],
+        "total": 43.29,
+        "costs": [
+          0.13,
+          0.07,
+          9.57,
+          0.49,
+          0.02,
+          23.4,
+          0.56,
+          1.22,
+          0.42,
+          7.41
+        ]
+      },
+      {
+        "name": "GraphRouter",
+        "group": "routers",
+        "config": "PF",
+        "avg": 67.79,
+        "scores": [
+          85.55,
+          80.54,
+          84.41,
+          28.8,
+          85.33,
+          20.28,
+          85.49,
+          57.15,
+          86.31,
+          64.05
+        ],
+        "total": 150.32,
+        "costs": [
+          2.29,
+          0.94,
+          22.13,
+          13.22,
+          4.22,
+          58.14,
+          20.92,
+          6.66,
+          5.75,
+          16.05
+        ]
+      },
+      {
+        "name": "Avengers-Pro",
+        "group": "routers",
+        "config": "α=0.00",
+        "avg": 45.53,
+        "scores": [
+          45.56,
+          66.49,
+          62.71,
+          16.4,
+          58.67,
+          3.92,
+          79.33,
+          54.21,
+          68.01,
+          0.0
+        ],
+        "total": 2.23,
+        "costs": [
+          0.04,
+          0.05,
+          0.31,
+          0.42,
+          0.02,
+          0.57,
+          0.47,
+          0.06,
+          0.3,
+          0.0
+        ]
+      },
+      {
+        "name": "Avengers-Pro",
+        "group": "routers",
+        "config": "α=0.05",
+        "avg": 54.36,
+        "scores": [
+          80.0,
+          78.38,
+          65.55,
+          23.6,
+          77.0,
+          8.33,
+          84.2,
+          54.3,
+          69.42,
+          2.86
+        ],
+        "total": 3.4,
+        "costs": [
+          0.09,
+          0.07,
+          0.37,
+          0.71,
+          0.07,
+          1.16,
+          0.51,
+          0.06,
+          0.3,
+          0.06
+        ]
+      },
+      {
+        "name": "Avengers-Pro",
+        "group": "routers",
+        "config": "α=0.10",
+        "avg": 57.29,
+        "scores": [
+          80.0,
+          78.38,
+          65.36,
+          23.73,
+          77.0,
+          8.98,
+          84.11,
+          54.3,
+          69.34,
+          31.67
+        ],
+        "total": 4.4,
+        "costs": [
+          0.09,
+          0.07,
+          0.37,
+          0.71,
+          0.07,
+          1.3,
+          0.51,
+          0.06,
+          0.28,
+          0.94
+        ]
+      },
+      {
+        "name": "Avengers-Pro",
+        "group": "routers",
+        "config": "α=0.15",
+        "avg": 57.52,
+        "scores": [
+          80.0,
+          78.38,
+          65.3,
+          23.6,
+          77.0,
+          8.98,
+          84.09,
+          54.3,
+          69.03,
+          34.52
+        ],
+        "total": 4.57,
+        "costs": [
+          0.09,
+          0.07,
+          0.37,
+          0.71,
+          0.07,
+          1.3,
+          0.51,
+          0.06,
+          0.28,
+          1.1
+        ]
+      },
+      {
+        "name": "Avengers-Pro",
+        "group": "routers",
+        "config": "α=0.20",
+        "avg": 57.79,
+        "scores": [
+          80.0,
+          78.38,
+          67.7,
+          23.6,
+          77.0,
+          9.07,
+          84.22,
+          54.35,
+          69.07,
+          34.52
+        ],
+        "total": 5.37,
+        "costs": [
+          0.09,
+          0.07,
+          1.15,
+          0.71,
+          0.07,
+          1.32,
+          0.52,
+          0.06,
+          0.28,
+          1.1
+        ]
+      },
+      {
+        "name": "Avengers-Pro",
+        "group": "routers",
+        "config": "α=0.25",
+        "avg": 58.46,
+        "scores": [
+          80.0,
+          78.38,
+          71.42,
+          24.13,
+          77.0,
+          9.1,
+          84.27,
+          54.36,
+          69.78,
+          36.19
+        ],
+        "total": 7.21,
+        "costs": [
+          0.09,
+          0.07,
+          2.06,
+          0.71,
+          0.07,
+          1.39,
+          0.58,
+          0.06,
+          0.28,
+          1.88
+        ]
+      },
+      {
+        "name": "Avengers-Pro",
+        "group": "routers",
+        "config": "α=0.30",
+        "avg": 59.7,
+        "scores": [
+          80.0,
+          78.38,
+          75.02,
+          24.13,
+          77.0,
+          9.35,
+          84.33,
+          54.33,
+          69.73,
+          44.76
+        ],
+        "total": 11.13,
+        "costs": [
+          0.09,
+          0.07,
+          3.62,
+          0.71,
+          0.07,
+          1.65,
+          0.61,
+          0.06,
+          0.43,
+          3.81
+        ]
+      },
+      {
+        "name": "Avengers-Pro",
+        "group": "routers",
+        "config": "α=0.35",
+        "avg": 60.38,
+        "scores": [
+          80.0,
+          78.38,
+          76.28,
+          23.87,
+          77.0,
+          9.75,
+          84.62,
+          54.36,
+          70.0,
+          49.52
+        ],
+        "total": 14.44,
+        "costs": [
+          0.09,
+          0.07,
+          4.32,
+          1.04,
+          0.07,
+          2.44,
+          0.74,
+          0.1,
+          0.61,
+          4.95
+        ]
+      },
+      {
+        "name": "Avengers-Pro",
+        "group": "routers",
+        "config": "α=0.40",
+        "avg": 62.22,
+        "scores": [
+          80.0,
+          78.38,
+          76.59,
+          24.13,
+          77.33,
+          22.07,
+          84.62,
+          54.35,
+          70.66,
+          54.05
+        ],
+        "total": 45.05,
+        "costs": [
+          0.09,
+          0.07,
+          4.46,
+          1.51,
+          0.2,
+          29.2,
+          1.21,
+          0.12,
+          1.08,
+          7.1
+        ]
+      },
+      {
+        "name": "Avengers-Pro",
+        "group": "routers",
+        "config": "α=0.45",
+        "avg": 63.05,
+        "scores": [
+          80.0,
+          78.92,
+          76.66,
+          24.67,
+          78.0,
+          25.52,
+          85.02,
+          54.41,
+          70.35,
+          56.9
+        ],
+        "total": 55.86,
+        "costs": [
+          0.09,
+          0.08,
+          5.01,
+          1.65,
+          0.32,
+          37.98,
+          1.53,
+          0.14,
+          1.46,
+          7.6
+        ]
+      },
+      {
+        "name": "Avengers-Pro",
+        "group": "routers",
+        "config": "α=0.50",
+        "avg": 63.71,
+        "scores": [
+          80.0,
+          78.38,
+          77.22,
+          24.67,
+          78.67,
+          25.96,
+          86.49,
+          54.44,
+          69.65,
+          61.67
+        ],
+        "total": 62.75,
+        "costs": [
+          0.42,
+          0.49,
+          5.75,
+          1.93,
+          0.64,
+          39.14,
+          3.29,
+          0.19,
+          1.98,
+          8.93
+        ]
+      },
+      {
+        "name": "Avengers-Pro",
+        "group": "routers",
+        "config": "α=0.55",
+        "avg": 64.39,
+        "scores": [
+          82.22,
+          77.3,
+          79.18,
+          24.67,
+          79.67,
+          26.08,
+          87.31,
+          54.56,
+          69.38,
+          63.57
+        ],
+        "total": 68.9,
+        "costs": [
+          0.53,
+          0.63,
+          9.29,
+          1.65,
+          0.77,
+          39.42,
+          4.38,
+          0.23,
+          2.77,
+          9.25
+        ]
+      },
+      {
+        "name": "Avengers-Pro",
+        "group": "routers",
+        "config": "α=0.60",
+        "avg": 65.27,
+        "scores": [
+          82.22,
+          77.3,
+          81.14,
+          28.53,
+          79.67,
+          26.14,
+          87.49,
+          54.7,
+          70.53,
+          65.0
+        ],
+        "total": 78.17,
+        "costs": [
+          0.53,
+          0.63,
+          11.94,
+          5.26,
+          0.77,
+          39.66,
+          4.69,
+          0.96,
+          3.34,
+          10.41
+        ]
+      },
+      {
+        "name": "Avengers-Pro",
+        "group": "routers",
+        "config": "α=0.65",
+        "avg": 66.21,
+        "scores": [
+          84.44,
+          77.3,
+          82.46,
+          33.07,
+          80.0,
+          26.17,
+          87.44,
+          55.15,
+          71.11,
+          65.0
+        ],
+        "total": 87.34,
+        "costs": [
+          0.62,
+          0.76,
+          13.53,
+          9.32,
+          1.4,
+          39.84,
+          5.8,
+          1.53,
+          3.91,
+          10.63
+        ]
+      },
+      {
+        "name": "Avengers-Pro",
+        "group": "routers",
+        "config": "α=0.70",
+        "avg": 66.79,
+        "scores": [
+          84.44,
+          77.3,
+          84.79,
+          34.53,
+          81.0,
+          26.14,
+          87.71,
+          55.27,
+          71.95,
+          64.76
+        ],
+        "total": 95.21,
+        "costs": [
+          0.62,
+          0.78,
+          16.45,
+          10.38,
+          1.69,
+          40.06,
+          7.49,
+          1.71,
+          4.49,
+          11.55
+        ]
+      },
+      {
+        "name": "Avengers-Pro",
+        "group": "routers",
+        "config": "α=0.75",
+        "avg": 67.08,
+        "scores": [
+          83.33,
+          78.38,
+          85.05,
+          34.53,
+          82.33,
+          26.11,
+          87.69,
+          56.66,
+          71.46,
+          65.24
+        ],
+        "total": 99.71,
+        "costs": [
+          0.81,
+          0.83,
+          16.6,
+          10.38,
+          2.06,
+          40.06,
+          7.94,
+          2.71,
+          4.8,
+          13.52
+        ]
+      },
+      {
+        "name": "Avengers-Pro",
+        "group": "routers",
+        "config": "α=0.80",
+        "avg": 67.88,
+        "scores": [
+          85.56,
+          81.08,
+          85.74,
+          34.53,
+          82.33,
+          26.11,
+          87.84,
+          56.73,
+          72.39,
+          66.43
+        ],
+        "total": 104.41,
+        "costs": [
+          1.19,
+          1.2,
+          17.4,
+          10.38,
+          2.06,
+          40.67,
+          8.59,
+          3.54,
+          5.2,
+          14.19
+        ]
+      },
+      {
+        "name": "Avengers-Pro",
+        "group": "routers",
+        "config": "α=0.85",
+        "avg": 68.4,
+        "scores": [
+          85.56,
+          80.54,
+          85.74,
+          35.47,
+          84.33,
+          26.23,
+          88.04,
+          56.8,
+          73.94,
+          67.38
+        ],
+        "total": 110.14,
+        "costs": [
+          1.19,
+          1.24,
+          17.4,
+          12.61,
+          2.3,
+          40.91,
+          9.53,
+          4.77,
+          5.86,
+          14.34
+        ]
+      },
+      {
+        "name": "Avengers-Pro",
+        "group": "routers",
+        "config": "α=0.90",
+        "avg": 68.49,
+        "scores": [
+          85.56,
+          80.54,
+          85.74,
+          34.8,
+          84.33,
+          26.2,
+          88.0,
+          57.18,
+          74.65,
+          67.86
+        ],
+        "total": 116.01,
+        "costs": [
+          1.19,
+          1.24,
+          17.4,
+          15.72,
+          2.3,
+          41.08,
+          9.71,
+          5.88,
+          6.39,
+          15.11
+        ]
+      },
+      {
+        "name": "Avengers-Pro",
+        "group": "routers",
+        "config": "α=0.95",
+        "avg": 68.58,
+        "scores": [
+          85.56,
+          80.54,
+          85.8,
+          35.47,
+          83.67,
+          26.3,
+          87.98,
+          57.2,
+          75.22,
+          68.1
+        ],
+        "total": 123.62,
+        "costs": [
+          1.19,
+          1.24,
+          17.27,
+          17.18,
+          2.91,
+          41.43,
+          12.17,
+          6.6,
+          6.69,
+          16.94
+        ]
+      },
+      {
+        "name": "Avengers-Pro",
+        "group": "routers",
+        "config": "α=1.00",
+        "avg": 68.58,
+        "scores": [
+          85.56,
+          80.54,
+          85.11,
+          35.2,
+          83.33,
+          26.36,
+          88.16,
+          57.55,
+          75.88,
+          68.1
+        ],
+        "total": 132.98,
+        "costs": [
+          1.19,
+          1.25,
+          18.73,
+          19.74,
+          4.39,
+          41.54,
+          14.57,
+          7.58,
+          7.06,
+          16.93
+        ]
+      }
+    ],
+    "metrics": {
+      "Avengers-Pro": {
+        "perfGain": 4.0,
+        "costSave": 31.7,
+        "paretoDist": 0.001
+      },
+      "GraphRouter": {
+        "perfGain": 2.8,
+        "costSave": -19.7,
+        "paretoDist": 0.087
+      },
+      "RouteLLM": {
+        "perfGain": 2.6,
+        "costSave": 11.4,
+        "paretoDist": 0.037
+      },
+      "FrugalGPT": {
+        "perfGain": -9.5,
+        "costSave": null,
+        "paretoDist": 0.152
+      },
+      "HybridLLM": {
+        "perfGain": -12.7,
+        "costSave": null,
+        "paretoDist": 0.062
+      },
+      "OpenRouter": {
+        "perfGain": -24.7,
+        "costSave": null,
+        "paretoDist": 0.394
+      }
+    }
+  }
+};
+</script>
+
+<!-- ui.js -->
+<script>
+"use strict";
+
+const data = window.LRB_RESULTS;
+const github = "https://github.com/ynulihao/LLMRouterBench";
+const dataset = "https://huggingface.co/datasets/NPULH/LLMRouterBench";
+const $ = id => document.getElementById(id);
+const params = new URLSearchParams(location.search);
+const state = {
+  cn: params.get("lang") === "zh",
+  cost: params.get("track") !== "performance",
+  group: "routers", sort: "", dir: -1, search: "", picks: new Map(),
+  matrixSort: null, matrixDir: -1, budget: 230, point: null, showReferences: false,
+};
+const t = (en, zh) => state.cn ? zh : en;
+const tr = () => state.cost ? data.cost : data.performance;
+const rows = () => tr().records;
+const signed = n => n == null ? "—" : (n > 0 ? "+" : n < 0 ? "−" : "") + Math.abs(n).toFixed(1) + "%";
+const pct = n => n == null ? "—" : n.toFixed(2) + "%";
+const usd = n => n == null ? "—" : "$" + n.toFixed(2);
+const paper = number => data.paper + "#page=" + number;
+const esc = v => String(v).replaceAll("&","&amp;").replaceAll('"',"&quot;").replaceAll("<","&lt;").replaceAll(">","&gt;");
+const parts = name => rows().filter(r => r.name === name);
+const groupLabel = key => ({routers:t("Routers","路由方法"),models:t("Base models","单模型"),references:t("References","参照项")})[key];
+const dom = () => ["#315ede","#8650c9","#0b9488","#e38c28","#d35b72"];
+const category = c => !state.cn ? c : ({Math:"数学",Code:"代码",Logic:"逻辑",Knowledge:"知识",Affective:"情感",Instructions:"指令遵循","Tool use":"工具使用"})[c];
+const nameWithConfig = r => r.name + (r.config ? " · " + r.config : "");
+const formatPoint = r => nameWithConfig(r) + "  ·  " + usd(r.total) + "  ·  " + pct(r.avg);
+function link(url, label, iconName = "", style = "") {
+  return `<a href="${esc(url)}" class="${style}" target="_blank" rel="noopener noreferrer">${iconName ? icon(iconName) : ""}${label}</a>`;
+}
+
+const glyphs = {
+  paper:'<path d="M14 2.8H6a2 2 0 0 0-2 2v14.4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8.8L14 2.8ZM14 3v6h6M8 13h8M8 17h5"/>',
+  dataset:'<ellipse cx="12" cy="5.5" rx="8.5" ry="3.2"/><path d="M3.5 5.5v13c0 4.3 17 4.3 17 0v-13M3.5 12c0 4.3 17 4.3 17 0"/>',
+  book:'<path d="M12 6C9 3.5 5.5 3.2 2 4.3v15c3-.9 6.6-.7 10 1.3 3.4-2 7-2.2 10-1.3v-15C18.5 3.2 15 3.5 12 6Zm0 0v14.5"/>',
+  issue:'<circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="3.2" fill="currentColor" stroke="none"/>',
+  download:'<path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4M12 3v12m-5-5 5 5 5-5"/>',
+  search:'<circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 5.5 5.5"/>',
+  close:'<path d="M5 5l14 14M5 19 19 5"/>',
+  down:'<path d="m6 9 6 6 6-6"/>',
+  next:'<path d="m9 5 7 7-7 7"/>',
+  tick:'<path d="m4 12 5 5L20 6"/>',
+  check:'<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',
+  sort:'<path d="m7 9 5-5 5 5m-10 6 5 5 5-5"/>',
+  desc:'<path d="M12 4v16m-6-6 6 6 6-6"/>',
+  info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.4"/>',
+  compare:'<rect x="2.5" y="6" width="7" height="15" rx="1.5"/><rect x="14.5" y="3" width="7" height="15" rx="1.5"/>',
+  performance:'<path d="M3 20h18M5 16V9h3v7zm6 0V4h3v12zm6 0v-5h3v5z"/>',
+  cost:'<path d="M3 3v18h18M6 15l5-7 4 4 6-8"/><circle cx="6" cy="15" r="1"/><circle cx="11" cy="8" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="21" cy="4" r="1"/>',
+  copy:'<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/>',
+  globe:'<circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.5" ry="9.5"/><path d="M3 12h18"/>',
+  code:'<path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/>',
+  menu:'<path d="M3 6h18M3 12h18M3 18h18"/>',
+  github:'<path fill="currentColor" stroke="none" d="M12 .9a11.2 11.2 0 0 0-3.54 21.82c.56.1.76-.24.76-.54v-2.11c-3.12.68-3.77-1.33-3.77-1.33-.51-1.29-1.24-1.64-1.24-1.64-1.02-.69.08-.68.08-.68 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.62 1.22 3.27.93.1-.73.39-1.22.71-1.5-2.49-.28-5.1-1.24-5.1-5.53 0-1.22.43-2.22 1.15-3-.12-.29-.5-1.42.11-2.96 0 0 .94-.3 3.08 1.15a10.84 10.84 0 0 1 5.6 0c2.14-1.45 3.08-1.15 3.08-1.15.61 1.54.23 2.67.11 2.96.72.78 1.15 1.78 1.15 3 0 4.3-2.62 5.24-5.11 5.52.4.35.76 1.03.76 2.08v3.1c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .9Z"/>',
+};
+function icon(key,size=17) {
+  return `<svg class="ico" aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">${glyphs[key]}</svg>`;
+}
+
+// Route bundles meet at two layers of nodes and fan back out.
+function routingArt(){
+  const xs=[-20,163,365,578,805];
+  const ys=[
+    [12,29,48,64,83,102,123,141,157,178,198,215],
+    [45,45,45,110,110,110,110,110,173,173,173,173],
+    [156,45,100,156,100,45,100,156,45,100,156,100],
+    [85,31,85,190,135,85,31,135,135,190,135,85],
+    [50,-5,102,179,160,70,24,128,87,229,186,48]
+  ];
+  const inks=["#2e62dc","#675ee9","#16ada2","#427beb"];
+  let lines="", points="";
+  for(let layer=0;layer<xs.length-1;layer++){
+    const edges = new Set();
+    ys[layer].forEach((y,i)=>{
+      const z=ys[layer+1][i], a=xs[layer], b=xs[layer+1];
+      if(edges.has(y+"-"+z))return;
+      edges.add(y+"-"+z);
+      const ink=inks[[45,31].includes(z)?1:[135,156,173,190].includes(z)?2:0];
+      const path=`M ${a} ${y} C ${a+95} ${y} ${b-95} ${z} ${b} ${z}`;
+      const active=(layer===0 && i===7)||(layer===1&&y===110&&z===45)||(layer===2&&y===45&&z===85)||(layer===3&&y===85&&z===50);
+      lines+=`<path d="${path}" fill="none" stroke="${active?'#315ff2':ink}" stroke-width="${active?2.6:1.25}" opacity="${active?1:.36}"/>`;
+    })
+  }
+  [1,2,3].forEach(l=>{
+    [...new Set(ys[l])].forEach(y=>{
+      const active=l===1?y===110:l===2?y===45:y===85;
+      const col=active?"#315ff2":y>=135?"#19a99f":y<=50?"#7163e9":"#477eea";
+      points+=`<g transform="translate(${xs[l]} ${y})"><circle r="${active?14:10}" fill="${col}" opacity=".09"/><circle r="${active?7:5}" stroke="white" stroke-width="2" fill="${col}"/></g>`;
+    })
+  })
+  return `<div class="art" aria-hidden="true"><svg viewBox="0 0 787 224" preserveAspectRatio="none">${lines+points}</svg></div>`;
+}
+
+const marks={
+  "Oracle":["#4866b0",'<g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/></g><circle cx="12" cy="12" r="2"/>'],
+  "Dataset Oracle":["#7260a9",'<g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></g><rect x="13" y="13" width="9" height="9" rx="2"/>'],
+  "Random Router":["#377e80",'<path d="M3 6h2c6 0 8 12 14 12h2m-3-3 3 3-3 3M3 18h2c2 0 3-1 5-3.6M14 9c1.5-2 2.8-3 5-3h2m-3-3 3 3-3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'],
+  "Avengers": ["#335ef2",'<path d="M1 22 10 3h4l9 19h-5l-6-13-6 13zm8-3 3-6 3 6z"/>'],
+  "Avengers-Pro": ["#335ef2",'<path d="M1 22 10 3h4l9 19h-5l-6-13-6 13zm8-3 3-6 3 6z"/>'],
+  "MODEL-SAT":["#7952cb",'<path d="m12 1 11 6-11 6L1 7zm-11 9 11 6 11-6v3l-11 6-11-6zm0 6 11 6 11-6v2l-11 6-11-6z"/>'],
+  "EmbedLLM":["#008d80",'<path d="M2 4h20l-4 4H2zm0 6h15l-4 4H2zm0 6h20l-4 4H2z"/>'],
+  "GraphRouter":["#db7219",'<path d="M5 17 6 6 19 10l-4 10L6 6m-1 11 14-7" stroke="currentColor" stroke-width="1.7" fill="none"/><circle cx="5" cy="17" r="3.1"/><circle cx="6" cy="5" r="3.1"/><circle cx="19" cy="10" r="3.1"/><circle cx="15" cy="20" r="3.1"/>'],
+  "RouterDC":["#bf446e",'<path d="M3 3h12a6 6 0 0 1 0 12l7 6h-7l-7-7v7H3zm5 4v4h6a2 2 0 1 0 0-4z" fill-rule="evenodd"/>'],
+  "RouteLLM":["#008d80",'<path d="m2 3 19 7v4L2 21l5-9z"/><circle cx="10" cy="12" r="2" fill="white"/>'],
+  "FrugalGPT":["#7952cb",'<path d="m4 2 18 0-3 5H9v3h9l-3 5H9v7H4z"/>'],
+  "HybridLLM":["#bf446e",'<path d="M1 4h5v6h12V4h5v16h-5v-6H6v6H1z"/><circle cx="12" cy="6" r="3"/>'],
+  "OpenRouter":["#55647e",'<path d="M1 11h4c7 0 5-7 12-7V1l6 5-6 5V8c-5 0-6 7-12 7H1zm12 1c1 2 2 3 4 3v-3l6 5-6 5v-3c-3 0-5-2-6-5z"/>']
+};
+function color(name){return marks[name]?.[0] || "#546d8b"}
+function mark(name) {
+  return `<span class="mark" style="--ink:${color(name)}">${marks[name]?`<svg width="21" height="21" aria-hidden="true" fill="currentColor" viewBox="0 0 24 24">${marks[name][1]}</svg>`:esc(name[0])}</span>`;
+}
+function banner() {
+  const brand=`<a class="brand" href="./" aria-label="LLMRouterBench"><span class="lr"><img alt="" src="https://raw.githubusercontent.com/ynulihao/LLMRouterBench/811df08b1b37646064eeb8cb6acfd498bf99885a/assets/logo.png"></span>LLMRouterBench</a>`;
+  $("header").innerHTML=`<div class="wrap top">${brand}
+    <nav>
+      <button class="on" data-act="home">${t("Leaderboard","排行榜")}</button>
+      <button data-act="compare">${t("Compare","方法对比")}</button>
+      <button data-act="metrics">${t("Metrics","指标")}</button>
+    </nav>
+    <div class="push top-actions">
+      <button class="language" data-act="lang" aria-label="${t('Switch to Chinese','Switch to English')}">${icon('globe',16)}${t('中文','EN')}</button>
+      ${link(github,'<span>GitHub</span>','github','git')}
+      ${issueEntry("primary")}
+      <button data-act="menu" class="mobile" aria-label="${t('Menu','菜单')}">${icon('menu',22)}</button>
+    </div></div>`;
+  $("masthead").innerHTML=`${routingArt()}<div class="wrap intro">
+    <div class="intro-title"><h1>${t("LLM Routing Leaderboard","大语言模型路由排行榜")}</h1></div>
+    <div class="resources">${link(data.paper,t('Paper','论文'),'paper')}${link(dataset,t('Dataset','数据集'),'dataset')}<button data-act="cite" title="BibTeX">${icon("copy",16)}${t("Cite","引用")}</button><button data-act="guide">${icon("code",18)}${t('Agent guide','Agent 指南')}</button>
+    </div></div>`;
+  $("footer").innerHTML=`<div class="wrap"><span>LLMRouterBench</span><div>
+    <button data-act="metrics">${t('Metrics','指标')}</button>
+    <button data-act="cite">${icon("copy",16)}${t("Cite","引用")}</button>
+    ${link(github,"GitHub","github")}</div></div>`;
+  document.documentElement.lang=state.cn?"zh-Hans":"en";
+  document.title=t("LLM Routing Leaderboard","大语言模型路由排行榜")+" · LLMRouterBench";
+}
+</script>
+
+<!-- sources.js -->
+<script>
+"use strict";
+const citation="@article{li2026llmrouterbench,\n  title   = {LLMRouterBench: A Massive Benchmark and Unified Framework for LLM Routing},\n  author  = {Li, Hao and Zhang, Yiqun and Guo, Zhaoyan and Wang, Chenxu and Tang, Shengji and Zhang, Qiaosheng and Chen, Yang and Qi, Biqing and Ye, Peng and Bai, Lei and Wang, Zhen and Hu, Shuyue},\n  journal = {arXiv preprint arXiv:2601.07206},\n  year    = {2026}\n}";
+const sources={
+  "Avengers": {
+    "title": "The Avengers: A Simple Recipe for Uniting Smaller Language Models to Challenge Proprietary Giants",
+    "paper": "https://arxiv.org/abs/2505.19797",
+    "code": "https://github.com/ZhangYiqun018/Avengers"
+  },
+  "Avengers-Pro": {
+    "title": "Beyond GPT-5: Making LLMs Cheaper and Better via Performance-Efficiency Optimized Routing",
+    "paper": "https://arxiv.org/abs/2508.12631",
+    "code": "https://github.com/ZhangYiqun018/AvengersPro"
+  },
+  "RouterDC": {
+    "title": "RouterDC: Query-Based Router by Dual Contrastive Learning for Assembling Large Language Models",
+    "paper": "https://arxiv.org/abs/2409.19886",
+    "code": "https://github.com/shuhao02/RouterDC"
+  },
+  "MODEL-SAT": {
+    "title": "Capability Instruction Tuning: A New Paradigm for Dynamic LLM Routing",
+    "paper": "https://arxiv.org/abs/2502.17282",
+    "code": "https://github.com/ynulihao/LLMRouterBench/tree/main/baselines/MODEL-SAT",
+    "reproduction": true
+  },
+  "EmbedLLM": {
+    "title": "EmbedLLM: Learning Compact Representations of Large Language Models",
+    "paper": "https://arxiv.org/abs/2410.02223",
+    "code": "https://github.com/richardzhuang0412/EmbedLLM"
+  },
+  "GraphRouter": {
+    "title": "GraphRouter: A Graph-based Router for LLM Selections",
+    "paper": "https://arxiv.org/abs/2410.03834",
+    "code": "https://github.com/ulab-uiuc/GraphRouter"
+  },
+  "FrugalGPT": {
+    "title": "FrugalGPT: How to Use Large Language Models While Reducing Cost and Improving Performance",
+    "paper": "https://arxiv.org/abs/2305.05176",
+    "code": "https://github.com/stanford-futuredata/FrugalGPT"
+  },
+  "HybridLLM": {
+    "title": "Hybrid LLM: Cost-Efficient and Quality-Aware Query Routing",
+    "paper": "https://arxiv.org/abs/2404.14618",
+    "code": "https://github.com/microsoft/best-route-llm"
+  },
+  "RouteLLM": {
+    "title": "RouteLLM: Learning to Route LLMs with Preference Data",
+    "paper": "https://arxiv.org/abs/2406.18665",
+    "code": "https://github.com/lm-sys/RouteLLM"
+  },
+  "OpenRouter": {
+    "docs": "https://openrouter.ai/docs/guides/routing/routers/auto-router"
+  }
+};
+
+function references(name, full=false) {
+  const s=sources[name];
+  if (!s) return "";
+  const item=(href, glyph, label, tip)=>`<a href="${href}" target="_blank" rel="noopener noreferrer" aria-label="${name} · ${label}" data-tip="${esc(tip)}" title="${esc(tip)}">${icon(glyph,17)}${full?label:""}</a>`;
+  const code=s.reproduction?t("GitHub · reproduction","GitHub · 复现代码"):"GitHub";
+  return `<div class="ref-links${full?' text-links':''}">${s.docs?
+    item(s.docs,"book",t("Documentation","官方文档"),"OpenRouter · Auto Router"):
+    item(s.paper,"paper",t("Paper","原始论文"),s.title)+item(s.code,"github",code,s.reproduction?t("LLMRouterBench reimplementation","LLMRouterBench 复现代码"):s.code.split("github.com/")[1])}</div>`;
+}
+async function cite(){
+  let ok=false;
+  try {await navigator.clipboard.writeText(citation);ok=true} catch {
+    const a=document.createElement("textarea");
+    a.value=citation;
+    a.style.cssText="position:fixed;top:0;left:0;opacity:0";
+    document.body.append(a);
+    a.select();
+    try{ok=document.execCommand("copy")}catch{}
+    a.remove();
+  }
+  if(ok)message(t("BibTeX copied to clipboard","BibTeX 已复制到剪贴板"));
+  else {
+    modal(t("Copy BibTeX","复制 BibTeX"),`<p>${t("Clipboard access is blocked. Copy the selected citation.","浏览器限制了剪贴板访问，请复制已选中的引用。")}</p><textarea readonly id="citation">${esc(citation)}</textarea>`);
+    $("citation").select();
+  }
+}
+</script>
+
+<!-- board.js -->
+<script>
+"use strict";
+
+// Keep the original pairing between the peak score and the corresponding cost.
+// In the case of ties only the cheaper of the tied rows represents a method.
+function representatives(group=state.group){
+  const map=new Map();
+  for(const row of rows().filter(r=>r.group===group)){
+    const old=map.get(row.name);
+    if(!old || old.avg<row.avg || (old.avg===row.avg && old.total>row.total))map.set(row.name,row);
+  }
+  const primary=state.cost && group==="routers"?"costSave":"avg";
+  const items=Array.from(map.values(),r=>({...r,...(state.cost?data.cost.metrics[r.name]:{})}));
+  const compare=(a,b)=>order(a,b,primary,-1);
+  items.sort(compare);
+  let rank=0;
+  return items.map((r,i)=>{
+    if(i===0 || compare(items[i-1],r)!==0)rank=i+1;
+    return {...r,rank:group==="references"?null:rank};
+  });
+}
+function order(a,b,key,dir){
+  const x=a[key],y=b[key];
+  // Methods below the accuracy target still rank, after all qualifying methods.
+  if(key==="costSave" && x==null && y==null)return order(a,b,"perfGain",-1);
+  if(x==null&&y==null)return (b.avg||0)-(a.avg||0);
+  if(x==null||y==null)return x==null?1:-1;
+  return dir*(typeof x==="string"?x.localeCompare(y):x-y);
+}
+function boardRows(group=state.group){
+  const items=representatives(group);
+  return group==="routers"?items.concat(representatives("references")):items;
+}
+function boardLabel(group=state.group){
+  return group==="routers"?t("Routers & references","路由方法与参照项"):groupLabel(group);
+}
+function viewRows(){
+  const q=state.search.trim().toLowerCase();
+  const items=boardRows().filter(r=>r.name.toLowerCase().includes(q));
+  if(state.sort)items.sort((a,b)=>a.group===b.group?order(a,b,state.sort,state.dir):a.group==="references"?1:-1);
+  return items;
+}
+function updateURL(){
+  const url=new URL(location.href);
+  url.searchParams.delete("track"); url.searchParams.delete("lang");
+  url.searchParams.set("track",state.cost?"cost":"performance");
+  if(state.cn)url.searchParams.set("lang","zh");
+  try{history.replaceState(null,"",url)}catch{}
+}
+function switchTrack(cost){
+  if(state.cost===cost)return;
+  Object.assign(state,{cost,point:null,budget:230});
+  switchGroup("routers");
+  refreshIssueEntries();
+  updateURL();
+}
+function switchGroup(group){
+  Object.assign(state,{group,sort:"",search:"",matrixSort:null,dir:-1,picks:new Map()});
+  render();
+}
+function render(){
+  const n=rows().filter(r=>r.group==="models").length, d=tr().datasets.length;
+  $("tracks").innerHTML=`<div class="tracks" role="group" aria-label="${t("Track","赛道")}">
+    <button data-act="cost" aria-pressed="${state.cost}">${icon("cost",19)}${t("Performance–Cost","性能与成本")}</button>
+    <button data-act="perf" aria-pressed="${!state.cost}">${icon("performance",19)}${t("Performance","性能")}</button></div>
+    <div class="metadata">${t(n+" models",n+" 个模型")}<i></i>${t(d+" datasets",d+" 个数据集")}<i></i>${t("5 seeds","5 个种子")}</div>`;
+  $("toolbar").innerHTML=`<div class="switch" role="group" aria-label="${t('Category','类别')}">${["routers","models"].map(g=>`<button aria-pressed="${state.group===g}" data-act="group" data-key="${g}">${boardLabel(g)} <span>${boardRows(g).length}</span></button>`).join("")}</div>
+    <div class="tools"><label class="search">${icon("search")}<input type="search" autocomplete="off" id="query" placeholder="${state.group==="routers"?t("Search methods","搜索方法或参照项"):t("Search models","搜索模型")}" aria-label="${t("Search","搜索")}" value="${esc(state.search)}"></label>
+      <button class="bordered" data-act="export">${icon("download",16)}${t('Export','导出')}${icon("down",14)}</button>
+    </div>`;
+  updateView();
+  if(state.cost && state.group==="routers")explorer();
+  else $("explore").replaceChildren();
+}
+function defs(){
+  const isCost=state.cost && state.group==="routers";
+  return {
+    avg:isCost?t("Peak AvgAcc","最高 AvgAcc"):t("Average accuracy","平均准确率"),
+    total:isCost?t("Cost at peak","对应成本"):t("Total cost","总成本"),
+    gainR:t("Gain@R","相对随机提升"), gainB:t("Gain@B","相对单模提升"), gapO:t("Gap@O","距最优差距"),
+    perfGain:"PerfGain", costSave:"CostSave",paretoDist:"ParetoDist",
+    rank:"#",name:state.group==="routers"?t("Router","路由方法"):state.group==="references"?t("Reference","参照项"):t("Model","模型"),
+    sources:t("Links","链接"),profile:t("Dataset scores","分数据集得分"),
+  };
+}
+function metricNotes(){
+  return {
+    rank:state.cost && state.group==="routers"
+      ?t("Ranked by CostSave, then by PerfGain for routers below the accuracy target.","达标方法按 CostSave 降序排名，未达标方法随后按 PerfGain 降序排名。")
+      :t("Ranked by average accuracy.","按平均准确率降序排名。"),
+    avg:t("Unweighted mean of dataset scores. Higher is better.","各数据集得分的等权平均值，越高越好。"),
+    total:t("Inference cost in USD for the displayed configuration.","所示配置的总推理费用，单位为美元。"),
+    gainR:t("Mean relative gain over random routing, computed per dataset.","各数据集相对随机路由的提升率均值。"),
+    gainB:t("Mean relative gain over the best single model, computed per dataset.","各数据集相对最佳单模型的提升率均值。"),
+    gapO:t("Mean relative gap to the per-query oracle. Lower is better.","与逐题最优选择的相对差距均值，越低越好。"),
+    perfGain:t("Maximum relative gain in average accuracy over GPT-5.","最高平均准确率相对 GPT-5 的提升率。"),
+    costSave:t("Maximum savings at or above GPT-5 accuracy. A dash means the target was missed.","达到 GPT-5 准确率时的最高节省比例。横线表示未达标。"),
+    paretoDist:t("Average normalized distance to the paper’s Pareto frontier. Lower is better.","与论文帕累托前沿的平均归一化距离，越低越好。"),
+    profile:t("One bar per dataset, in paper order. Select a row for values.","每根柱对应一个数据集，顺序与论文一致。点击该行查看数值。")
+  };
+}
+function columns(){
+  let metrics=[];
+  if(state.group==="routers")metrics=state.cost?["total","perfGain","costSave","paretoDist"]:["gainR","gainB","gapO"];
+  else if(state.cost)metrics=["total"];
+  return ["rank","name","avg",...metrics,"profile",...(state.group==="routers"?["sources"]:[])];
+}
+function heading(k){
+  const sort=state.sort||(state.cost&&state.group==="routers"?"costSave":"avg");
+  const hot=sort===k, direction=state.sort?state.dir:-1;
+  const tag=k==="profile"||k==="sources"||k==="rank"?"span":"button", note=metricNotes()[k];
+  return `<th scope="col" class="m-${k}" ${hot?'aria-sort="'+(direction===-1?'descending':'ascending')+'"':""}>
+    <${tag} ${tag==="span"?"":'data-act="sort" data-key="'+k+'"'} ${note?'data-tip="'+esc(note)+'"':''} class="sort ${hot?'active':''}">${defs()[k]}${tag==="span"?"":hot?`<span class="${direction===1?"flip":""}">${icon("desc",14)}</span>`:icon("sort",14)}</${tag}>
+  </th>`;
+}
+function metric(r,k){
+  if(k==="sources")return references(r.name);
+  if(k==="avg")return `<div class="av"><strong>${pct(r.avg)}</strong><div class="rail"><i style="width:${r.avg}%;--ink:${color(r.name)}"></i></div></div>`;
+  if(k==="rank")return r.rank||"—";
+  if(k==="name")return `<button class="entity" data-act="details" data-key="${r.name}">${mark(r.name)}<b>${r.name}${r.peak?`<sup data-tip="${t("Test-set peak","测试集峰值")}">†</sup>`:""}</b>${r.config?`<small>${r.config}</small>`:""}</button>`;
+  if(k==="profile")return `<div class="profile" style="--ink:${color(r.name)}">${r.scores.map((v,i)=>`<span style="--h:${v??0}%" data-tip="${tr().datasets[i]} · ${pct(v)}" class="${v==null?'missing':''}"></span>`).join("")}</div>`;
+  if(k==="total")return usd(r.total);
+  if(r[k]==null)return '<span class="muted">—</span>';
+  if(k==="gapO")return r.gapO.toFixed(1)+"%";
+  if(k==="paretoDist")return r.paretoDist.toFixed(3);
+  return `<span class="${r[k]==null?"muted":r[k]>=0?"positive":"negative"}">${signed(r[k])}</span>`;
+}
+function referenceStrip(items){
+  if(!items.length)return "";
+  const captions={
+    "Oracle":t("Best per query","逐题选择最优模型"),
+    "Dataset Oracle":t("Best per dataset","每个数据集选最优模型"),
+    "Random Router":t("Random selection","逐题随机选择模型"),
+  };
+  const unit=state.cost?t("AvgAcc · Total cost","平均准确率 · 总成本"):t("AvgAcc","平均准确率");
+  return `<section class="reference-strip" aria-labelledby="reference-heading">
+    <div class="reference-heading"><h3 id="reference-heading">${t("References","参照基线")}</h3><span>${unit}</span></div>
+    <div class="reference-list">${items.map(r=>`<div class="reference-item ${state.picks.has(r.name)?"picked":""}" data-row="${r.name}">
+      <label class="pick"><input type="checkbox" value="${r.name}" aria-label="${t("Compare","对比")} ${r.name}" ${state.picks.has(r.name)?"checked":""}></label>
+      <button data-act="details" data-key="${r.name}" class="reference-detail">
+        ${mark(r.name)}
+        <span class="reference-label"><b>${r.name}</b><span>${captions[r.name]}</span></span>
+        <span class="reference-value"><b>${pct(r.avg)}</b>${state.cost?`<span>${usd(r.total)}</span>`:""}</span>
+        ${icon("next",14)}
+      </button>
+    </div>`).join("")}</div>
+  </section>`;
+}
+function updateView(){
+  const list=viewRows(),cols=columns();
+  const primary=list.filter(r=>r.group!=="references");
+  const referenceRows=list.filter(r=>r.group==="references");
+  const table=primary.length?`<div class="wide" tabindex="0"><table class="rank ${state.cost?'with-cost':''}">
+    <thead><tr><th class="pick"><span data-tip="${t("Choose up to 4 for comparison","最多选择 4 项进行对比")}">${icon("compare",15)}</span></th>${cols.map(heading).join("")}<th class="end"></th></tr></thead>
+    <tbody>${primary.map(r=>`<tr data-row="${r.name}" data-group="${r.group}" class="${state.picks.has(r.name)?'picked':''}"><td class="pick"><input type="checkbox" aria-label="${t('Compare','对比')} ${r.name}" value="${r.name}" ${state.picks.has(r.name)?"checked":""}></td>${cols.map(k=>`<td class="m-${k}">${metric(r,k)}</td>`).join("")}<td class="end">${icon("next",15)}</td></tr>`).join("")}</tbody></table></div>`:"";
+  $("rankings").innerHTML=list.length?table+referenceStrip(referenceRows)
+    :`<div class="empty">${t("No matching results.","没有符合条件的结果。")} <button data-act="clear" class="link">${t("Clear search","清空搜索")}</button></div>`;
+  selection();
+  if(!state.cost && list.length)matrix(list);else $("matrix").replaceChildren();
+}
+function matrix(list=viewRows()){
+  const sort=state.matrixSort;
+  if(sort!=null)list.sort((a,b)=>order(a.scores,b.scores,sort,state.matrixDir));
+  const labels=tr().datasets;
+  $("matrix").innerHTML=`<div class="sh"><div><h2>${t("Dataset breakdown","分数据集成绩")}</h2><p>${t("Five-seed test averages. Select a dataset to sort the rows.","五个种子的测试均值。点击数据集名称排序。")}</p></div></div>
+    <div class="wide grid-box" tabindex="0"><table class="grid">
+    <thead><tr><th rowspan="2" class="identity">${defs().name}</th>
+      ${tr().categories.map(([c,n],i)=>`<th class="category" colspan="${n}" style="--col:${dom()[i]}">${category(c)}</th>`).join("")}</tr>
+      <tr>${labels.map((n,i)=>`<th><button data-act="matrixSort" data-key="${i}" data-tip="${n}" class="${sort===i?"active":""}">${({"LiveCodeBench":"LCB","Knights and Knaves":"K&K",LiveMathBench:"LMB",MathBench:"MBen.",HumanEval:"HE",EmoryNLP:"Emory",ArenaHard:"AHard","MMLU-Pro":"MMLU-P","τ²-Bench":"τ²"})[n]||n}${sort===i?state.matrixDir===1?" ▴":" ▾":""}</button></th>`).join("")}</tr>
+    </thead><tbody>${list.map(r=>`<tr><th class="identity"><button data-act="details" data-key="${r.name}">${r.name}</button></th>${r.scores.map((v,i)=>
+      `<td style="--a:${v==null?0:(.035+.32*v/100).toFixed(3)}" data-tip="${r.name} · ${labels[i]} · ${pct(v)}">${v==null?"—":v.toFixed(2)}</td>`
+    ).join("")}</tr>`).join("")}</tbody></table></div>`;
+}
+</script>
+
+<!-- submission.js -->
+<script>
+"use strict";
+
+const currentTrack = () => state.cost ? "Performance–Cost" : "Performance";
+// Embedded resources keep the guides usable when this file is opened locally.
+const guideText = $("agent-doc").textContent;
+function makeDownload(text, type) {
+  return URL.createObjectURL(new Blob([text], {type: type + ";charset=utf-8"}));
+}
+const guideFile = makeDownload(guideText, "text/markdown");
+const submissionFile = makeDownload($("submit-doc").textContent, "text/markdown");
+const templateFile = makeDownload($("example-csv").textContent, "text/csv");
+// The direct Issue draft also works before the repository installs its YAML form.
+const issueTemplate = "leaderboard_submission.yml";
+let issueFormAvailable = false;
+
+function issueUrl() {
+  const track = currentTrack();
+  const params = new URLSearchParams({
+    title: `[Leaderboard] ${t("<router name>","<路由器名称>")} · ${track}`
+  });
+  if (issueFormAvailable) {
+    params.set("template", issueTemplate);
+    params.set("track", track);
+  } else {
+    const instructions=t(
+      "Put the router name in the title. Host submission.zip on your own GitHub Release, Hugging Face or Zenodo. Paste the download link below. No Issue attachments or self-reported scores. Maintainers verify and may rerun before publication.",
+      "请在标题填写路由器名称。将 submission.zip 托管到自己的 GitHub Release、Hugging Face 或 Zenodo，在下方填写下载直链。请勿上传 Issue 附件，无需计算指标。维护者复核后决定是否上榜。"
+    );
+    params.set("body", [
+      `<!-- ${instructions} -->`,
+      `**Track** ${track}`,
+      "### Results package URL",
+      t("<!-- Direct URL of the versioned ZIP containing decisions and README -->","<!-- 包含逐题选模记录与复现说明的固定版本 ZIP 下载直链 -->"),
+      "### Archive SHA-256",
+      t("<!-- Recommended. Copy from issue.md. -->","<!-- 建议粘贴 issue.md 中的结果包校验值 -->"),
+      "### LLMRouterBench revision",
+      t("<!-- Commit or tag used for the run -->","<!-- 实验所用的 commit 或 tag -->"),
+      "### Router and adaptor",
+      t("<!-- Exact commit URL or code path inside the ZIP -->","<!-- 代码 commit 链接或 ZIP 内的源码路径 -->"),
+      "### Reproduction commands",
+      t("<!-- Exact commands or the README section inside the ZIP -->","<!-- 复现命令或 ZIP 内 README 中的具体章节 -->"),
+      "### Review checklist",
+      t("- [ ] All decisions are included and deviations disclosed.\n- [ ] I checked the download and removed private data and secrets.","- [ ] 已提供逐题决策并说明与标准设置的差异。\n- [ ] 已确认链接可下载并移除隐私数据和密钥。")
+    ].join("\n\n"));
+  }
+  return github+"/issues/new?"+params.toString();
+}
+
+function issueEntry(style=""){
+  return link(issueUrl(),t("Submit via GitHub Issue","提交 GitHub Issue"),"issue",(style+" issue-entry").trim());
+}
+
+function refreshIssueEntries(){
+  const url=issueUrl();
+  document.querySelectorAll("a.issue-entry").forEach(a=>{a.href=url});
+}
+
+async function detectIssueForm(){
+  if(location.protocol!=="https:" && location.protocol!=="http:")return;
+  const root=github.replace("https://github.com/","https://raw.githubusercontent.com/");
+  try{
+    const response=await fetch(root+"/main/.github/ISSUE_TEMPLATE/"+issueTemplate,{
+      credentials:"omit",referrerPolicy:"no-referrer"
+    });
+    if(response.ok && (await response.text()).includes("id: artifact_url")){
+      issueFormAvailable=true;
+      refreshIssueEntries();
+    }
+  }catch{
+    // A blocked or unavailable template still leaves a usable GitHub Issue link.
+  }
+}
+
+function agentTask(track) {
+  return t(
+    `Follow AGENT_EVAL.md for the ${track} track of LLMRouterBench in this router repository. Keep the existing project layout and entry points. Integrate the adaptor, load the benchmark, train the router and export test decisions. Reuse compatible runs. Prepare submission.zip with the decisions, code or commit link, and reproduction steps. Compute the ZIP SHA-256 and create a local issue.md draft, then stop. I will submit manually using an external download URL. Do not upload files, push code or create or edit any GitHub Issue.`,
+    `请按 AGENT_EVAL.md 在当前路由器仓库完成 LLMRouterBench 的 ${track} 赛道。保留项目原有目录和运行入口，接入 adaptor，读取数据，训练路由器并导出逐题决策。优先复用已有的兼容结果。将选模记录、代码或 commit 链接、复现说明打包为 submission.zip，计算 ZIP 的 SHA-256 并生成本地 issue.md 草稿，然后停止。我会手动提交外部下载链接。不要上传文件、推送代码、创建或修改 GitHub Issue。`
+  );
+}
+
+function guideDialog(track){
+  modal(t("Agent guide","Agent 指南"),`<div class="guide-steps">
+    <span class="guide-track">${track}</span>
+    <p>${t("Open your router repository and give your coding agent the guide.","打开你的路由器仓库，把下面的指南交给编程 Agent。")}</p>
+    <ol>
+      <li><b>${t("Implement the adaptor","实现 Adaptor")}</b>
+        <span>${t("Load the precomputed data and convert training records to your router’s input format.","读取 LLMRouterBench 预采集数据，转换成路由器所需的训练格式。")}</span></li>
+      <li><b>${t("Train and route","训练与推理")}</b>
+        <span>${t("Train on five 70/30 splits and export one selection per test query. Reuse matching runs.","按五组种子分别划分 70% 训练集和 30% 测试集，导出逐题选模记录。可复用已有结果。")}</span></li>
+      <li><b>${t("Prepare a local submission package","在本地准备提交材料")}</b>
+        <span>${t("The agent prepares a ZIP, its SHA-256 and an Issue draft with reproduction steps. Your source layout stays intact.","Agent 保留项目结构，打包逐题决策与复现说明，生成 SHA-256 和 Issue 草稿。")}</span></li>
+      <li><b>${t("Host the ZIP and submit its link","托管结果包，手动提交链接")}</b>
+        <span>${t("Upload the ZIP to your own GitHub Release, Hugging Face or Zenodo. Paste its link into a GitHub Issue. Maintainers check the records and recompute scores before publication.","请将 ZIP 上传至自己的 GitHub Release、Hugging Face 或 Zenodo，在 GitHub Issue 中填写直链。维护者核验记录并复算成绩，审核通过后才会上榜。")}</span></li>
+    </ol></div>
+    <div class="actions guide-actions">
+      <a class="bordered" href="${guideFile}" download="AGENT_EVAL.md">${icon("download")}AGENT_EVAL.md</a>
+      <button id="copyGuide" class="primary" type="button">${icon("copy")}${t("Copy for agent","复制给 Agent")}</button>
+    </div>
+    <div class="guide-end"><span id="guideNotice" role="status"></span>
+      <div class="guide-links"><a href="${submissionFile}" class="link" download="SUBMISSION.md">${icon("paper",15)}${t("Submission guide","提交说明")}</a><a href="${templateFile}" class="link" download="decisions.csv">${icon("download",15)}${t("CSV template","CSV 模板")}</a>
+      ${issueEntry("link")}</div></div>`);
+  const btn=$("copyGuide"), notice=$("guideNotice");
+  const prompt=agentTask(track);
+  btn.addEventListener("click",async()=>{
+    const task=prompt+"\n\n"+guideText;
+    try{
+      await navigator.clipboard.writeText(task);
+      notice.textContent=t("Task and full guide copied.","已复制任务和完整指南。");
+    }catch{
+      modal(t("Copy for agent","复制给 Agent"),`<p>${t("Select and copy the text below.","请复制下方选中的内容。")}</p><textarea id="taskText" readonly></textarea>`);
+      $("taskText").value=task;
+      $("taskText").select();
+    }
+  });
+}
+</script>
+
+<!-- app.js -->
+<script>
+
+// Chart points use Tables 14–15. Displayed figures are separate data fields.
+function explorer() {
+  $("explore").innerHTML=`<div class="sh"><div><h2>${t("Accuracy vs. cost","准确率与费用")}</h2>
+  <p>${t("Explore the published configurations and see which ones fit your inference budget.","查看论文列出的配置，按照推理预算筛选可行方案。")}</p></div>
+  <label class="ref-toggle"><input type="checkbox" id="showReferences" aria-controls="plot" autocomplete="off" ${state.showReferences?"checked":""}>${groupLabel("references")}</label></div>
+  <div class="chart-area"><div class="chart-left">
+    <div class="legend"><span><i style="--ink:#929fb7"></i>${t("Base models","单模型")}</span>${Object.keys(tr().metrics).map(name=>`<span><i style="--ink:${color(name)}"></i>${name}</span>`).join("")}
+    </div><div id="plot"></div><div id="point"></div></div>
+    <div class="budget"><label for="budget">${t("Inference budget","推理预算")} <span>USD</span></label>
+    <div class="range"><span>$</span><input type="number" id="budget" min="0" max="230" step="0.01" value="${state.budget.toFixed(2)}"></div>
+    <input id="budgetSlider" type="range" min="0" max="230" step="0.01" value="${state.budget}" aria-label="${t('Budget in dollars','预算（美元）')}">
+    <div class="flex-line small muted"><span>$0</span><span>$230</span></div><div id="recommend"></div></div></div>`;
+  plot();
+}
+function plot(){
+  const all=rows();
+  const references=state.showReferences?all.filter(r=>r.group==="references"):[];
+  // The optional overlay never enters budget selection or the frontier.
+  const items=all.filter(r=>r.group!=="references").sort((a,b)=>a.total-b.total || b.avg-a.avg);
+  const best=items.filter(r=>r.group==="routers" && r.total<=state.budget).sort((a,b)=>b.avg-a.avg||a.total-b.total)[0];
+  let peak=-1;
+  const frontier=items.filter(p=>{if(p.avg<=peak)return false;peak=p.avg;return true});
+  const ceiling=state.showReferences?90:70;
+  const ticks=Array.from({length:1+(ceiling-40)/5},(_,i)=>40+5*i);
+  const x=cost=>52+cost/230*627, y=avg=>330-(avg-40)*300/(ceiling-40);
+  const pointAttrs=r=>`tabindex="0" role="button" data-act="point" aria-label="${formatPoint(r)}" data-key="${all.indexOf(r)}" data-tip="${formatPoint(r)}"`;
+  const svg=`<svg viewBox="0 0 710 390" aria-label="${t('Average accuracy versus total cost','平均准确率和总成本')}">
+    <text x="6" y="15">${t("AvgAcc (%)","平均准确率 (%)")}</text>
+    ${ticks.map(n=>`<line x1="52" x2="679" y1="${y(n)}" y2="${y(n)}" stroke="#e3e8f2"/><text x="38" y="${y(n)+5}" text-anchor="end">${n}</text>`).join("")}
+    ${[0,25,50,75,100,125,150,175,200,225].map(n=>`<text y="353" x="${x(n)}" text-anchor="middle">${n}</text>`).join("")}
+    <text x="366" y="382" text-anchor="middle">${t("Inference cost (USD)","推理成本（美元）")}</text>
+    <polyline fill="none" stroke="#88a5ed" stroke-width="2" stroke-linejoin="round" points="${frontier.map(p=>x(p.total)+','+y(p.avg)).join(' ')}"/>
+    ${state.budget<230?`<rect x="${x(state.budget)}" y="30" width="${679-x(state.budget)}" height="300" fill="#bfcce5" opacity=".16"/><line x1="${x(state.budget)}" x2="${x(state.budget)}" y1="30" y2="330" stroke="#7687ae" stroke-dasharray="4 4"/>`:""}
+    ${items.map(r=>`<circle ${pointAttrs(r)}
+      cx="${x(r.total)}" cy="${y(r.avg)}" r="${r===best?6.4:4.6}" fill="${r.group==="models"?"#929fb7":color(r.name)}" stroke="white" stroke-width="1.1" opacity="${r.total<=state.budget?1:.25}"/>`).join("")}
+    ${references.map(r=>{
+      const dy=r.name==="Dataset Oracle"?-23:r.name==="Random Router"?9:0;
+      return `<g class="plot-ref" ${pointAttrs(r)} transform="translate(${x(r.total)} ${y(r.avg)})" style="color:${color(r.name)}" opacity="${r.total<=state.budget?1:.52}">
+        <path d="M 3 0 L 18 ${dy} h 9" fill="none" stroke="currentColor" stroke-width="1.3"/>
+        <path class="diamond" d="M0 -6.5 6.5 0 0 6.5 -6.5 0Z" fill="white" stroke="currentColor" stroke-width="2"/>
+        <text x="32" y="${dy+5}" fill="currentColor">${r.name}</text>
+      </g>`;
+    }).join("")}
+    </svg>`;
+  $("plot").innerHTML=svg;
+  $("recommend").innerHTML=`<div class="sub">${t("Best eligible router","预算内最佳路由配置")}</div>`+(best?
+    `<button data-act="config" data-key="${rows().indexOf(best)}" class="details-name">${mark(best.name)}${best.name} ${icon("next",14)}</button>
+    <p>${best.config||t("Default setting","默认配置")}</p>
+    <div class="flex-line"><span>${t("AvgAcc","平均准确率")}</span><b>${pct(best.avg)}</b></div>
+    <div class="flex-line"><span>${t("Total cost","总成本")}</span><b>${usd(best.total)}</b></div>`:
+    `<p>${t("No tabulated router fits this budget.","当前预算低于所有表列路由配置的费用。")}</p>`);
+  showPoint(state.point??(best?rows().indexOf(best):null));
+}
+function showPoint(i){
+  state.point=i;
+  const r=rows()[i];
+  $("plot").querySelectorAll('[data-act="point"]').forEach(c=>c.classList.toggle("chosen",i!=null&&Number(c.dataset.key)===i));
+  $("point").innerHTML=r?`<button data-act="config" data-key="${i}">${formatPoint(r)}${icon("next",15)}</button>`:t("Select a point to inspect its configuration.","点击图中的点查看配置。");
+}
+function budget(value, slider=false){
+  if(!Number.isFinite(value))return;
+  state.budget=Math.max(0,Math.min(230,Math.round(value*100)/100));state.point=null;
+  if(slider)$("budget").value=state.budget.toFixed(2);
+  $("budgetSlider").value=state.budget;
+  plot();
+}
+
+const panel=$("panel");
+function modal(title,html,wide=false) {
+  $("tooltip").hidden=true;
+  panel.className=wide?"large":"";
+  panel.innerHTML=`<div class="heading"><h2 id="dialog-title">${title}</h2><button class="x" aria-label="${t("Close","关闭")}" data-act="close">${icon("close",21)}</button></div><div class="inner">${html}</div>`;
+  panel.setAttribute("aria-labelledby","dialog-title");
+  if(!panel.open) panel.showModal();
+  panel.scrollTop=0;
+}
+function details(name,index){
+  const options=parts(name);
+  const r=index!=null?rows()[index]:options.slice().sort((a,b)=>b.avg-a.avg||a.total-b.total)[0];
+  const metrics=data.cost.metrics[name];
+  let extra="";
+  if(state.cost && options.length>1){
+    extra=`<label class="choose">${t("Configuration","实验配置")}<select id="config">${options.map(o=>`<option value="${rows().indexOf(o)}" ${o===r?'selected':''}>${o.config} · ${pct(o.avg)} · ${usd(o.total)}</option>`).join("")}</select>${icon('down')}</label>
+      <p class="small muted">${name==="Avengers-Pro"?t("α controls the performance weight. The appendix lists 21 settings. Figure 6 reports savings from the full sweep.","α 为性能权重。附表列出 21 个配置，图 6 的节省比例基于完整扫描。"):t("CF prioritizes cost, BL balances both objectives and PF prioritizes performance.","CF 优先考虑成本，BL 平衡成本与性能，PF 优先考虑性能。")}</p>`;
+  }
+  const fact=(label,val)=>`<div><span>${label}</span><strong>${val}</strong></div>`;
+  modal(`<span class="details-name">${mark(name)}${name}</span>`,`
+    ${references(name,true)}
+    ${extra}
+    <div class="facts">${fact("AvgAcc",pct(r.avg))}${state.cost?fact(t("Total cost","总成本"),usd(r.total)):r.gainR!=null?fact('Gain@R',signed(r.gainR))+fact('Gain@B',signed(r.gainB))+fact('Gap@O',r.gapO.toFixed(1)+"%"):""}</div>
+    ${state.cost&&metrics?`<p class="small muted">${t("Across all settings","跨全部配置的论文指标")} · PerfGain ${signed(metrics.perfGain)} · CostSave ${signed(metrics.costSave)} · ParetoDist ${metrics.paretoDist.toFixed(3)}</p>`:""}
+    ${name==="OpenRouter"?`<p class="small muted">${t("OpenRouter uses an external model pool.","OpenRouter 使用独立模型池。")}</p>`:""}
+    ${r.peak?`<p class="small muted">${t("Marked as a test-set peak in Figure 3.","图 3 标注为测试集峰值。")}</p>`:""}
+    <div class="subtable"><table><thead><tr><th>${t("Dataset","数据集")}</th><th>${t("Score","得分")}</th>${state.cost?`<th>${t("Cost","费用")}</th>`:""}</tr></thead>
+    <tbody>${tr().datasets.map((d,i)=>`<tr><td>${d}</td><td><div class="av"><span>${pct(r.scores[i])}</span><div class="rail"><i style="--ink:${color(name)};width:${r.scores[i]||0}%"></i></div></div></td>${state.cost?`<td>${usd(r.costs[i])}</td>`:""}</tr>`).join("")}</tbody></table></div>
+    ${r.scores.includes(null)?`<p class="small muted">${t("A dash indicates missing data for τ²-Bench.","横线表示缺少 τ²-Bench 成绩。")}</p>`:""}
+    <div class="actions">${link(paper(state.cost?20:19),t("Source tables","原始表格"),"paper","bordered")}<button class="primary" data-act="add" data-key="${name}" data-choice="${rows().indexOf(r)}">${icon("compare")}${state.picks.has(name)?t("Remove selection","取消选择"):t('Select for comparison','加入对比')}</button></div>`);
+  if(index!=null && $("config"))$("config").focus({preventScroll:true});
+}
+
+function selection(){
+  const count=state.picks.size;
+  $("selection").innerHTML=count?`<div class="selected"><span>${t(count+" selected", "已选 "+count+" 项")}</span><button data-act="clearPicks">${t("Clear","清空")}</button><button data-act="compare" class="primary">${icon("compare")}${t("Compare","对比")}</button></div>`:"";
+  document.querySelectorAll(".pick input").forEach(el=>{
+    el.checked=state.picks.has(el.value);
+    el.disabled=!el.checked && count>=4;
+    el.closest("[data-row]").classList.toggle("picked",el.checked);
+  });
+}
+function togglePick(name,idx){
+  if(state.picks.has(name))state.picks.delete(name);
+  else if(state.picks.size<4)state.picks.set(name,idx);
+  else return message(t("Select up to 4 entries.","最多选择 4 项。"));
+  selection();
+}
+function compare(){
+  const all=["routers","models","references"].flatMap(g=>representatives(g));
+  const picked=[...state.picks.keys()];
+  for(const row of representatives()){
+    if(picked.length>=2)break;
+    if(!picked.includes(row.name))picked.push(row.name);
+  }
+  modal(t("Compare results","对比成绩"),`<p class="muted">${state.cost?t("Performance–Cost · Choose a specific configuration for each column.","性能与成本 · 每列可独立选择一组配置。"):t("Performance · Compare up to four entries on the same test split.","性能 · 对比同一测试划分上的最多 4 个结果。")}</p>
+  <div id="compareTable"></div>`,true);
+  compareTable(picked.map(n=>state.picks.get(n)??rows().findIndex(r=>r.name===n && all.find(x=>x.name===n).config===r.config)));
+}
+function compareTable(idxs){
+  const opts=["routers","models","references"].map(g=>[g,rows().filter(x=>x.group===g)]);
+  const selected=idxs.map(i=>rows()[i]);
+  const line=(label,values,format,dir=1)=>{
+    const nums=values.filter(v=>v!=null);
+    const best=dir>0?Math.max(...nums):Math.min(...nums);
+    return `<tr><th>${label}</th>${values.map(v=>`<td class="${nums.length>1&&best===v&&new Set(nums).size>1?'winner':''}">${format(v)}</td>`).join("")}</tr>`;
+  };
+  $("compareTable").innerHTML=`<div class="subtable wide"><table class="comparison"><thead><tr><th>${t('Metric','指标')}</th>${idxs.map((idx,j)=>`<th><div class="choose"><select aria-label="${t('Entry','项目')} ${j+1}" data-col="${j}">${opts.map(([g,rs])=>`<optgroup label="${groupLabel(g)}">${rs.map(r=>`<option value="${rows().indexOf(r)}" ${rows().indexOf(r)===idx?'selected':idxs.includes(rows().indexOf(r))?'disabled':''}>${nameWithConfig(r)}</option>`).join("")}</optgroup>`).join("")}</select>${icon("down",15)}</div></th>`).join("")}</tr></thead>
+    <tbody>${line("AvgAcc",selected.map(r=>r.avg),pct)}
+    ${state.cost?line(t("Cost","费用"),selected.map(r=>r.total),usd,-1):""}
+    ${tr().datasets.map((d,i)=>line(d,selected.map(r=>r.scores[i]),pct)).join("")}
+    </tbody></table></div><div class="actions"><span class="small muted">${t("Green marks the best available value.","绿色表示可比较项中的最优值。")}</span>
+    ${idxs.length>2?`<button class="bordered" data-act="removeCol">${t('Remove last','移除末列')}</button>`:""}
+    ${idxs.length<4?`<button class="bordered" data-act="addCol">${t('Add column','添加一列')}</button>`:""}</div>`;
+}
+const compareIds=()=>Array.from(panel.querySelectorAll("[data-col]"),el=>Number(el.value));
+function metrics(cost=state.cost){
+  const notes=metricNotes();
+  const entries=cost?[
+    ["CostSave",true,t("Largest cost reduction among settings that match or beat GPT-5’s 65.96% accuracy. A dash means no setting qualified.","在准确率达到或超过 GPT-5（65.96%）的配置中，相对 GPT-5 节省的最大费用比例。横线表示没有达标的配置。")],
+    ["Peak AvgAcc",true,t("Highest mean accuracy across the 10 datasets among the listed settings.","已列配置中最高的平均准确率，10 个数据集等权计算。")],
+    [t("Cost at peak","对应成本"),false,t("Total inference cost in USD at peak accuracy. Ties use the cheaper setting.","达到最高平均准确率的配置所需的推理总费用（美元）。同分取成本更低的配置。")],
+    ["PerfGain",true,notes.perfGain],
+    ["ParetoDist",false,t("Mean normalized distance from the method’s settings to the accuracy–cost Pareto frontier.","该方法各配置到准确率与成本帕累托前沿的平均归一化距离。")],
+  ]:[
+    ["AvgAcc",true,t("Mean accuracy across 15 equally weighted datasets.","15 个数据集准确率的等权平均值。")],
+    ["Gain@R",true,notes.gainR],
+    ["Gain@B",true,t("Mean relative gain over Qwen3-8B, the best single model, computed per dataset.","先计算各数据集相对最佳单模型 Qwen3-8B 的提升率，再取平均。")],
+    ["Gap@O",false,notes.gapO],
+  ];
+  modal(t("Metrics","指标"),`<div class="switch metric-tracks" role="group" aria-label="${t("Track","赛道")}">
+    <button data-act="metric-track" data-key="cost" aria-pressed="${cost}">${t("Performance–Cost","性能与成本")}</button>
+    <button data-act="metric-track" data-key="performance" aria-pressed="${!cost}">${t("Performance","性能")}</button>
+  </div>
+  <dl class="metric-list">${entries.map(([label,higher,description])=>`<div>
+    <dt>${label} <span aria-label="${higher?t("Higher is better","越高越好"):t("Lower is better","越低越好")}">${higher?"↑":"↓"}</span></dt>
+    <dd>${description}</dd>
+  </div>`).join("")}</dl>`);
+}
+function exportView(){
+  const list=viewRows();
+  modal(t("Export results","导出结果"),`<div class="prose"><p>${boardLabel()} · ${t(list.length+" matching entries",list.length+" 项匹配结果")} · ${state.cost?"Performance–Cost":"Performance"}</p><p>${t("Includes all listed configurations and their dataset scores. Method-level metrics are marked separately.","导出匹配方法的全部表列配置与分数据集成绩，方法级指标单独标记。")}</p></div><div class="actions"><button class="primary" data-act="csv" ${!list.length?"disabled":""}>${icon("download")} CSV</button><button class="bordered" data-act="json" ${!list.length?"disabled":""}>${icon("download")} JSON</button></div>`);
+}
+function saveFile(kind){
+  const results=viewRows().map(rep=>({
+    method:rep.name, group:rep.group, rank:rep.rank,
+    metrics:state.cost?data.cost.metrics[rep.name]||null:rep.gainR==null?null:{gainR:rep.gainR,gainB:rep.gainB,gapO:rep.gapO,peak:rep.peak},
+    configurations:parts(rep.name),
+  }));
+  const raw={source:data.paper, track:state.cost?"cost":"performance",group:state.group,seeds:data.seeds,datasets:tr().datasets,results};
+  let str;
+  if(kind==="json")str=JSON.stringify(raw,null,2);
+  else{
+    const cols=state.cost?["Config","Cost_USD","Method_PerfGain","Method_CostSave","Method_ParetoDist"]:["Gain@R","Gain@B","Gap@O","Test_peak"];
+    const cells=[["Name","Group","Rank","AvgAcc",...cols,...tr().datasets,...(state.cost?tr().datasets.map(d=>d+"_USD"):[]),"Source"]];
+    for(const row of results)for(const r of row.configurations){
+      const m=row.metrics||{};
+      cells.push([row.method,row.group,row.rank,r.avg,...(state.cost?[r.config,r.total,m.perfGain,m.costSave,m.paretoDist]:[r.gainR,r.gainB,r.gapO,r.peak]),...r.scores,...r.costs||[],raw.source]);
+    }
+    str="\ufeff"+cells.map(line=>line.map(x=>'"'+String(x??'').replaceAll('"','""')+'"').join(",")).join("\r\n");
+  }
+  const url=URL.createObjectURL(new Blob([str],{type:kind==="csv"?"text/csv;charset=utf-8":"application/json"}));
+  const a=document.createElement("a");a.href=url;a.download="LLMRouterBench-"+raw.track+"-"+state.group+"."+kind;
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);
+  panel.close();
+}
+function message(s){$("status").textContent=s;setTimeout(()=>$("status").textContent="",2500)}
+function activate(el) {
+  const k=el.dataset.key;
+  switch(el.dataset.act) {
+    case "cite":cite();break;
+    case "home":panel.close();window.scrollTo({top:0});break;
+    case "lang":state.cn=!state.cn;banner();render();updateURL();break;
+    case "perf":case "cost":switchTrack(el.dataset.act==="cost");break;
+    case "group":switchGroup(k);break;
+    case "sort":state.dir=state.sort===k?-state.dir:!state.sort&&k===(state.cost&&state.group==="routers"?"costSave":"avg")?1:["gapO","total","paretoDist","name"].includes(k)?1:-1;state.sort=k;updateView();break;
+    case "matrixSort":state.matrixDir=state.matrixSort===Number(k)?-state.matrixDir:-1;state.matrixSort=Number(k);matrix();break;
+    case "clear":$("query").value=state.search="";updateView();break;
+    case "details":details(k);break;
+    case "config":details(rows()[+k].name,+k);break;
+    case "point":showPoint(+k);break;
+    case "close":panel.close();break;
+    case "add":panel.close();togglePick(k,+el.dataset.choice);break;
+    case "clearPicks":state.picks.clear();selection();break;
+    case "compare":compare();break;
+    case "addCol":{
+      const ids=compareIds(), next=representatives().find(r=>!ids.some(i=>rows()[i].name===r.name));
+      const idx=next?rows().findIndex(r=>r.name===next.name&&r.config===next.config):rows().findIndex((r,i)=>!ids.includes(i));
+      compareTable([...ids,idx]);break;
+    }
+    case "removeCol":compareTable(compareIds().slice(0,-1));break;
+    case "metrics":metrics();break;
+    case "metric-track":metrics(k==="cost");panel.querySelector('[aria-pressed="true"]').focus();break;
+    case "guide":guideDialog(currentTrack());break;
+    case "menu":modal("LLMRouterBench",`<div class="nav-menu"><button data-act="compare">${icon("compare")}${t("Compare","方法对比")}</button><button data-act="metrics">${icon("book")}${t("Metrics","指标")}</button>${issueEntry()}${link(github,"GitHub","github")}</div>`);break;
+    case "export":exportView();break;
+    case "json":case "csv":saveFile(el.dataset.act);break;
+  }
+}
+document.addEventListener("input",e=>{
+  const el=e.target;
+  if(el.id==="query"){state.search=el.value;updateView()}
+  if(el.id==="budgetSlider")budget(+el.value,true);
+  if(el.id==="budget" && el.value!=="")budget(el.valueAsNumber);
+});
+document.addEventListener("change",e=>{
+  const el=e.target;
+  if(el.id==="showReferences"){
+    state.showReferences=el.checked;
+    if(!el.checked && rows()[state.point]?.group==="references")state.point=null;
+    plot();
+    return;
+  }
+  if(el.matches(".pick input"))togglePick(el.value);
+  if(el.id==="config")details(rows()[+el.value].name,+el.value);
+  if(el.id==="budget")el.value=state.budget.toFixed(2);
+  if(el.matches("[data-col]"))compareTable(compareIds());
+});
+document.addEventListener("click",e=>{
+  $("tooltip").hidden=true;
+  const el=e.target.closest("[data-act]");
+  if(el)return activate(el);
+  const row=e.target.closest("[data-row]");
+  if(row&&!e.target.closest(".pick, a, .ref-links"))details(row.dataset.row);
+  if(e.target===panel){
+    const b=panel.getBoundingClientRect();
+    if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)panel.close();
+  }
+});
+document.addEventListener("keydown",e=>{
+  if(e.target.matches('[data-act="point"]')&&["Enter"," "].includes(e.key)){e.preventDefault();activate(e.target)}
+  if(e.key==="Escape")$("tooltip").hidden=true;
+});
+document.addEventListener("pointermove",e=>{
+  const el=e.target.closest("[data-tip]"), tip=$("tooltip");
+  if(!el||e.pointerType==="touch"){tip.hidden=true;return}
+  tip.textContent=el.dataset.tip;tip.hidden=false;
+  tip.style.left=Math.max(8,Math.min(e.clientX+12,window.innerWidth-tip.offsetWidth-12))+"px";
+  tip.style.top=(e.clientY<tip.offsetHeight+20?e.clientY+20:e.clientY-tip.offsetHeight-12)+"px";
+});
+document.addEventListener("scroll",()=>$("tooltip").hidden=true,true);
+document.addEventListener("pointerleave",()=>$("tooltip").hidden=true);
+banner();render();detectIssueForm();
+</script>
+</body>
+</html>
