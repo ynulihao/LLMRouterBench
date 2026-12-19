@@ -8,12 +8,15 @@
 
 [English](README.md) | [中文](README_zh.md)
 
+[![Leaderboard](https://img.shields.io/badge/Leaderboard-View%20results-2854DC)](https://ynulihao.github.io/LLMRouterBench/)
 [![Paper](https://img.shields.io/badge/Paper-arXiv-red.svg)](http://arxiv.org/abs/2601.07206)
 [![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Dataset-yellow.svg)](https://huggingface.co/datasets/NPULH/LLMRouterBench)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.8+-blue.svg)]()
 
 <p align="center">
+  <a href="#leaderboard">Leaderboard</a> ·
+  <a href="https://github.com/ynulihao/LLMRouterBench/issues/new?template=leaderboard_submission.yml">Submit a Router</a> ·
   <a href="#news">News</a> ·
   <a href="#overview">Overview</a> ·
   <a href="#results">Results</a> ·
@@ -25,6 +28,14 @@
 </p>
 
 </div>
+
+---
+
+## Leaderboard
+
+Explore the [Performance–Cost leaderboard](https://ynulihao.github.io/LLMRouterBench/?track=cost) to compare routers at a given budget, or view the [Performance leaderboard](https://ynulihao.github.io/LLMRouterBench/?track=performance) for accuracy across datasets.
+
+**We welcome new router submissions on both tracks.** Use the **Agent guide** on the leaderboard to prepare your routing decisions and reproduction instructions. Host the package on GitHub Releases, Hugging Face or Zenodo, then [submit your router via a GitHub Issue](https://github.com/ynulihao/LLMRouterBench/issues/new?template=leaderboard_submission.yml) with the download link. We review each submission and recompute the metrics before listing it.
 
 ---
 
