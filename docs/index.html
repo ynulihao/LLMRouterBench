@@ -47,7 +47,8 @@ nav .on:after{content:"";height:3px;position:absolute;left:0;right:0;bottom:-1px
 h1,h2{font-family:var(--serif);font-weight:500;line-height:1.13;letter-spacing:-.038em;color:#101d32}
 h1{font-size:clamp(2.55rem,3.48vw,3.55rem)}
 :lang(zh-Hans) h1,:lang(zh-Hans) h2{font-weight:650;letter-spacing:-.02em}
-.resources{margin-top:18px;gap:22px;font-size:.9rem;font-weight:550;color:#263852}
+.resources{flex-wrap:wrap;margin-top:18px;gap:12px 22px;font-size:.9rem;font-weight:550;color:#263852}
+.resources>*{white-space:nowrap}
 .resources .ico{color:#45608c}
 .resources a:hover .ico,.resources button:hover .ico{color:inherit}
 h2{font-size:2rem}
@@ -489,7 +490,7 @@ dialog::backdrop{background:#10234061;backdrop-filter:blur(3px)}
   <noscript>This interactive leaderboard requires JavaScript. <a href="https://aclanthology.org/2026.findings-acl.1881.pdf#page=19">Read the published result tables.</a></noscript>
 
 <!-- Download: AGENT_EVAL.md -->
-<script id="agent-doc" type="text/plain"># LLMRouterBench · Evaluation Guide
+<script id="agent-doc" type="text/plain"># LLMRouterBench · How to Benchmark Your Router
 
 Work in the submitter's router repository. Connect their actual method to LLMRouterBench, train or reuse the router, export its test decisions and write a local Issue draft for the selected track. The project maintainer computes all metrics from the official data. Results appear on the leaderboard only after the maintainer verifies them.
 
@@ -670,7 +671,7 @@ Submit one router version and one track per [GitHub Issue](https://github.com/yn
 
 ## 1. Prepare a reproducible run
 
-We recommend using the Evaluation Guide for [Performance–Cost](https://ynulihao.github.io/LLMRouterBench/?track=cost&guide=1) or [Performance](https://ynulihao.github.io/LLMRouterBench/?track=performance&guide=1) to prepare these files locally. Compatible existing runs are welcome. No self-reported scores are needed.
+Follow **How to Benchmark Your Router** for [Performance–Cost](https://ynulihao.github.io/LLMRouterBench/?track=cost&guide=1) or [Performance](https://ynulihao.github.io/LLMRouterBench/?track=performance&guide=1) to prepare these files locally. Compatible existing runs are welcome. No self-reported scores are needed.
 
 - `submission.zip` contains the per-query decisions, a short README with split seeds, configurations, dependencies and exact reproduction commands. Include the router and adaptor in their original layout or link the exact source commit in the README.
 - `issue.md` contains the draft title, track, results URL placeholder, code reference and reproduction instructions. Keep this file outside the ZIP.
@@ -2991,7 +2992,7 @@ function banner() {
     </div></div>`;
   $("masthead").innerHTML=`${routingArt()}<div class="wrap intro">
     <div class="intro-title"><h1>${t("LLM Routing Leaderboard","大语言模型路由排行榜")}</h1></div>
-    <div class="resources">${link(data.paper,t('Paper','论文'),'paper')}${link(dataset,t('Dataset','数据集'),'dataset')}<button data-act="cite" title="BibTeX">${icon("copy",16)}${t("Cite","引用")}</button><button data-act="guide">${icon("book",18)}${t('Evaluation Guide','评测指南')}</button>
+    <div class="resources">${link(data.paper,t('Paper','论文'),'paper')}${link(dataset,t('Dataset','数据集'),'dataset')}<button data-act="cite" title="BibTeX">${icon("copy",16)}${t("Cite","引用")}</button><button data-act="guide">${icon("book",18)}${t('How to Benchmark Your Router','如何评测路由器')}</button>
     </div></div>`;
   $("footer").innerHTML=`<div class="wrap"><span>LLMRouterBench</span><div>
     <button data-act="metrics">${t('Metrics','指标')}</button>
@@ -3304,7 +3305,7 @@ function agentTask(track) {
 }
 
 function guideDialog(track){
-  modal(t("Evaluation Guide","评测指南"),`<div class="guide-steps">
+  modal(t("How to Benchmark Your Router","如何评测路由器"),`<div class="guide-steps">
     <span class="guide-track">${track}</span>
     <p>${t("Open your router project in Codex or Claude Code and paste the instructions to run the evaluation and prepare your submission files.","在 Codex 或 Claude Code 中打开路由器项目，粘贴评测指令，让它运行评测并准备投稿文件。")}</p>
     <ol>
