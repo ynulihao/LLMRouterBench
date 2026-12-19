@@ -15,8 +15,6 @@
 [![Python](https://img.shields.io/badge/Python-3.8+-blue.svg)]()
 
 <p align="center">
-  <a href="#leaderboard">Leaderboard</a> ·
-  <a href="https://github.com/ynulihao/LLMRouterBench/issues/new?template=leaderboard_submission.yml">Submit a Router</a> ·
   <a href="#news">News</a> ·
   <a href="#overview">Overview</a> ·
   <a href="#results">Results</a> ·
@@ -31,16 +29,9 @@
 
 ---
 
-## Leaderboard
-
-Explore the [Performance–Cost leaderboard](https://ynulihao.github.io/LLMRouterBench/?track=cost) to compare routers at a given budget, or view the [Performance leaderboard](https://ynulihao.github.io/LLMRouterBench/?track=performance) for accuracy across datasets.
-
-**We welcome new router submissions on both tracks.** Use the **Agent guide** on the leaderboard to prepare your routing decisions and reproduction instructions. Host the package on GitHub Releases, Hugging Face or Zenodo, then [submit your router via a GitHub Issue](https://github.com/ynulihao/LLMRouterBench/issues/new?template=leaderboard_submission.yml) with the download link. We review each submission and recompute the metrics before listing it.
-
----
-
 ## News
 
+- **December 2026** — Our [leaderboard](https://ynulihao.github.io/LLMRouterBench/) is now open for [router submissions](https://github.com/ynulihao/LLMRouterBench/issues/new?template=leaderboard_submission.yml).
 - **September 2026**: Our new paper, [**RSI-Router: Evolving Subtask-Level LLM Routing and Skills for Cost-Efficient Agents**](https://arxiv.org/abs/2609.34712), is now available on arXiv!
 - **April 2026**: 🎉🎉🎉 This paper has been accepted to **Findings of ACL 2026**!
 
