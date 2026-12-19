@@ -449,22 +449,22 @@ dialog::backdrop{background:#10234061;backdrop-filter:blur(3px)}
   .metric-tracks button{font-size:.82rem;padding-inline:4px}
 }
 
-.guide-track{color:var(--blue);font-weight:600;font-size:.9rem}
-.guide-steps p{margin-top:6px}
-.guide-steps ol{counter-reset:stage;list-style:none;margin:20px 0 0;padding:0}
-.guide-steps li{position:relative;padding:0 0 17px 42px;counter-increment:stage}
-.guide-steps li:last-child{padding-bottom:0}
-.guide-steps li:before{content:counter(stage);display:grid;place-items:center;position:absolute;left:0;top:1px;width:28px;height:28px;border-radius:50%;color:var(--blue);background:#ebf1ff;font-weight:600;font-size:.9rem}
-.guide-steps b{font-weight:600}
-.guide-steps li span{display:block;margin-top:3px;font-size:.93rem;color:var(--mid);line-height:1.5;overflow-wrap:anywhere}
-.guide-actions{padding-top:18px;border-top:1px solid var(--line)}
-.guide-actions>*{flex:1}
-.guide-end{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:12px;font-size:.88rem}
-.guide-links{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
-.guide-links a{white-space:nowrap}
+.guide-steps ol{counter-reset:stage;list-style:none;margin:0 0 22px;padding:0}
+.guide-steps li{position:relative;padding-left:42px;min-height:28px;counter-increment:stage;line-height:1.58;color:#364760;overflow-wrap:anywhere}
+.guide-steps li+li{margin-top:16px}
+.guide-steps li:before{content:counter(stage);display:grid;place-items:center;position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;color:var(--blue);background:#ebf1ff;font-weight:600;font-size:.9rem}
+.guide-steps b{font-weight:600;color:var(--dark)}
+.guide-steps code{font-size:.9em;border-radius:4px;background:#f0f3fa;padding:2px 4px}
+#copyGuide{width:100%;min-height:44px;font-size:.95rem}
+#guideNotice:not(:empty){margin-top:10px;font-size:.88rem;color:#087156;text-align:center}
+.download-list{display:grid}
+.download-list a{display:flex;justify-content:start;gap:12px;color:#364760;min-height:50px}
+.download-list a+a{border-top:1px solid var(--line)}
+.download-list a:hover{color:var(--blue)}
+.download-list small{margin-left:auto;color:var(--mid)}
+footer .wrap>div{flex-wrap:wrap}
 @media(max-width:1060px){.top-actions .git span{display:none}}
-@media(max-width:570px){.guide-end{flex-wrap:wrap;gap:8px}.guide-links{justify-content:space-between;width:100%}.guide-end #guideNotice:empty{display:none}}
-#guideNotice{color:#087156}
+@media(max-width:480px){footer .wrap>div{gap:12px}}
 #taskText{width:100%;height:38vh;margin-top:15px}
 </style>
 </head>
@@ -2996,6 +2996,7 @@ function banner() {
     </div></div>`;
   $("footer").innerHTML=`<div class="wrap"><span>LLMRouterBench</span><div>
     <button data-act="metrics">${t('Metrics','指标')}</button>
+    <button data-act="downloads">${t('Downloads','下载资料')}</button>
     <button data-act="cite">${icon("copy",16)}${t("Cite","引用")}</button>
     ${link(github,"GitHub","github")}</div></div>`;
   document.documentElement.lang=state.cn?"zh-Hans":"en";
@@ -3304,34 +3305,31 @@ function agentTask(track) {
   );
 }
 
+function downloadsDialog(){
+  modal(t("Downloads","下载资料"),`<div class="download-list">
+    <a href="${guideFile}" download="AGENT_EVAL.md">${icon("book",18)}<span>${t("Benchmark instructions","评测指令")}</span><small>MD</small>${icon("download",16)}</a>
+    <a href="${submissionFile}" download="SUBMISSION.md">${icon("paper",18)}<span>${t("Submission guide","提交说明")}</span><small>MD</small>${icon("download",16)}</a>
+    <a href="${templateFile}" class="link" download="decisions.csv">${icon("dataset",18)}<span>${t("Routing decisions template","逐题选模模板")}</span><small>CSV</small>${icon("download",16)}</a>
+  </div>`);
+}
+
 function guideDialog(track){
   modal(t("How to Benchmark Your Router","如何评测路由器"),`<div class="guide-steps">
-    <span class="guide-track">${track}</span>
-    <p>${t("Open your router project in Codex or Claude Code and paste the instructions to run the evaluation and prepare your submission files.","在 Codex 或 Claude Code 中打开路由器项目，粘贴评测指令，让它运行评测并准备投稿文件。")}</p>
     <ol>
-      <li><b>${t("Implement the adaptor","实现 Adaptor")}</b>
-        <span>${t("Load the precomputed data and convert training records to your router’s input format.","读取 LLMRouterBench 预采集数据，转换成路由器所需的训练格式。")}</span></li>
-      <li><b>${t("Train and route","训练与推理")}</b>
-        <span>${t("Train on five 70/30 splits and export one selection per test query. Reuse matching runs.","按五组种子分别划分 70% 训练集和 30% 测试集，导出逐题选模记录。可复用已有结果。")}</span></li>
-      <li><b>${t("Prepare a local submission package","在本地准备提交材料")}</b>
-        <span>${t("The agent prepares submission.zip and an issue.md draft with reproduction steps. Your project keeps its existing layout.","Agent 会保留原项目结构，在本地生成 submission.zip 结果包和 issue.md 投稿草稿。")}</span></li>
-      <li><b>${t("Host the ZIP and submit its link","托管结果包，手动提交链接")}</b>
-        <span>${t("Upload the ZIP to your own GitHub Release, Hugging Face or Zenodo. Paste its link into a GitHub Issue. Your results will appear on the leaderboard only after the project maintainer verifies them.","请将 ZIP 上传至自己的 GitHub Release、Hugging Face 或 Zenodo，在 GitHub Issue 中填写直链。结果经项目维护者核验通过后才会更新到榜单。")}</span></li>
-    </ol></div>
-    <div class="actions guide-actions">
-      <a class="bordered" href="${guideFile}" download="AGENT_EVAL.md">${icon("download")}${t("Download guide","下载指南")}</a>
-      <button id="copyGuide" class="primary" type="button">${icon("copy")}${t("Copy instructions","复制评测指令")}</button>
-    </div>
-    <div class="guide-end"><span id="guideNotice" role="status"></span>
-      <div class="guide-links"><a href="${submissionFile}" class="link" download="SUBMISSION.md">${icon("paper",15)}${t("Submission guide","提交说明")}</a><a href="${templateFile}" class="link" download="decisions.csv">${icon("download",15)}${t("CSV template","CSV 模板")}</a>
-      ${issueEntry("link")}</div></div>`);
+      <li>${t("Open your router project in <b>Codex</b> or <b>Claude Code</b>.","用 <b>Codex</b> 或 <b>Claude Code</b> 打开你的路由器项目。")}</li>
+      <li>${t("Copy the instructions below and paste them into the chat to run the benchmark and generate <code>submission.zip</code>.","点击下方按钮，把指令粘贴到对话框中，让助手完成评测并生成 <code>submission.zip</code>。")}</li>
+      <li>${t("Upload the ZIP to GitHub Releases or Hugging Face, then choose <b>Submit a Router</b> to share the download link.","将 ZIP 上传到 GitHub Releases 或 Hugging Face，再点<b>提交路由结果</b>，填写下载链接。")}</li>
+    </ol>
+    <button id="copyGuide" class="primary" type="button">${icon("copy")}${t("Copy instructions","复制评测指令")}</button>
+    <div id="guideNotice" role="status"></div>
+  </div>`);
   const btn=$("copyGuide"), notice=$("guideNotice");
   const prompt=agentTask(track);
   btn.addEventListener("click",async()=>{
     const task=prompt+"\n\n"+guideText;
     try{
       await navigator.clipboard.writeText(task);
-      notice.textContent=t("Task and full guide copied.","已复制任务和完整指南。");
+      notice.textContent=t("Copied. Paste into Codex or Claude Code.","已复制，请粘贴到 Codex 或 Claude Code。");
     }catch{
       modal(t("Copy instructions","复制评测指令"),`<p>${t("Select and copy the text below.","请复制下方选中的内容。")}</p><textarea id="taskText" readonly></textarea>`);
       $("taskText").value=task;
@@ -3565,6 +3563,7 @@ function activate(el) {
     case "metrics":metrics();break;
     case "metric-track":metrics(k==="cost");panel.querySelector('[aria-pressed="true"]').focus();break;
     case "guide":guideDialog(currentTrack());break;
+    case "downloads":downloadsDialog();break;
     case "menu":modal("LLMRouterBench",`<div class="nav-menu"><button data-act="compare">${icon("compare")}${t("Compare","方法对比")}</button><button data-act="metrics">${icon("book")}${t("Metrics","指标")}</button>${issueEntry()}${link(github,"GitHub","github")}</div>`);break;
     case "export":exportView();break;
     case "json":case "csv":saveFile(el.dataset.act);break;
