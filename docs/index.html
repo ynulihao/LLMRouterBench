@@ -80,11 +80,10 @@ thead th{height:46px;border-bottom:1px solid var(--line)}
 tbody td,tbody th{height:62px;border-bottom:1px solid #e7ebf2;background:white}
 tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
 .rank tr[data-row]{cursor:pointer}
-.rank tbody tr:hover td,.rank tr.picked td{background:#f5f8ff}
+.rank tbody tr:hover td{background:#f5f8ff}
 .rank .sort{gap:4px;vertical-align:middle}
-.sort:not(.active)>.ico,.pick .ico,.end .ico{color:#97a3b6}
+.sort:not(.active)>.ico,.end .ico{color:#97a3b6}
 .flip{transform:rotate(180deg);display:inline-flex}
-.pick{width:44px;text-align:center;padding:0 8px 0 18px}
 input[type=checkbox]{width:16px;height:16px;cursor:pointer;appearance:none;border-radius:4px;border:1.4px solid #bdc8d8;margin:0;display:inline-grid;vertical-align:middle;place-content:center;background:white}
 input[type=checkbox]:hover{border-color:var(--blue)}
 input[type=checkbox]:checked{background:var(--blue);border-color:var(--blue)}
@@ -117,7 +116,6 @@ sup{color:#6a768b;font-size:.76em;margin-left:3px}
 .rank.with-cost .rail{display:none}
 .rank.with-cost .m-profile{width:auto}
 .rank.with-cost td,.rank.with-cost th{padding-inline:10px}
-.rank.with-cost .pick{padding-left:17px}
 .rank.with-cost .m-rank{width:3%}
 .rank.with-cost .entity{gap:8px}
 .empty{padding:44px;text-align:center;color:var(--mid)}
@@ -173,7 +171,7 @@ input[type=range]{width:100%;accent-color:var(--blue);margin:6px 0;cursor:pointe
 #recommend p{margin:6px 0 19px}
 #recommend .flex-line{margin-top:8px;font-size:.91rem}
 #recommend b{font-size:1.03rem;font-weight:600;font-variant-numeric:tabular-nums}
-/* Detail, comparison and source dialogs */
+/* Detail and source dialogs */
 body:has(dialog[open]){overflow:hidden}
 dialog{padding:0;border:0;color:inherit;border-radius:16px;box-shadow:0 18px 65px #051a4033;width:min(620px,95vw);max-height:88dvh;overscroll-behavior:contain}
 dialog.large{width:min(1050px,95vw)}
@@ -202,16 +200,8 @@ dialog::backdrop{background:#10234061;backdrop-filter:blur(3px)}
 .subtable th,.subtable td{height:40px;font-size:.89rem;padding-inline:15px}
 .subtable .av span{min-width:58px}
 .subtable .rail{width:72px}
-.comparison th,.comparison td{height:37px;text-align:center;padding-inline:11px}
-.comparison th:first-child{position:sticky;left:0;text-align:left;box-shadow:1px 0 0 var(--line);z-index:1}
-.comparison .choose{margin-block:9px;font-size:.86rem}
-.comparison .choose select{width:100%;min-width:164px}
-.winner{color:#06735d;background:#ebf9f5;font-weight:600}
 .nav-menu{display:grid}
 .nav-menu>*{padding:12px;justify-content:start;gap:15px}
-.selected{position:fixed;z-index:4;bottom:22px;left:50%;transform:translateX(-50%);background:#14223a;box-shadow:0 8px 32px #1328492b;border-radius:13px;display:flex;align-items:center;padding:10px 10px 10px 20px;color:white;gap:24px;white-space:nowrap;font-size:.89rem}
-.selected button:not(.primary){color:#d6e1fa}
-.selected button:hover:not(.primary){color:white}
 @media(max-width:1150px){
   .wrap{width:93%}
   .top{gap:35px}
@@ -281,7 +271,6 @@ dialog::backdrop{background:#10234061;backdrop-filter:blur(3px)}
   .rank .m-gainR,.rank .m-gapO,.rank.with-cost .m-perfGain{display:none}
   .rank:not(:has(.m-perfGain)) .m-total{display:table-cell}
   .rank td,.rank th,.rank.with-cost td,.rank.with-cost th{padding-inline:6px}
-  .rank .pick,.rank.with-cost .pick{width:28px;padding:0 4px 0 12px}
   .rank .m-rank{width:7%}
   .rank .m-name,.rank.with-cost .m-name,.rank td.m-name{padding-left:4px;width:38%}
   .rank .m-avg{width:auto}
@@ -294,10 +283,6 @@ dialog::backdrop{background:#10234061;backdrop-filter:blur(3px)}
   .entity .mark{width:26px;height:26px;border-radius:7px}
   .entity .mark svg{width:16px;height:16px}
   .rank .sort>.ico{display:none}
-  .rank .m-avg .sort{font-size:0;gap:2px}
-  .rank .m-avg .sort:before{content:"AvgAcc";font-size:.79rem}
-  :lang(zh-Hans) .rank .m-gainB .sort{font-size:0}
-  :lang(zh-Hans) .rank .m-gainB .sort:before{content:"Gain@B";font-size:.79rem}
   .sh{align-items:flex-start;flex-direction:column;gap:10px;margin-bottom:14px}
   h2{font-size:1.65rem}
   .sh p{font-size:.87rem}
@@ -313,11 +298,9 @@ dialog::backdrop{background:#10234061;backdrop-filter:blur(3px)}
   .choose{font-size:.85rem}
   .actions{justify-content:flex-start}
   .actions a,.actions button{flex:1}
-  .selected{gap:16px}
-  footer .wrap{padding-bottom:76px}
 }
 @media(max-width:480px){
-  .rank .end,.rank .pick,.rank.with-cost .pick{display:none}
+  .rank .end{display:none}
   .rank .m-rank,.rank.with-cost .m-rank{width:8%;padding-left:10px}
   .rank .m-name,.rank.with-cost .m-name{width:auto}
   .rank .m-costSave,.rank .m-gainB{padding-right:9px}
@@ -331,7 +314,6 @@ dialog::backdrop{background:#10234061;backdrop-filter:blur(3px)}
 @media(max-width:392px){
   .rank .mark,.switch:not(.small) span{display:none}
   .rank td{font-size:.825rem}
-  .rank .m-avg .sort:before{font-size:.75rem}
   .rank td,.rank th{padding-inline:4px}
   .tracks button{font-size:.855rem}
   .tracks{gap:15px}
@@ -395,8 +377,7 @@ dialog::backdrop{background:#10234061;backdrop-filter:blur(3px)}
 .reference-heading>span{font-size:.79rem;order:2}
 .reference-item{flex:1;min-width:0;position:relative;gap:13px;padding:6px 18px}
 .reference-item+.reference-item{border-left:1px solid #dce3ee}
-.reference-item:hover,.reference-item.picked{background:#ebf1fd}
-.reference-item .pick{display:grid;place-items:center;padding:0;width:16px;flex:none;cursor:pointer}
+.reference-item:hover{background:#ebf1fd}
 .reference-detail{flex:1;justify-content:flex-start;gap:11px;text-align:left;min-width:0}
 .reference-detail .mark{width:34px;height:34px;border-radius:50%}
 .reference-detail .mark svg{width:19px;height:19px}
@@ -431,23 +412,10 @@ dialog::backdrop{background:#10234061;backdrop-filter:blur(3px)}
   .reference-item .reference-value{font-size:.94rem}
 }
 @media(max-width:480px){
-  .reference-item .pick{display:none}
   .reference-item .reference-label{font-size:.855rem}
   .reference-detail span span{font-size:.78rem}
 }
 
-.metric-tracks button{flex:1}
-.metric-list{margin:12px 0 0}
-.metric-list>div{display:grid;grid-template-columns:136px 1fr;gap:12px;padding:16px 0;align-items:baseline}
-.metric-list>div+div{border-top:1px solid var(--line)}
-.metric-list>div:last-child{padding-bottom:4px}
-.metric-list dt{font-size:.94rem;font-weight:620}
-.metric-list dt span{color:var(--blue);margin-left:2px}
-.metric-list dd{margin:0;color:#465771;line-height:1.55}
-@media(max-width:560px){
-  .metric-list>div{grid-template-columns:1fr;gap:4px;padding:12px 0}
-  .metric-tracks button{font-size:.82rem;padding-inline:4px}
-}
 
 .guide-steps ol{counter-reset:stage;list-style:none;margin:0 0 22px;padding:0}
 .guide-steps li{position:relative;padding-left:42px;min-height:28px;counter-increment:stage;line-height:1.58;color:#364760;overflow-wrap:anywhere}
@@ -466,31 +434,264 @@ footer .wrap>div{flex-wrap:wrap}
 @media(max-width:1060px){.top-actions .git span{display:none}}
 @media(max-width:480px){footer .wrap>div{gap:12px}}
 #taskText{width:100%;height:38vh;margin-top:15px}
+
+/* ---------- Header: logos left, centred pill navigation, actions right ---------- */
+.top{display:grid;grid-template-columns:1fr auto 1fr;gap:24px}
+.top>.brands{grid-column:1;justify-self:start}
+.top>nav{grid-column:2}
+.top>.top-actions{grid-column:3;justify-self:end;margin-left:0}
+.brands{display:flex;align-items:center;gap:14px;flex:none}
+.brand-sep{display:inline-block;width:1px;height:24px;background:#dde2ea;flex:none}
+.lab{display:flex;flex:none}
+.lab img{height:40px;width:auto;display:block}
+.brand{font-size:1.14rem;font-weight:700;letter-spacing:-.5px;gap:9px}
+.lr{width:38px;height:38px}
+nav{gap:6px;height:auto}
+nav button,nav a{height:34px;padding:0 16px;border-radius:8px;font-size:.9rem;font-weight:550;color:#4a5466}
+nav button:hover,nav a:hover{background:#f5f6f8;color:#0f1a2e}
+nav .on{background:#f0f2f5;color:#0f1a2e;font-weight:650}
+nav .on:after{display:none}
+.top-actions .primary{min-height:36px;padding:6px 14px}
+@media(max-width:1150px){.lab img{height:36px}.brands{gap:12px}nav button,nav a{padding:0 12px}}
+@media(max-width:960px){.brand{font-size:1.06rem}.lr{width:34px;height:34px}}
+@media(max-width:710px){.lab img{height:30px}.brands{gap:10px}.brand-sep{height:20px}.lr{width:32px;height:32px}.brand{font-size:1rem}}
+@media(max-width:420px){.brand{font-size:0;gap:0}.brand .lr{margin-right:0}}
+
+/* ---------- Landing hero: light and airy, with a blueprint-style routing diagram ---------- */
+#hero{position:relative;isolation:isolate;overflow:hidden;color:var(--dark);height:calc(100svh - 70px - 128px);min-height:580px;max-height:900px;
+  background:linear-gradient(118deg,#f4f6f9 0%,#fbfcfd 36%,#f2f4f8 58%,#fafbfc 100%);border-bottom:1px solid #e6e9ef}
+#hero:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(560px 420px at 66% 47%,rgba(40,84,220,.07),transparent 70%)}
+#heroCanvas{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.hero-inner{position:relative;z-index:1;height:100%;display:flex;align-items:center;pointer-events:none}
+.hero-copy{max-width:620px;padding-bottom:30px;pointer-events:auto}
+#hero .hero-title{font-family:-apple-system,BlinkMacSystemFont,"Inter","Helvetica Neue",Arial,sans-serif;font-size:clamp(2.8rem,5.2vw,4.6rem);font-weight:800;letter-spacing:-.045em;line-height:1.02;color:#0f1a2e;margin-top:0}
+.hero-title span{color:#2854dc}
+.hero-sub{font-size:clamp(1.06rem,1.45vw,1.26rem);color:#26354f;margin-top:16px;font-weight:560;letter-spacing:-.01em}
+.hero-lede{color:#5b687d;margin-top:10px;max-width:540px;line-height:1.7;font-size:.98rem}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.hero-primary{height:44px;padding:0 20px;border-radius:8px;background:#2854dc;color:#fff;font-weight:600;font-size:.93rem;box-shadow:0 1px 2px #1529531a,0 6px 16px #2854dc26}
+.hero-primary:hover{color:#fff;background:#1d46c8}
+.hero-ghost{height:44px;padding:0 16px;border-radius:8px;border:1px solid #dde2ea;background:#fff;color:#1e2b45;font-size:.92rem;font-weight:550;box-shadow:0 1px 2px #15295308}
+.hero-ghost:hover{color:var(--blue);border-color:#bfccec}
+.hero-ghost .ico{color:#5b687d}
+.hero-ghost:hover .ico{color:inherit}
+.hero-stats{display:flex;flex-wrap:wrap;row-gap:14px;margin:38px 0 0;padding-top:22px;border-top:1px solid #e3e7ee}
+.hero-stats>div{padding:0 22px;border-left:1px solid #e3e7ee}
+.hero-stats>div:first-child{padding-left:0;border-left:0}
+.hero-stats dt{font:600 1.4rem/1.15 ui-monospace,"SF Mono",SFMono-Regular,Menlo,monospace;color:#14223a;letter-spacing:-.02em}
+.hero-stats dd{margin:5px 0 0;color:#6b778b;font-size:.78rem}
+.scroll-cue{position:absolute;z-index:2;left:50%;bottom:14px;transform:translateX(-50%);flex-direction:column;gap:0;color:#5b687d;font:600 .7rem/1.4 ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.18em;text-transform:uppercase}
+.scroll-cue:hover{color:var(--blue)}
+.scroll-cue svg{animation:cue 1.8s ease-in-out infinite}
+@keyframes cue{0%,100%{transform:translateY(0);opacity:.6}50%{transform:translateY(5px);opacity:1}}
+@media(prefers-reduced-motion:reduce){.scroll-cue svg{animation:none}}
+@media(max-width:1100px){.hero-copy{max-width:500px}.hero-stats>div{padding:0 16px}}
+/* Narrow screens: the routing diagram gets its own strip below the copy. */
+@media(max-width:899px){
+  #hero{height:auto;min-height:calc(100svh - 64px - 120px);max-height:none}
+  #hero:before{background:radial-gradient(360px 220px at 36% 88%,rgba(40,84,220,.07),transparent 70%)}
+  #heroCanvas{top:auto;bottom:40px;height:200px}
+  .hero-inner{align-items:flex-start}
+  .hero-copy{padding:40px 0 262px}
+}
+@media(max-width:710px){
+  #hero{min-height:0}
+  .hero-lede{display:none}
+  #hero .hero-title{font-size:clamp(2.2rem,10.6vw,2.7rem)}
+  .hero-sub{font-size:1rem;margin-top:10px}
+  .hero-cta{margin-top:20px;gap:8px}
+  .hero-primary{height:40px;padding:0 14px;font-size:.88rem}
+  .hero-ghost{height:40px;padding:0 11px;font-size:.84rem}
+  .hero-stats{margin-top:22px;padding-top:14px;flex-wrap:nowrap}
+  .hero-stats>div{padding:0 9px}
+  .hero-stats dt{font-size:1rem}
+  .hero-stats dd{font-size:.66rem;line-height:1.25}
+  #heroCanvas{height:158px;bottom:36px}
+  .hero-copy{padding:28px 0 206px}
+  .scroll-cue{bottom:8px}
+}
+/* The hero already carries the routing art, so the leaderboard title band stays plain. */
+[data-page=board] #masthead{background:#fff;border-bottom:1px solid var(--line)}
+[data-page=board] #masthead .art{display:none}
+[data-page=board] .intro{padding-block:30px 26px}
+
+/* ---------- Router venue tags ---------- */
+.entity-text{display:grid;gap:1px;text-align:left}
+.venue-sub{font-style:normal;font-size:.75rem;color:#6a768b;font-weight:500;letter-spacing:0}
+.venue-sub.award{color:#9a6400}
+.venue-line{display:flex;gap:6px 10px;align-items:baseline;flex-wrap:wrap;margin-bottom:14px;color:#465771;font-size:.9rem;line-height:1.45}
+.venue{display:inline-flex;flex:none;font-size:.76rem;font-weight:620;color:#2854dc;background:#edf2ff;border:1px solid #d6e0ff;padding:2px 9px;border-radius:99px;white-space:nowrap;line-height:1.5}
+.venue.award{color:#8a5a00;background:#fff6e0;border-color:#f3dfae}
+@media(max-width:710px){.venue-sub{font-size:.7rem}}
+
+/* ---------- Score overview (column chart) ---------- */
+#overview{margin-top:44px}
+.bar-card{border:1px solid #dbe1eb;border-radius:12px;padding:18px 22px 6px;background:#fff}
+.bar-top{display:flex;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;align-items:center}
+.chips{display:flex;gap:4px;flex-wrap:wrap}
+.chips button{padding:6px 14px;border-radius:7px;font-size:.875rem;color:#5b687d;font-weight:500}
+.chips button:hover{background:#f2f5fa;color:#14223a}
+.chips button[aria-pressed=true]{background:#eaeff7;color:#121e33;font-weight:650}
+.bar-legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.8rem;color:#45546c}
+.bar-legend span{display:inline-flex;align-items:center;gap:6px}
+.bar-legend i{width:10px;height:10px;border-radius:3px;background:var(--ink);display:inline-block}
+.bar-legend i.ref{background:repeating-linear-gradient(135deg,#8a96ab 0 2px,#fff 2px 4px);box-shadow:inset 0 0 0 1px #8a96ab}
+.bar-scroll{margin-top:10px;padding-bottom:4px}
+.bar-plot{--plot:270px;position:relative;min-width:calc(var(--n)*34px + 60px);padding:24px 0 0 52px}
+.bar-axis{position:absolute;left:52px;right:0;top:24px;height:var(--plot);pointer-events:none}
+.bar-axis span{position:absolute;left:0;right:0;bottom:var(--y);border-top:1px dashed #e3e8f0}
+.bar-axis span:first-child{border-top:1px solid #cfd7e3}
+.bar-axis b{position:absolute;right:calc(100% + 8px);top:-9px;font-size:.72rem;color:#7a879b;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar-cols{display:flex;gap:2px;position:relative}
+.bar-col{flex:1 1 0;min-width:32px;max-width:66px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:0;border-radius:8px;color:inherit}
+.bar-col:hover{color:inherit}
+.bar-track{height:var(--plot);width:100%;display:flex;align-items:flex-end;justify-content:center}
+.bar{position:relative;display:block;width:min(70%,38px);height:0;background:var(--ink);border-radius:4px 4px 0 0;transition:height .9s cubic-bezier(.2,.8,.2,1) var(--d),filter .15s}
+.grown .bar{height:var(--h)}
+.bar b{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);margin-bottom:5px;font-size:.7rem;font-weight:640;color:#24324b;white-space:nowrap;font-variant-numeric:tabular-nums;opacity:0;transition:opacity .35s calc(var(--d) + .55s)}
+.grown .bar b{opacity:1}
+.bar-col.references .bar{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--ink) 40%,white) 0 3px,#fff 3px 6px);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.bar-col:hover .bar,.bar-col:focus-visible .bar{filter:brightness(1.1) saturate(1.1)}
+.bar-col:hover .bar-name span,.bar-col:focus-visible .bar-name span{color:var(--blue)}
+.bar-mark{margin-top:8px;display:flex}
+.bar-mark .mark{width:24px;height:24px;border-radius:6px;font-size:.68rem}
+.bar-mark .mark svg{width:15px;height:15px}
+.bar-col.models .bar-mark .mark{--ink:#5d6c86!important}
+.bar-name{position:relative;display:block;width:100%;height:112px;margin-top:4px}
+.bar-name span{position:absolute;right:50%;top:3px;transform-origin:100% 50%;transform:rotate(-52deg);white-space:nowrap;font-size:.76rem;color:#3d4c66;font-weight:500}
+@media(prefers-reduced-motion:reduce){.bar,.bar b{transition:none}}
+@media(max-width:710px){.bar-card{padding:14px 12px 4px}.bar-plot{--plot:220px;padding-left:44px}.bar-axis{left:44px}.chips button{padding:5px 10px;font-size:.82rem}}
+
+/* ---------- Citation ---------- */
+#citation{margin-top:72px;border-top:1px solid var(--line);background:#fafbfd;padding:44px 0 48px}
+#citation:empty{display:none}
+.cite-wrap h2{font-size:1.6rem}
+.cite-wrap>p{margin-top:8px;color:var(--mid);font-size:.94rem}
+.bib{position:relative;margin-top:14px;background:#f3f5f9;border:1px solid #e1e6ee;border-radius:10px}
+.bib pre{margin:0;padding:16px 18px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;color:#24324b;font:12.8px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.bib-copy{position:absolute;top:8px;right:8px;gap:5px;font-size:.76rem;color:#45608c;background:#fff;border:1px solid #dfe5ee;padding:3px 9px;border-radius:6px}
+.bib-copy:hover{color:var(--blue);border-color:#bccbf0}
+.series-title{font-size:.98rem;font-weight:650;color:var(--dark);margin:28px 0 6px}
+.series{list-style:none;margin:0;padding:0}
+.series li{display:grid;grid-template-columns:156px minmax(0,1fr) auto;gap:4px 12px;align-items:baseline;padding:9px 0;border-bottom:1px solid #e9edf3;font-size:.9rem}
+.series li:last-child{border-bottom:0}
+.series .venue{justify-self:start}
+.series a{justify-content:flex-start;color:#1d2b44;font-weight:550;text-align:left}
+.series a:hover{color:var(--blue)}
+.series details{grid-column:3;justify-self:end}
+.series details[open]{grid-column:1/-1;justify-self:stretch}
+.series summary{cursor:pointer;font-size:.8rem;color:#5c6b83;list-style:none;text-align:right}
+.series summary::-webkit-details-marker{display:none}
+.series summary:hover{color:var(--blue)}
+.series details[open] summary{color:var(--blue)}
+.bib.small{margin-top:8px}
+.bib.small pre{font-size:11.8px;padding:12px 14px}
+footer{margin-top:0}
+.foot-brand{display:inline-flex;align-items:center;gap:10px;font-weight:650;color:#26354f}
+.foot-brand img{height:24px;width:auto}
+.foot-brand .foot-lab{height:32px}
+@media(max-width:710px){#citation{margin-top:52px;padding:34px 0 38px}.series li{grid-template-columns:minmax(0,1fr) auto}.series .venue{grid-column:1/-1;justify-self:start}.series details{grid-column:2}}
+
+/* ---------- Awesome LLM Router page ---------- */
+.awesome-head .intro{padding-block:44px 34px}
+.awesome-head .intro-title{margin-top:8px}
+.awesome-lede{margin-top:12px;color:#465771;max-width:640px;line-height:1.6}
+.cat-cards{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px;max-width:860px}
+.cat-cards button{flex-direction:column;align-items:flex-start;gap:2px;min-width:128px;padding:10px 14px;border-radius:10px;background:rgba(255,255,255,.82);border:1px solid #dfe6f2;border-top:3px solid var(--ink);text-align:left;backdrop-filter:blur(3px)}
+.cat-cards button:hover{border-color:color-mix(in srgb,var(--ink) 40%,#dfe6f2);border-top-color:var(--ink);color:inherit}
+.cat-cards button[aria-pressed=true]{background:color-mix(in srgb,var(--ink) 8%,white);border-color:var(--ink)}
+.cat-cards b{font-size:1.35rem;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.2}
+.cat-cards span{font-size:.8rem;color:#44536b;font-weight:550}
+.awesome-layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:40px;align-items:start;margin-top:30px}
+.toc{position:sticky;top:20px;display:grid;gap:2px;border-left:1px solid var(--line)}
+.toc button{justify-content:flex-start;gap:9px;padding:8px 12px;margin-left:-1px;border-left:2px solid transparent;font-size:.88rem;color:#4e5b70;text-align:left}
+.toc button i{width:8px;height:8px;border-radius:2px;background:var(--ink);flex:none}
+.toc button span{margin-left:auto;font-size:.78rem;color:#8a95a8;font-variant-numeric:tabular-nums}
+.toc button.on{border-left-color:var(--ink,var(--blue));color:#111d33;font-weight:640;background:linear-gradient(90deg,#f2f5fb,transparent)}
+.awesome-tools{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.awesome-tools .search input{width:clamp(200px,26vw,340px)}
+.paper-group{margin-top:30px}
+.group-head{display:flex;align-items:baseline;gap:12px;padding-bottom:10px;border-bottom:2px solid var(--ink)}
+.group-head h2{font-size:1.6rem}
+.group-head span{font-size:.84rem;color:#6b778b}
+.group-desc{margin-top:10px;color:#55637a;font-size:.92rem}
+.paper-list{list-style:none;margin:6px 0 0;padding:0}
+.paper{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid #e9edf3}
+.paper-year{font-size:.82rem;color:#7a879b;font-variant-numeric:tabular-nums;padding-top:2px}
+.paper-title a{display:inline;font-weight:620;color:#14223a;line-height:1.42;font-size:.98rem}
+.paper-title a:hover{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+.paper-meta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:6px;font-size:.83rem}
+.venue.preprint{color:#5b687d;background:#f2f4f8;border-color:#e1e6ee;font-weight:550}
+.paper-note{color:#3f4f69;font-weight:600}
+.paper-ours{font-size:.74rem;font-weight:650;color:#0b7a6c;background:#e8f8f4;border:1px solid #c5ece2;padding:1px 8px;border-radius:99px}
+.paper-authors{color:#6b778b}
+.paper details{margin-top:6px}
+.paper summary{cursor:pointer;font-size:.8rem;color:#5c6b83;width:max-content;list-style-position:outside}
+.paper summary:hover{color:var(--blue)}
+.paper details p{margin-top:6px;font-size:.87rem;color:#4b5970;line-height:1.6;max-width:880px}
+.paper.ours .paper-title a{color:#0f2a6b}
+.awesome-source{margin-top:28px;font-size:.82rem;color:#7a879b;line-height:1.6}
+@media(max-width:900px){.awesome-layout{grid-template-columns:1fr;gap:0}.toc{display:none}}
+@media(max-width:710px){.cat-cards button{min-width:calc(50% - 5px);flex:1}.paper{grid-template-columns:40px minmax(0,1fr);gap:8px}.group-head h2{font-size:1.35rem}}
+
+.rank th.m-rank,.rank td.m-rank{padding-left:18px}
+@media(max-width:710px){.rank th.m-rank,.rank td.m-rank{padding-left:12px}}
+
+/* "How to read the table": one compact cell per metric, formulas from paper §3.4. */
+.metric-guide{margin-top:14px;padding:14px 18px 16px;border:1px solid #e3e8f0;border-radius:10px;background:#fafbfd}
+.mg-head{display:flex;justify-content:space-between;align-items:baseline;gap:6px 16px;flex-wrap:wrap}
+.mg-head h3{font-size:.95rem;font-weight:650;color:var(--dark);margin:0}
+.mg-src{font-size:.8rem;color:#45608c;gap:5px}
+.mg-src .ico{width:14px;height:14px}
+.mg-legend{margin-top:4px;font-size:.82rem;line-height:1.55;color:#5b687d}
+.metric-guide sup{margin-left:0;color:inherit}
+.mg-grid{margin:10px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px}
+.mg-grid.few{grid-template-columns:repeat(auto-fill,minmax(210px,280px))}
+.mg-grid>div{display:flex;flex-direction:column;gap:4px;min-width:0;padding:10px 12px;background:#fff;border:1px solid #e6ebf2;border-radius:8px}
+.mg-grid dt{font-size:.86rem;font-weight:650;color:var(--dark);white-space:nowrap}
+.mg-dir{color:var(--blue);margin-left:2px}
+.mg-formula{margin:0;min-height:2.6em;display:flex;align-items:center;font-family:"Cambria Math","STIX Two Math","Latin Modern Math","Times New Roman",serif;font-size:.98rem;color:#1d2b44;line-height:1.3;white-space:nowrap;overflow-x:auto;scrollbar-width:none}
+.mg-formula sub,.mg-formula sup{font-size:.68em;line-height:0}
+.mg-formula .sum{font-size:1.25em;line-height:1;vertical-align:-.05em;margin-left:.1em}
+.mg-desc{margin:0;font-size:.8rem;line-height:1.45;color:#5b687d}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:.86em;line-height:1.2;margin:0 .15em}
+.fr>span{padding:0 .2em}
+.fr>span:first-child{border-bottom:1px solid currentColor}
+.pa{font-size:1.5em;font-weight:300;line-height:1;vertical-align:-.1em;margin:0 .03em}
+@media(max-width:620px){.metric-guide{padding:12px}.mg-grid{gap:6px}.mg-grid>div{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;row-gap:2px;align-items:center;padding:8px 12px}.mg-formula{justify-content:flex-end;min-height:0}.mg-desc{grid-column:1/-1}}
+/* Leaderboard title bar: one clear entry point for joining the leaderboard. */
+.board-intro{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap}
+.join{color:var(--blue);background:#f5f8ff;border-color:#cbd8f6;gap:7px}
+.join:hover{color:var(--blue);background:#eaf0ff;border-color:#a9bdf0}
+@media(max-width:710px){.board-intro{flex-direction:column;align-items:flex-start;gap:12px}}
 </style>
 </head>
-<body>
+<body data-page="board">
   <header id="header"></header>
   <main>
+    <section id="hero"></section>
     <section id="masthead"></section>
     <div class="wrap" id="content">
       <div id="tracks"></div>
       <section id="board">
         <div id="toolbar"></div>
         <div id="rankings"></div>
+        <div id="metricGuide"></div>
       </section>
+      <section id="overview"></section>
       <section id="explore"></section>
       <section id="matrix"></section>
     </div>
   </main>
+  <section id="citation" aria-label="Citation"></section>
   <footer id="footer"></footer>
-  <div id="selection"></div>
   <div id="tooltip" role="tooltip" hidden></div>
   <div role="status" id="status" aria-live="polite"></div>
   <dialog id="panel"></dialog>
   <noscript>This interactive leaderboard requires JavaScript. <a href="https://aclanthology.org/2026.findings-acl.1881.pdf#page=19">Read the published result tables.</a></noscript>
 
-<!-- Download: AGENT_EVAL.md -->
-<script id="agent-doc" type="text/plain"># LLMRouterBench · How to Benchmark Your Router
+<script id="agent-doc" type="text/plain">
+# LLMRouterBench · How to Benchmark Your Router
 
 Work in the submitter's router repository. Connect their actual method to LLMRouterBench, train or reuse the router, export its test decisions and write a local Issue draft for the selected track. The project maintainer computes all metrics from the official data. Results appear on the leaderboard only after the maintainer verifies them.
 
@@ -651,7 +852,7 @@ Keep `issue.md` **outside** the archive. Use the following fields and leave the 
 Evaluation track — <selected track>
 Results package URL — <user inserts a versioned direct download URL>
 Router and adaptor — <pinned commit URL or path inside the ZIP>
-Reproduction commands — <exact commands or README section>
+Method description — <2–4 sentences on how the router works; add the arXiv link from the project README if there is one, otherwise leave a placeholder for the user>
 ```
 
 Return the local paths, any coverage concerns and the [GitHub Issue link](https://github.com/ynulihao/LLMRouterBench/issues/new?template=leaderboard_submission.yml). Do not upload the files, push code, create or edit an Issue, or attest on behalf of the user. Stop here.
@@ -663,18 +864,17 @@ Return the local paths, any coverage concerns and the [GitHub Issue link](https:
 3. Select the track and choose **Submit a Router** on the leaderboard. Copy the details from `issue.md`, paste the external download link, check the public content and submit manually. No self-computed metrics are required.
 4. **Your results will appear on the leaderboard only after the project maintainer verifies them.** The maintainer checks test coverage and recomputes scores and costs. For corrections, share a new versioned URL in the same Issue for review.
 </script>
-
-<!-- Download: SUBMISSION.md -->
-<script id="submit-doc" type="text/plain"># Submit a router to LLMRouterBench
+<script id="submit-doc" type="text/plain">
+# Submit a router to LLMRouterBench
 
 Submit one router version and one track per [GitHub Issue](https://github.com/ynulihao/LLMRouterBench/issues/new?template=leaderboard_submission.yml). The Issue records your request. The run package lives at a separate download URL. **Your results will appear on the leaderboard only after the project maintainer verifies them.**
 
 ## 1. Prepare a reproducible run
 
-Follow **How to Benchmark Your Router** for [Performance–Cost](https://ynulihao.github.io/LLMRouterBench/?track=cost&guide=1) or [Performance](https://ynulihao.github.io/LLMRouterBench/?track=performance&guide=1) to prepare these files locally. Compatible existing runs are welcome. No self-reported scores are needed.
+Follow **How to join the leaderboard** for [Performance–Cost](https://ynulihao.github.io/LLMRouterBench/?track=cost&guide=1) or [Performance](https://ynulihao.github.io/LLMRouterBench/?track=performance&guide=1) to prepare these files locally. Compatible existing runs are welcome. No self-reported scores are needed.
 
 - `submission.zip` contains the per-query decisions, a short README with split seeds, configurations, dependencies and exact reproduction commands. Include the router and adaptor in their original layout or link the exact source commit in the README.
-- `issue.md` contains the draft title, track, results URL placeholder, code reference and reproduction instructions. Keep this file outside the ZIP.
+- `issue.md` contains the draft title, track, results URL placeholder, code reference and a short method description, with an arXiv link if there is a paper. Keep this file outside the ZIP.
 
 For single-choice routing, supply `decisions.csv` or `decisions.json` with `seed,dataset,index,model`. Use original IDs. Add `split` if needed to disambiguate the index and `config` when reporting several settings. For cascades, use JSON and include all calls in order, including repeats. The final answer's model must appear in those calls.
 
@@ -696,13 +896,10 @@ The project maintainer checks the test coverage and model IDs, independently rec
 
 For corrections, update the same Issue with a new versioned URL. The revised package needs review again.
 </script>
-
-<!-- Download: decisions.csv -->
-<script id="example-csv" type="text/plain">seed,dataset,index,model
+<script id="example-csv" type="text/plain">
+seed,dataset,index,model
 </script>
-
-<!-- results.js -->
-<script>
+  <script>
 // Published values from LLMRouterBench, Tables 13–15 and Figures 3, 6, 7.
 window.LRB_RESULTS = {
   "paper": "https://aclanthology.org/2026.findings-acl.1881.pdf",
@@ -2861,9 +3058,7 @@ window.LRB_RESULTS = {
   }
 };
 </script>
-
-<!-- ui.js -->
-<script>
+  <script>
 "use strict";
 
 const data = window.LRB_RESULTS;
@@ -2874,8 +3069,9 @@ const params = new URLSearchParams(location.search);
 const state = {
   cn: params.get("lang") === "zh",
   cost: params.get("track") !== "performance",
-  group: "routers", sort: "", dir: -1, search: "", picks: new Map(),
+  group: "routers", sort: "", dir: -1, search: "",
   matrixSort: null, matrixDir: -1, budget: 230, point: null, showReferences: false,
+  barMetric: "avg", barGroup: "all",
 };
 const t = (en, zh) => state.cn ? zh : en;
 const tr = () => state.cost ? data.cost : data.performance;
@@ -2910,7 +3106,6 @@ const glyphs = {
   sort:'<path d="m7 9 5-5 5 5m-10 6 5 5 5-5"/>',
   desc:'<path d="M12 4v16m-6-6 6 6 6-6"/>',
   info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.4"/>',
-  compare:'<rect x="2.5" y="6" width="7" height="15" rx="1.5"/><rect x="14.5" y="3" width="7" height="15" rx="1.5"/>',
   performance:'<path d="M3 20h18M5 16V9h3v7zm6 0V4h3v12zm6 0v-5h3v5z"/>',
   cost:'<path d="M3 3v18h18M6 15l5-7 4 4 6-8"/><circle cx="6" cy="15" r="1"/><circle cx="11" cy="8" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="21" cy="4" r="1"/>',
   copy:'<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/>',
@@ -2976,86 +3171,163 @@ function color(name){return marks[name]?.[0] || "#546d8b"}
 function mark(name) {
   return `<span class="mark" style="--ink:${color(name)}">${marks[name]?`<svg width="21" height="21" aria-hidden="true" fill="currentColor" viewBox="0 0 24 24">${marks[name][1]}</svg>`:esc(name[0])}</span>`;
 }
+const page = document.body.dataset.page || "board";
+const pageUrl = file => file + (state.cn ? "?lang=zh" : "");
+const brandLogos = () => `<div class="brands"><a class="lab" href="https://www.shlab.org.cn/" target="_blank" rel="noopener noreferrer" aria-label="${t("Shanghai Artificial Intelligence Laboratory","上海人工智能实验室")}"><img alt="${t("Shanghai Artificial Intelligence Laboratory","上海人工智能实验室")}" src="data:image/png;base64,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"></a>
+  <i class="brand-sep" aria-hidden="true"></i>
+  <a class="brand" href="${pageUrl("./")}" aria-label="LLMRouterBench"><span class="lr"><img alt="" src="https://raw.githubusercontent.com/ynulihao/LLMRouterBench/811df08b1b37646064eeb8cb6acfd498bf99885a/assets/logo.png"></span>LLMRouterBench</a></div>`;
 function banner() {
-  const brand=`<a class="brand" href="./" aria-label="LLMRouterBench"><span class="lr"><img alt="" src="https://raw.githubusercontent.com/ynulihao/LLMRouterBench/811df08b1b37646064eeb8cb6acfd498bf99885a/assets/logo.png"></span>LLMRouterBench</a>`;
-  $("header").innerHTML=`<div class="wrap top">${brand}
+  const board=page==="board";
+  $("header").innerHTML=`<div class="wrap top">${brandLogos()}
     <nav>
-      <button class="on" data-act="home">${t("Leaderboard","排行榜")}</button>
-      <button data-act="compare">${t("Compare","方法对比")}</button>
-      <button data-act="metrics">${t("Metrics","指标")}</button>
+      ${board?`<button class="on" data-act="home">${t("Leaderboard","排行榜")}</button>`:`<a href="${pageUrl("./")}">${t("Leaderboard","排行榜")}</a>`}
+      ${page==="awesome"?`<a class="on" href="${pageUrl("awesome.html")}" aria-current="page">Awesome LLM Router</a>`:`<a href="${pageUrl("awesome.html")}">Awesome LLM Router</a>`}
     </nav>
     <div class="push top-actions">
       <button class="language" data-act="lang" aria-label="${t('Switch to Chinese','Switch to English')}">${icon('globe',16)}${t('中文','EN')}</button>
       ${link(github,'<span>GitHub</span>','github','git')}
-      ${issueEntry("primary")}
+      ${board?issueEntry("primary"):""}
       <button data-act="menu" class="mobile" aria-label="${t('Menu','菜单')}">${icon('menu',22)}</button>
     </div></div>`;
-  $("masthead").innerHTML=`${routingArt()}<div class="wrap intro">
-    <div class="intro-title"><h1>${t("LLM Routing Leaderboard","大语言模型路由排行榜")}</h1></div>
-    <div class="resources">${link(data.paper,t('Paper','论文'),'paper')}${link(dataset,t('Dataset','数据集'),'dataset')}<button data-act="cite" title="BibTeX">${icon("copy",16)}${t("Cite","引用")}</button><button data-act="guide">${icon("book",18)}${t('How to Benchmark Your Router','如何评测路由器')}</button>
-    </div></div>`;
-  $("footer").innerHTML=`<div class="wrap"><span>LLMRouterBench</span><div>
-    <button data-act="metrics">${t('Metrics','指标')}</button>
-    <button data-act="downloads">${t('Downloads','下载资料')}</button>
-    <button data-act="cite">${icon("copy",16)}${t("Cite","引用")}</button>
+  if(board){
+    heroSection();
+    $("masthead").innerHTML=`<div class="wrap intro board-intro">
+      <h1>${t("LLM Routing Leaderboard","大语言模型路由排行榜")}</h1>
+      <button class="bordered join" data-act="guide">${icon("book",16)}${t("How to join the leaderboard","如何加入排行榜")}${icon("next",14)}</button>
+    </div>`;
+  }
+  $("citation").innerHTML=citeSection();
+  $("footer").innerHTML=`<div class="wrap"><span class="foot-brand"><img class="foot-lab" alt="${t("Shanghai Artificial Intelligence Laboratory","上海人工智能实验室")}" src="data:image/png;base64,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"><i class="brand-sep" aria-hidden="true"></i><img alt="" src="https://raw.githubusercontent.com/ynulihao/LLMRouterBench/811df08b1b37646064eeb8cb6acfd498bf99885a/assets/logo.png">LLMRouterBench</span><div>
+    ${board?`<button data-act="downloads">${t('Downloads','下载资料')}</button>`:""}
+    <a href="${pageUrl("awesome.html")}">Awesome LLM Router</a>
     ${link(github,"GitHub","github")}</div></div>`;
   document.documentElement.lang=state.cn?"zh-Hans":"en";
-  document.title=t("LLM Routing Leaderboard","大语言模型路由排行榜")+" · LLMRouterBench";
+  document.title=board?t("LLM Routing Leaderboard","大语言模型路由排行榜")+" · LLMRouterBench":"Awesome LLM Router · LLMRouterBench";
+}
+
+// The citation is always shown in full at the bottom of the page; related work stays compact.
+function citeSection(){
+  return `<div class="wrap cite-wrap">
+    <h2>${t("Citation","引用")}</h2>
+    <p>${t("If you find LLMRouterBench useful, please cite our paper:","如果 LLMRouterBench 对你的研究有帮助，请引用我们的论文：")}</p>
+    <div class="bib"><button class="bib-copy" data-act="copyBib" data-key="bib-main" aria-label="${t("Copy BibTeX","复制 BibTeX")}">${icon("copy",14)}<span>${t("Copy","复制")}</span></button><pre id="bib-main"><code>${esc(citation)}</code></pre></div>
+    <h3 class="series-title">${t("Related work from our group","我们的相关工作")}</h3>
+    <ul class="series">${seriesCitations.map((s,i)=>`<li>
+      <span class="venue ${/Best Paper/.test(s.venue)?"award":""}">${s.venue}</span>
+      <a href="${s.url}" target="_blank" rel="noopener noreferrer">${s.title}</a>
+      <details><summary>BibTeX</summary><div class="bib small"><button class="bib-copy" data-act="copyBib" data-key="bib-s${i}" aria-label="${t("Copy BibTeX","复制 BibTeX")}">${icon("copy",13)}<span>${t("Copy","复制")}</span></button><pre id="bib-s${i}"><code>${esc(s.bib)}</code></pre></div></details>
+    </li>`).join("")}</ul>
+  </div>`;
+}
+async function copyText(text){
+  try{await navigator.clipboard.writeText(text);return true}catch{
+    const a=document.createElement("textarea");
+    a.value=text;a.style.cssText="position:fixed;top:0;left:0;opacity:0";
+    document.body.append(a);a.select();
+    let ok=false;try{ok=document.execCommand("copy")}catch{}
+    a.remove();return ok;
+  }
+}
+async function copyBib(id){
+  const ok=await copyText($(id).textContent);
+  const btn=document.querySelector(`[data-key="${id}"] span`);
+  if(btn){btn.textContent=ok?t("Copied","已复制"):t("Select to copy","请手动复制");setTimeout(()=>btn.textContent=t("Copy","复制"),1800)}
 }
 </script>
-
-<!-- sources.js -->
-<script>
+  <script>
 "use strict";
-const citation="@article{li2026llmrouterbench,\n  title   = {LLMRouterBench: A Massive Benchmark and Unified Framework for LLM Routing},\n  author  = {Li, Hao and Zhang, Yiqun and Guo, Zhaoyan and Wang, Chenxu and Tang, Shengji and Zhang, Qiaosheng and Chen, Yang and Qi, Biqing and Ye, Peng and Bai, Lei and Wang, Zhen and Hu, Shuyue},\n  journal = {arXiv preprint arXiv:2601.07206},\n  year    = {2026}\n}";
+const citation="@inproceedings{li2026llmrouterbench,\n  title={LLMRouterBench: A massive benchmark and unified framework for LLM routing},\n  author={Li, Hao and Zhang, Yiqun and Guo, Zhaoyan and Wang, Chenxu and Tang, Shengji and Zhang, Qiaosheng and Chen, Yang and Qi, Biqing and Ye, Peng and Bai, Lei and others},\n  booktitle={Findings of the Association for Computational Linguistics: ACL 2026},\n  pages={37733--37754},\n  year={2026}\n}";
+const seriesCitations=[
+ {
+  "venue": "AAAI 2026",
+  "title": "The Avengers: A Simple Recipe for Uniting Smaller Language Models to Challenge Proprietary Giants",
+  "url": "https://arxiv.org/abs/2505.19797",
+  "bib": "@inproceedings{zhang2025avengers,\n  title     = {The Avengers: A Simple Recipe for Uniting Smaller Language Models to Challenge Proprietary Giants},\n  author    = {Zhang, Yiqun and Li, Hao and Wang, Chenxu and Chen, Linyao and Zhang, Qiaosheng and Ye, Peng and Feng, Shi and Wang, Daling and Wang, Zhen and Wang, Xinrun and others},\n  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence (AAAI)},\n  year      = {2026},\n  note      = {Oral presentation},\n  url       = {https://arxiv.org/abs/2505.19797}\n}"
+ },
+ {
+  "venue": "DAI 2025 · Best Paper",
+  "title": "Beyond GPT-5: Making LLMs Cheaper and Better via Performance-Efficiency Optimized Routing",
+  "url": "https://arxiv.org/abs/2508.12631",
+  "bib": "@inproceedings{zhang2025beyond,\n  title     = {Beyond GPT-5: Making LLMs Cheaper and Better via Performance-Efficiency Optimized Routing},\n  author    = {Zhang, Yiqun and Li, Hao and Chen, Jianhao and Zhang, Hangfan and Ye, Peng and Bai, Lei and Hu, Shuyue},\n  booktitle = {Distributed AI (DAI) Conference},\n  year      = {2025},\n  note      = {Best Paper Award},\n  url       = {https://arxiv.org/abs/2508.12631}\n}"
+ },
+ {
+  "venue": "AAAI 2026",
+  "title": "ICL-Router: In-Context Learned Model Representations for LLM Routing",
+  "url": "https://arxiv.org/abs/2510.09719",
+  "bib": "@inproceedings{wang2025icl,\n  title     = {ICL-Router: In-Context Learned Model Representations for LLM Routing},\n  author    = {Wang, Chenxu and Li, Hao and Zhang, Yiqun and Chen, Linyao and Chen, Jianhao and Jian, Ping and Ye, Peng and Zhang, Qiaosheng and Hu, Shuyue},\n  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence (AAAI)},\n  year      = {2026},\n  url       = {https://arxiv.org/abs/2510.09719}\n}"
+ },
+ {
+  "venue": "arXiv 2025",
+  "title": "Learning Compact Representations of LLM Abilities via Item Response Theory",
+  "url": "https://arxiv.org/abs/2510.00844",
+  "bib": "@article{chen2025learning,\n  title   = {Learning Compact Representations of LLM Abilities via Item Response Theory},\n  author  = {Chen, Jianhao and Wang, Chenxu and Zhang, Gengrui and Ye, Peng and Bai, Lei and Hu, Wei and Qu, Yuzhong and Hu, Shuyue},\n  journal = {arXiv preprint arXiv:2510.00844},\n  year    = {2025},\n  url     = {https://arxiv.org/abs/2510.00844}\n}"
+ },
+ {
+  "venue": "arXiv 2026",
+  "title": "RSI-Router: Evolving Subtask-Level LLM Routing and Skills for Cost-Efficient Agents",
+  "url": "https://arxiv.org/abs/2609.34712",
+  "bib": "@article{li2026rsi,\n  title   = {RSI-Router: Evolving Subtask-Level LLM Routing and Skills for Cost-Efficient Agents},\n  author  = {Li, Hao and Zhang, Hangfan and Cui, Zhiyao and Mu, Chunjiang and Zhang, Yiqun and Zhang, Bo and Jia, Danyang and Hu, Shuyue},\n  journal = {arXiv preprint arXiv:2609.34712},\n  year    = {2026}\n}"
+ }
+];
 const sources={
   "Avengers": {
+    "venue": "AAAI 2026",
     "title": "The Avengers: A Simple Recipe for Uniting Smaller Language Models to Challenge Proprietary Giants",
     "paper": "https://arxiv.org/abs/2505.19797",
     "code": "https://github.com/ZhangYiqun018/Avengers"
   },
   "Avengers-Pro": {
+    "venue": "DAI 2025",
+    "award": "Best Paper",
     "title": "Beyond GPT-5: Making LLMs Cheaper and Better via Performance-Efficiency Optimized Routing",
     "paper": "https://arxiv.org/abs/2508.12631",
     "code": "https://github.com/ZhangYiqun018/AvengersPro"
   },
   "RouterDC": {
+    "venue": "NeurIPS 2024",
     "title": "RouterDC: Query-Based Router by Dual Contrastive Learning for Assembling Large Language Models",
     "paper": "https://arxiv.org/abs/2409.19886",
     "code": "https://github.com/shuhao02/RouterDC"
   },
   "MODEL-SAT": {
+    "venue": "AAAI 2025",
     "title": "Capability Instruction Tuning: A New Paradigm for Dynamic LLM Routing",
     "paper": "https://arxiv.org/abs/2502.17282",
     "code": "https://github.com/ynulihao/LLMRouterBench/tree/main/baselines/MODEL-SAT",
     "reproduction": true
   },
   "EmbedLLM": {
+    "venue": "ICLR 2025",
     "title": "EmbedLLM: Learning Compact Representations of Large Language Models",
     "paper": "https://arxiv.org/abs/2410.02223",
     "code": "https://github.com/richardzhuang0412/EmbedLLM"
   },
   "GraphRouter": {
+    "venue": "ICLR 2025",
     "title": "GraphRouter: A Graph-based Router for LLM Selections",
     "paper": "https://arxiv.org/abs/2410.03834",
     "code": "https://github.com/ulab-uiuc/GraphRouter"
   },
   "FrugalGPT": {
+    "venue": "TMLR 2024",
     "title": "FrugalGPT: How to Use Large Language Models While Reducing Cost and Improving Performance",
     "paper": "https://arxiv.org/abs/2305.05176",
     "code": "https://github.com/stanford-futuredata/FrugalGPT"
   },
   "HybridLLM": {
+    "venue": "ICLR 2024",
     "title": "Hybrid LLM: Cost-Efficient and Quality-Aware Query Routing",
     "paper": "https://arxiv.org/abs/2404.14618",
     "code": "https://github.com/microsoft/best-route-llm"
   },
   "RouteLLM": {
+    "venue": "ICLR 2025",
     "title": "RouteLLM: Learning to Route LLMs with Preference Data",
     "paper": "https://arxiv.org/abs/2406.18665",
     "code": "https://github.com/lm-sys/RouteLLM"
   },
   "OpenRouter": {
+    "venue": "Commercial",
     "docs": "https://openrouter.ai/docs/guides/routing/routers/auto-router"
   }
 };
@@ -3069,30 +3341,204 @@ function references(name, full=false) {
     item(s.docs,"book",t("Documentation","官方文档"),"OpenRouter · Auto Router"):
     item(s.paper,"paper",t("Paper","原始论文"),s.title)+item(s.code,"github",code,s.reproduction?t("LLMRouterBench reimplementation","LLMRouterBench 复现代码"):s.code.split("github.com/")[1])}</div>`;
 }
-async function cite(){
-  let ok=false;
-  try {await navigator.clipboard.writeText(citation);ok=true} catch {
-    const a=document.createElement("textarea");
-    a.value=citation;
-    a.style.cssText="position:fixed;top:0;left:0;opacity:0";
-    document.body.append(a);
-    a.select();
-    try{ok=document.execCommand("copy")}catch{}
-    a.remove();
-  }
-  if(ok)message(t("BibTeX copied to clipboard","BibTeX 已复制到剪贴板"));
-  else {
-    modal(t("Copy BibTeX","复制 BibTeX"),`<p>${t("Clipboard access is blocked. Copy the selected citation.","浏览器限制了剪贴板访问，请复制已选中的引用。")}</p><textarea readonly id="citation">${esc(citation)}</textarea>`);
-    $("citation").select();
-  }
+// Venue shown under each router name, e.g. "NeurIPS 2024".
+function venueLabel(name){
+  const s=sources[name];
+  if(!s?.venue)return "";
+  if(s.venue==="Commercial")return t("Commercial service","商业服务");
+  return s.venue+(s.award?" · "+t(s.award,"最佳论文"):"");
 }
 </script>
-
-<!-- board.js -->
-<script>
+  <script>
 "use strict";
 
-// Keep the original pairing between the peak score and the corresponding cost.
+// Landing hero: queries stream into a router, which dispatches each one to a flagship model.
+// Dispatch odds follow the paper's per-dataset scores (Performance–Cost track), so the flow
+// reflects real complementary strengths. Drawn as a monochrome line diagram: navy strokes,
+// dashed construction lines and square vertex markers, with dispatched queries in brand blue.
+const heroLanes = 5;   // one input lane per dataset category of the Performance–Cost track
+const heroInk = "30,58,138", heroBlue = "40,84,220";
+const heroMono = 'ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace';
+let heroRun = null;
+
+function heroSection(){
+  const n=data.cost.records.filter(r=>r.group==="models").length+data.performance.records.filter(r=>r.group==="models").length;
+  const stats=[[n,t("LLMs","个模型")],[21,t("datasets","个数据集")],[10,t("routing baselines","种路由基线")],["400K+",t("instances","条样本")],["1.8B","tokens"]];
+  $("hero").innerHTML=`<canvas id="heroCanvas" aria-hidden="true"></canvas>
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <h1 class="hero-title">LLM<span>Router</span>Bench</h1>
+        <p class="hero-sub">${t("A Massive Benchmark and Unified Framework for LLM Routing","大规模大语言模型路由基准与统一框架")}</p>
+        <p class="hero-lede">${t("LLM routing assigns each query to the most suitable model from a pool of candidates. LLMRouterBench evaluates routers in two settings: performance-oriented routing and performance–cost trade-off routing.","大语言模型路由为每个查询从多个候选模型中选出最合适的一个。LLMRouterBench 在两种设定下评测路由方法：面向性能的路由，以及性能与成本权衡的路由。")}</p>
+        <div class="hero-cta">
+          <button class="hero-primary" data-act="toBoard">${t("Explore the leaderboard","查看排行榜")}${icon("down",16)}</button>
+          ${link(data.paper,t("Paper","论文"),"paper","hero-ghost")}${link(dataset,t("Dataset","数据集"),"dataset","hero-ghost")}<button class="hero-ghost" data-act="cite">${icon("book",17)}${t("Cite","引用")}</button>
+        </div>
+        <dl class="hero-stats">${stats.map(([v,l])=>`<div><dt>${v}</dt><dd>${l}</dd></div>`).join("")}</dl>
+      </div>
+    </div>
+    <button class="scroll-cue" data-act="toBoard"><span>${t("Leaderboard","排行榜")}</span>${icon("down",18)}</button>`;
+  startHero();
+}
+
+function heroModel(){
+  const track=data.cost, models=track.records.filter(r=>r.group==="models");
+  // The eight strongest flagship models keep the column readable.
+  const pool=models.slice().sort((a,b)=>b.avg-a.avg).slice(0,8);
+  let start=0;
+  const ranges=track.categories.map(([c,n])=>{const r=[start,start+n];start+=n;return r});
+  // Per category: probability of picking each pool model, sharpened toward the best scorer.
+  const odds=ranges.map(([a,b])=>{
+    const w=pool.map(()=>0);
+    for(let d=a;d<b;d++){
+      const s=pool.map(m=>m.scores[d]??-1e9), top=Math.max(...s);
+      s.forEach((v,i)=>{w[i]+=Math.exp((v-top)/3.2)});
+    }
+    const sum=w.reduce((x,y)=>x+y,0);
+    return w.map(x=>x/sum);
+  });
+  return {pool:pool.map(m=>m.name),odds};
+}
+
+function startHero(){
+  heroRun?.stop();
+  const canvas=$("heroCanvas"), hero=$("hero");
+  if(!canvas)return;
+  const ctx=canvas.getContext("2d");
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const {pool,odds}=heroModel();
+  const share=pool.map(()=>1/pool.length);
+  const ink=a=>`rgba(${heroInk},${a})`, blue=a=>`rgba(${heroBlue},${a})`;
+  let W=0,H=0,L=null,parts=[],ripples=[],flash=pool.map(()=>0),last=0,spawn=0,frame=0,visible=true,alive=true,clock=0;
+
+  function layout(){
+    const r=canvas.getBoundingClientRect(), dpr=Math.min(2,window.devicePixelRatio||1);
+    W=r.width;H=r.height;
+    canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    const wide=W>=900;
+    const hub=wide?{x:W*.66,y:H*.47}:{x:W*.36,y:H*.48};
+    const mx=wide?Math.min(W-215,hub.x+Math.max(230,W*.19)):W-122;
+    const top=wide?H*.14:H*.08, bottom=wide?H*.8:H*.92;
+    const models=pool.map((name,i)=>{
+      const f=i/(pool.length-1), bend=Math.pow(f-.5,2)*4;
+      return {name,x:mx-bend*(wide?46:22),y:top+(bottom-top)*f};
+    });
+    const lanes=Array.from({length:heroLanes},(_,i)=>H*(wide?.2+i*.13:.1+i*.2));
+    L={hub,models,lanes,wide,R:wide?52:24,
+      sx:wide?Math.max(W*.5,hub.x-W*.3):W*.02,
+      fade:wide?[W*.44,W*.6]:[0,W*.16],
+      guides:wide?[-1.1,1.1,0]:[-.6,.6]};
+  }
+  const bez=(p,t)=>{const u=1-t;return{x:u*u*u*p[0].x+3*u*u*t*p[1].x+3*u*t*t*p[2].x+t*t*t*p[3].x,y:u*u*u*p[0].y+3*u*u*t*p[1].y+3*u*t*t*p[2].y+t*t*t*p[3].y}};
+  const inPath=(d,j)=>{const s={x:L.sx-Math.random()*W*.05,y:L.lanes[d]+j};return [s,{x:s.x+W*.14,y:s.y},{x:L.hub.x-W*.11,y:L.hub.y+(s.y-L.hub.y)*.18},L.hub]};
+  const outPath=m=>{const e=L.models[m];return [L.hub,{x:L.hub.x+(e.x-L.hub.x)*.45,y:L.hub.y},{x:e.x-(e.x-L.hub.x)*.45,y:e.y},e]};
+  const curve=p=>{ctx.beginPath();ctx.moveTo(p[0].x,p[0].y);ctx.bezierCurveTo(p[1].x,p[1].y,p[2].x,p[2].y,p[3].x,p[3].y)};
+  const diamond=(x,y,r)=>{ctx.beginPath();ctx.moveTo(x,y-r);ctx.lineTo(x+r,y);ctx.lineTo(x,y+r);ctx.lineTo(x-r,y);ctx.closePath()};
+  const fadeIn=a=>{const g=ctx.createLinearGradient(L.fade[0],0,L.fade[1],0);g.addColorStop(0,ink(0));g.addColorStop(1,ink(a));return g};
+  function pick(d){let r=Math.random(),i=0;for(;i<odds[d].length-1;i++){r-=odds[d][i];if(r<=0)break}return i}
+  function add(){
+    const d=Math.floor(Math.random()*heroLanes);
+    parts.push({d,phase:0,t:0,v:.22+Math.random()*.12,path:inPath(d,(Math.random()-.5)*22),trail:[]});
+  }
+  function step(dt){
+    clock+=dt;
+    spawn+=dt*(L.wide?6:4);
+    while(spawn>1){spawn--;add()}
+    for(const p of parts){
+      p.t+=dt*p.v*(p.phase?1.5:1);
+      if(p.t>=1){
+        if(p.phase===0){
+          p.phase=1;p.t=0;p.m=pick(p.d);p.path=outPath(p.m);p.trail=[];
+          ripples.push({r:L.R,a:.4});
+        }else{
+          p.done=true;flash[p.m]=1;
+          share.forEach((s,i)=>share[i]=s*.985+(i===p.m?.015:0));
+        }
+      }
+      p.pos=bez(p.path,Math.min(1,p.t));
+      p.trail.push(p.pos);if(p.trail.length>8)p.trail.shift();
+    }
+    parts=parts.filter(p=>!p.done);
+    ripples.forEach(r=>{r.r+=dt*46;r.a-=dt*.6});ripples=ripples.filter(r=>r.a>0);
+    flash=flash.map(f=>Math.max(0,f-dt*1.4));
+  }
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    const {hub,models,R}=L, far=W+H;
+    // Construction lines through the router, fading out toward the copy.
+    ctx.lineWidth=1;ctx.setLineDash([4,6]);ctx.strokeStyle=fadeIn(.2);
+    for(const a of L.guides){
+      const dx=Math.cos(a)*far, dy=Math.sin(a)*far;
+      ctx.beginPath();ctx.moveTo(hub.x-dx,hub.y-dy);ctx.lineTo(hub.x+dx,hub.y+dy);ctx.stroke();
+    }
+    ctx.setLineDash([]);
+    // Input lanes and output edges.
+    ctx.strokeStyle=fadeIn(.17);
+    L.lanes.forEach(y=>{curve([{x:L.sx-W*.03,y},{x:L.sx+W*.11,y},{x:hub.x-W*.11,y:hub.y+(y-hub.y)*.18},hub]);ctx.stroke()});
+    models.forEach((m,i)=>{curve(outPath(i));ctx.strokeStyle=flash[i]>.02?blue(.12+flash[i]*.38):ink(.12);ctx.stroke()});
+    // Queries: navy on the way in, brand blue once dispatched.
+    for(const p of parts){
+      const out=p.phase===1, col=out?blue:ink, fade=out?1:Math.min(1,p.t*3.2);
+      ctx.lineWidth=out?1.8:1.4;
+      for(let k=1;k<p.trail.length;k++){
+        ctx.strokeStyle=col(fade*k/p.trail.length*(out?.5:.35));
+        ctx.beginPath();ctx.moveTo(p.trail[k-1].x,p.trail[k-1].y);ctx.lineTo(p.trail[k].x,p.trail[k].y);ctx.stroke();
+      }
+      if(out){ctx.fillStyle=blue(.12);ctx.beginPath();ctx.arc(p.pos.x,p.pos.y,6,0,7);ctx.fill()}
+      ctx.fillStyle=col(fade);ctx.beginPath();ctx.arc(p.pos.x,p.pos.y,out?2.6:2.2,0,7);ctx.fill();
+    }
+    // Router: a diamond with square vertex markers, an orbiting dashed ring and dispatch ripples.
+    ctx.lineWidth=1;
+    ripples.forEach(r=>{diamond(hub.x,hub.y,r.r);ctx.strokeStyle=blue(r.a);ctx.stroke()});
+    ctx.save();ctx.translate(hub.x,hub.y);ctx.rotate(clock*.22);ctx.setLineDash([2,5]);
+    ctx.strokeStyle=ink(.3);ctx.beginPath();ctx.arc(0,0,R*1.5,0,7);ctx.stroke();ctx.restore();
+    ctx.setLineDash([3,3]);diamond(hub.x,hub.y,R*1.5);ctx.strokeStyle=ink(.1);ctx.stroke();ctx.setLineDash([]);
+    diamond(hub.x,hub.y,R);ctx.fillStyle="#fff";ctx.fill();ctx.strokeStyle=ink(.9);ctx.lineWidth=1.4;ctx.stroke();
+    ctx.setLineDash([3,3]);diamond(hub.x,hub.y,R*.62);ctx.strokeStyle=ink(.28);ctx.lineWidth=1;ctx.stroke();ctx.setLineDash([]);
+    ctx.fillStyle=ink(1);
+    [[0,-R],[R,0],[0,R],[-R,0]].forEach(([x,y])=>ctx.fillRect(hub.x+x-3,hub.y+y-3,6,6));
+    const s=R*.36;
+    ctx.strokeStyle=blue(1);ctx.lineWidth=L.wide?2:1.6;ctx.lineCap="round";
+    ctx.beginPath();ctx.moveTo(hub.x-s,hub.y);ctx.lineTo(hub.x-s*.1,hub.y);
+    [-1,0,1].forEach(k=>{ctx.moveTo(hub.x-s*.1,hub.y);ctx.bezierCurveTo(hub.x+s*.35,hub.y,hub.x+s*.35,hub.y+k*s*.72,hub.x+s,hub.y+k*s*.72)});
+    ctx.stroke();ctx.lineCap="butt";
+    ctx.font=`600 ${L.wide?10.5:9.5}px ${heroMono}`;ctx.textAlign="center";ctx.fillStyle=ink(.7);
+    if("letterSpacing" in ctx)ctx.letterSpacing="2px";
+    ctx.fillText(t("ROUTER","路由器"),hub.x,hub.y+R*1.5+18);
+    if("letterSpacing" in ctx)ctx.letterSpacing="0px";
+    // Models: square markers, monospace labels and routed-share meters.
+    ctx.textAlign="left";
+    const maxShare=Math.max(...share), bw=L.wide?84:50;
+    models.forEach((m,i)=>{
+      const f=flash[i], hot=f>.05;
+      if(f>0){const e=3.5+f*6;ctx.strokeStyle=blue(f*.45);ctx.lineWidth=1;ctx.strokeRect(m.x-e,m.y-e,e*2,e*2)}
+      ctx.fillStyle=hot?blue(1):"#fff";ctx.strokeStyle=hot?blue(1):ink(.75);ctx.lineWidth=1.2;
+      ctx.beginPath();ctx.rect(m.x-3.5,m.y-3.5,7,7);ctx.fill();ctx.stroke();
+      ctx.font=`${hot?600:500} ${L.wide?12:10}px ${heroMono}`;
+      ctx.fillStyle=`rgba(20,34,58,${.6+f*.4})`;ctx.fillText(m.name,m.x+14,m.y-2);
+      ctx.fillStyle=ink(.1);ctx.fillRect(m.x+14,m.y+5,bw,1.5);
+      ctx.fillStyle=blue(.75);ctx.fillRect(m.x+14,m.y+4.5,bw*share[i]/maxShare,2.5);
+    });
+  }
+  function loop(now){
+    if(!alive)return;
+    const dt=Math.min(.05,(now-(last||now))/1000);last=now;
+    if(visible&&!document.hidden){step(dt);draw()}
+    frame=requestAnimationFrame(loop);
+  }
+  layout();
+  const ro=new ResizeObserver(()=>{layout();if(reduce)draw()});ro.observe(canvas);
+  const io=new IntersectionObserver(e=>{visible=e[0].isIntersecting;last=0},{threshold:0});io.observe(hero);
+  if(reduce){for(let i=0;i<260;i++)step(1/30);draw()}
+  else frame=requestAnimationFrame(loop);
+  heroRun={stop(){alive=false;cancelAnimationFrame(frame);ro.disconnect();io.disconnect()}};
+}
+</script>
+  <script>
+"use strict";
+
+// Each method is represented by θ*, its most accurate configuration, paired with that configuration’s cost.
 // In the case of ties only the cheaper of the tied rows represents a method.
 function representatives(group=state.group){
   const map=new Map();
@@ -3146,7 +3592,7 @@ function switchTrack(cost){
   updateURL();
 }
 function switchGroup(group){
-  Object.assign(state,{group,sort:"",search:"",matrixSort:null,dir:-1,picks:new Map()});
+  Object.assign(state,{group,sort:"",search:"",matrixSort:null,dir:-1});
   render();
 }
 function render(){
@@ -3160,33 +3606,40 @@ function render(){
       <button class="bordered" data-act="export">${icon("download",16)}${t('Export','导出')}${icon("down",14)}</button>
     </div>`;
   updateView();
+  metricGuide();
+  overview();
   if(state.cost && state.group==="routers")explorer();
   else $("explore").replaceChildren();
 }
 function defs(){
   const isCost=state.cost && state.group==="routers";
   return {
-    avg:isCost?t("Peak AvgAcc","最高 AvgAcc"):t("Average accuracy","平均准确率"),
-    total:isCost?t("Cost at peak","对应成本"):t("Total cost","总成本"),
-    gainR:t("Gain@R","相对随机提升"), gainB:t("Gain@B","相对单模提升"), gapO:t("Gap@O","距最优差距"),
+    avg:"AvgAcc",
+    total:t("Cost","成本"),
+    gainR:"Gain@R", gainB:"Gain@B", gapO:"Gap@O",
     perfGain:"PerfGain", costSave:"CostSave",paretoDist:"ParetoDist",
     rank:"#",name:state.group==="routers"?t("Router","路由方法"):state.group==="references"?t("Reference","参照项"):t("Model","模型"),
     sources:t("Links","链接"),profile:t("Dataset scores","分数据集得分"),
   };
 }
+// Best Single (paper §3.4): the base model with the highest average accuracy on the current track.
+function bestSingle(){
+  return rows().filter(r=>r.group==="models").reduce((a,b)=>b.avg>a.avg?b:a);
+}
 function metricNotes(){
+  const pc=state.cost&&state.group==="routers", B=bestSingle().name;
   return {
-    rank:state.cost && state.group==="routers"
-      ?t("Ranked by CostSave, then by PerfGain for routers below the accuracy target.","达标方法按 CostSave 降序排名，未达标方法随后按 PerfGain 降序排名。")
-      :t("Ranked by average accuracy.","按平均准确率降序排名。"),
-    avg:t("Unweighted mean of dataset scores. Higher is better.","各数据集得分的等权平均值，越高越好。"),
-    total:t("Inference cost in USD for the displayed configuration.","所示配置的总推理费用，单位为美元。"),
-    gainR:t("Mean relative gain over random routing, computed per dataset.","各数据集相对随机路由的提升率均值。"),
-    gainB:t("Mean relative gain over the best single model, computed per dataset.","各数据集相对最佳单模型的提升率均值。"),
-    gapO:t("Mean relative gap to the per-query oracle. Lower is better.","与逐题最优选择的相对差距均值，越低越好。"),
-    perfGain:t("Maximum relative gain in average accuracy over GPT-5.","最高平均准确率相对 GPT-5 的提升率。"),
-    costSave:t("Maximum savings at or above GPT-5 accuracy. A dash means the target was missed.","达到 GPT-5 准确率时的最高节省比例。横线表示未达标。"),
-    paretoDist:t("Average normalized distance to the paper’s Pareto frontier. Lower is better.","与论文帕累托前沿的平均归一化距离，越低越好。"),
+    rank:pc
+      ?t("Ranked by CostSave; routers with no configuration reaching Best Single follow, ordered by PerfGain.","按 CostSave 排名；没有配置达到 Best Single 准确率的方法排在其后，按 PerfGain 排序。")
+      :t("Ranked by average accuracy.","按平均准确率排名。"),
+    avg:pc?t("AvgAcc of the most accurate configuration θ*.","准确率最高的配置 θ* 的平均准确率。"):t("Average accuracy over datasets, each weighted equally.","各数据集准确率的等权平均。"),
+    total:pc?t("Total inference cost of θ* in USD.","θ* 的推理总费用（美元）。"):t("Total inference cost on the test split, in USD.","测试集上的推理总费用（美元）。"),
+    gainR:t("Relative gain over Random Router, per dataset, then averaged.","相对 Random Router 的提升比例，逐数据集计算后取平均。"),
+    gainB:t(`Relative gain over Best Single (${B}), per dataset, then averaged.`,`相对 Best Single（${B}）的提升比例，逐数据集计算后取平均。`),
+    gapO:t("Relative gap to Oracle, per dataset, then averaged. Lower is better.","与 Oracle 的相对差距，逐数据集计算后取平均，越低越好。"),
+    perfGain:t(`Accuracy gain of θ* over Best Single (${B}).`,`θ* 相对 Best Single（${B}）的准确率提升。`),
+    costSave:t(`Cost saved by the cheapest configuration at least as accurate as Best Single (${B}). A dash means none is.`,`准确率不低于 Best Single（${B}）的最便宜配置所节省的成本；横线表示没有达标配置。`),
+    paretoDist:t("Mean normalized L1 distance of the configurations to the Pareto frontier. Lower is better.","各配置到帕累托前沿的平均归一化 L1 距离，越低越好。"),
     profile:t("One bar per dataset, in paper order. Select a row for values.","每根柱对应一个数据集，顺序与论文一致。点击该行查看数值。")
   };
 }
@@ -3208,7 +3661,10 @@ function metric(r,k){
   if(k==="sources")return references(r.name);
   if(k==="avg")return `<div class="av"><strong>${pct(r.avg)}</strong><div class="rail"><i style="width:${r.avg}%;--ink:${color(r.name)}"></i></div></div>`;
   if(k==="rank")return r.rank||"—";
-  if(k==="name")return `<button class="entity" data-act="details" data-key="${r.name}">${mark(r.name)}<b>${r.name}${r.peak?`<sup data-tip="${t("Test-set peak","测试集峰值")}">†</sup>`:""}</b>${r.config?`<small>${r.config}</small>`:""}</button>`;
+  if(k==="name"){
+    const venue=venueLabel(r.name);
+    return `<button class="entity" data-act="details" data-key="${r.name}">${mark(r.name)}<span class="entity-text"><b>${r.name}${r.peak?`<sup data-tip="${t("Peak score on the test set (Figure 3)","图 3 标注的测试集峰值成绩")}">†</sup>`:""}</b>${venue?`<em class="venue-sub ${sources[r.name]?.award?"award":""}">${venue}</em>`:""}</span>${r.config?`<small>${r.config}</small>`:""}</button>`;
+  }
   if(k==="profile")return `<div class="profile" style="--ink:${color(r.name)}">${r.scores.map((v,i)=>`<span style="--h:${v??0}%" data-tip="${tr().datasets[i]} · ${pct(v)}" class="${v==null?'missing':''}"></span>`).join("")}</div>`;
   if(k==="total")return usd(r.total);
   if(r[k]==null)return '<span class="muted">—</span>';
@@ -3226,8 +3682,7 @@ function referenceStrip(items){
   const unit=state.cost?t("AvgAcc · Total cost","平均准确率 · 总成本"):t("AvgAcc","平均准确率");
   return `<section class="reference-strip" aria-labelledby="reference-heading">
     <div class="reference-heading"><h3 id="reference-heading">${t("References","参照基线")}</h3><span>${unit}</span></div>
-    <div class="reference-list">${items.map(r=>`<div class="reference-item ${state.picks.has(r.name)?"picked":""}" data-row="${r.name}">
-      <label class="pick"><input type="checkbox" value="${r.name}" aria-label="${t("Compare","对比")} ${r.name}" ${state.picks.has(r.name)?"checked":""}></label>
+    <div class="reference-list">${items.map(r=>`<div class="reference-item" data-row="${r.name}">
       <button data-act="details" data-key="${r.name}" class="reference-detail">
         ${mark(r.name)}
         <span class="reference-label"><b>${r.name}</b><span>${captions[r.name]}</span></span>
@@ -3242,11 +3697,10 @@ function updateView(){
   const primary=list.filter(r=>r.group!=="references");
   const referenceRows=list.filter(r=>r.group==="references");
   const table=primary.length?`<div class="wide" tabindex="0"><table class="rank ${state.cost?'with-cost':''}">
-    <thead><tr><th class="pick"><span data-tip="${t("Choose up to 4 for comparison","最多选择 4 项进行对比")}">${icon("compare",15)}</span></th>${cols.map(heading).join("")}<th class="end"></th></tr></thead>
-    <tbody>${primary.map(r=>`<tr data-row="${r.name}" data-group="${r.group}" class="${state.picks.has(r.name)?'picked':''}"><td class="pick"><input type="checkbox" aria-label="${t('Compare','对比')} ${r.name}" value="${r.name}" ${state.picks.has(r.name)?"checked":""}></td>${cols.map(k=>`<td class="m-${k}">${metric(r,k)}</td>`).join("")}<td class="end">${icon("next",15)}</td></tr>`).join("")}</tbody></table></div>`:"";
+    <thead><tr>${cols.map(heading).join("")}<th class="end"></th></tr></thead>
+    <tbody>${primary.map(r=>`<tr data-row="${r.name}" data-group="${r.group}">${cols.map(k=>`<td class="m-${k}">${metric(r,k)}</td>`).join("")}<td class="end">${icon("next",15)}</td></tr>`).join("")}</tbody></table></div>`:"";
   $("rankings").innerHTML=list.length?table+referenceStrip(referenceRows)
     :`<div class="empty">${t("No matching results.","没有符合条件的结果。")} <button data-act="clear" class="link">${t("Clear search","清空搜索")}</button></div>`;
-  selection();
   if(!state.cost && list.length)matrix(list);else $("matrix").replaceChildren();
 }
 function matrix(list=viewRows()){
@@ -3263,9 +3717,85 @@ function matrix(list=viewRows()){
     ).join("")}</tr>`).join("")}</tbody></table></div>`;
 }
 </script>
+  <script>
+"use strict";
 
-<!-- submission.js -->
-<script>
+// Column chart of every router, reference and base model on the current track.
+// Routers keep their identity colours; base models share one neutral ink.
+const modelInk = "#8593ab";
+let barsSeen = false, barsObserver = null;
+
+function barItems(group){
+  const list=[];
+  if(group!=="models")list.push(...representatives("routers"),...representatives("references"));
+  if(group!=="routers")list.push(...representatives("models"));
+  return list;
+}
+function barMetrics(){
+  let start=0;
+  const cats=tr().categories.map(([c,n])=>{const m={key:"c"+start,label:category(c),from:start,to:start+n};start+=n;return m});
+  return [{key:"avg",label:t("Overall","综合")},...cats,...(state.cost?[{key:"cost",label:t("Inference cost","推理成本"),cost:true}]:[])];
+}
+function barValue(r,m){
+  if(m.key==="avg")return r.avg;
+  if(m.cost)return r.total;
+  const v=r.scores.slice(m.from,m.to).filter(x=>x!=null);
+  return v.length?v.reduce((a,b)=>a+b,0)/v.length:null;
+}
+// Four gridline intervals on a 1-2-2.5-5 step, so ticks land on round numbers.
+function niceScale(v){
+  const raw=v/4, mag=10**Math.floor(Math.log10(raw||1));
+  const step=[1,2,2.5,5,10].map(k=>k*mag).find(s=>s>=raw);
+  const max=Math.ceil(v/step)*step;
+  return {max,ticks:Array.from({length:Math.round(max/step)+1},(_,i)=>+(i*step).toFixed(6))};
+}
+function overview(){
+  const host=$("overview");
+  if(!host)return;
+  const metrics=barMetrics();
+  const metric=metrics.find(m=>m.key===state.barMetric)||metrics[0];
+  state.barMetric=metric.key;
+  const group=state.barGroup||"all";
+  const items=barItems(group).map(r=>({...r,value:barValue(r,metric)})).filter(r=>r.value!=null)
+    .sort((a,b)=>metric.cost?a.value-b.value:b.value-a.value);
+  const {max,ticks}=niceScale(Math.max(...items.map(r=>r.value)));
+  const fmt=v=>metric.cost?(v>=100?"$"+v.toFixed(0):"$"+v.toFixed(1)):v.toFixed(1);
+  const tick=v=>metric.cost?"$"+v:String(v);
+  const tip=r=>`${nameWithConfig(r)} · ${metric.label} · ${metric.cost?usd(r.value):pct(r.value)}`;
+  const routers=[...new Set(items.filter(r=>r.group==="routers").map(r=>r.name))];
+  host.innerHTML=`<div class="sh"><div><h2>${t("Score overview","成绩总览")}</h2>
+    <p>${metric.cost?t("Total inference cost in USD on the test split. Lower is better, so the cheapest entries come first.","测试集上的推理总费用（美元），越低越好，最便宜的排在最前。")
+      :state.cost?t("AvgAcc of each router’s most accurate configuration θ*, compared with the references and the 13 flagship models.","各路由方法准确率最高的配置 θ* 的 AvgAcc，与参照项和 13 个旗舰模型对比。")
+      :t("Five-seed test accuracy of routers, references and the 20 lightweight models.","路由方法、参照项与 20 个轻量模型在测试集上的五种子平均准确率。")}</p></div>
+    <div class="switch" role="group" aria-label="${t("Entries","条目")}">${[["all",t("All","全部")],["routers",t("Routers","路由方法")],["models",t("Base models","单模型")]].map(([k,l])=>`<button data-act="barGroup" data-key="${k}" aria-pressed="${group===k}">${l}</button>`).join("")}</div></div>
+    <div class="bar-card">
+      <div class="bar-top">
+        <div class="chips" role="group" aria-label="${t("Metric","指标")}">${metrics.map(m=>`<button data-act="barMetric" data-key="${m.key}" aria-pressed="${m.key===metric.key}">${m.label}</button>`).join("")}</div>
+        <div class="bar-legend">${routers.map(n=>`<span><i style="--ink:${color(n)}"></i>${n}</span>`).join("")}
+          ${group!=="models"?`<span><i class="ref"></i>${t("Reference","参照项")}</span>`:""}${group!=="routers"?`<span><i style="--ink:${modelInk}"></i>${t("Base model","单模型")}</span>`:""}</div>
+      </div>
+      <div class="bar-scroll wide" tabindex="0">
+        <div class="bar-plot" style="--n:${items.length}">
+          <div class="bar-axis" aria-hidden="true">${ticks.map(v=>`<span style="--y:${v/max*100}%"><b>${tick(v)}</b></span>`).join("")}</div>
+          <div class="bar-cols" role="list">${items.map((r,i)=>`<button role="listitem" class="bar-col ${r.group}" data-act="details" data-key="${r.name}" data-tip="${esc(tip(r))}" aria-label="${esc(tip(r))}" style="--ink:${r.group==="models"?modelInk:color(r.name)};--d:${i*22}ms">
+            <span class="bar-track"><span class="bar" style="--h:${(r.value/max*100).toFixed(2)}%"><b>${fmt(r.value)}</b></span></span>
+            <span class="bar-mark">${mark(r.name)}</span>
+            <span class="bar-name"><span>${r.name}</span></span>
+          </button>`).join("")}</div>
+        </div>
+      </div>
+    </div>`;
+  const plot=host.querySelector(".bar-plot");
+  const grow=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>plot.classList.add("grown")));
+  if(barsSeen){grow();return}
+  barsObserver?.disconnect();
+  barsObserver=new IntersectionObserver(entries=>{
+    if(entries.some(e=>e.isIntersecting)){barsSeen=true;barsObserver.disconnect();grow()}
+  },{threshold:.25});
+  barsObserver.observe(plot);
+}
+</script>
+  <script>
 "use strict";
 
 const currentTrack = () => state.cost ? "Performance–Cost" : "Performance";
@@ -3314,11 +3844,12 @@ function downloadsDialog(){
 }
 
 function guideDialog(track){
-  modal(t("How to Benchmark Your Router","如何评测路由器"),`<div class="guide-steps">
+  modal(t("How to join the leaderboard","如何加入排行榜"),`<div class="guide-steps">
     <ol>
-      <li>${t("Open your router project in <b>Codex</b> or <b>Claude Code</b>.","用 <b>Codex</b> 或 <b>Claude Code</b> 打开你的路由器项目。")}</li>
-      <li>${t("Copy the instructions below and paste them into the chat to run the benchmark and generate <code>submission.zip</code>.","点击下方按钮，把指令粘贴到对话框中，让助手完成评测并生成 <code>submission.zip</code>。")}</li>
-      <li>${t("Upload the ZIP to GitHub Releases or Hugging Face, then choose <b>Submit a Router</b> to share the download link.","将 ZIP 上传到 GitHub Releases 或 Hugging Face，再点<b>提交路由结果</b>，填写下载链接。")}</li>
+      <li>${t("Open your router project in a coding agent, such as <b>Codex</b> or <b>Claude Code</b>.","用编程 Agent 打开你的路由器项目，例如 <b>Codex</b> 或 <b>Claude Code</b>。")}</li>
+      <li>${t("Copy the instructions below and give them to the agent. It runs the benchmark and prepares <code>submission.zip</code>.","复制下方指令交给 Agent，由它完成评测并生成 <code>submission.zip</code>。")}</li>
+      <li>${t("Upload the ZIP to GitHub Releases or Hugging Face, then choose <b>Submit a Router</b> and share the download link.","将 ZIP 上传到 GitHub Releases 或 Hugging Face，再点击<b>提交路由结果</b>，填写下载链接。")}</li>
+      <li>${t("We review every submission manually. The leaderboard is updated once the review passes.","我们会人工审核每份提交，审核通过后更新排行榜。")}</li>
     </ol>
     <button id="copyGuide" class="primary" type="button">${icon("copy")}${t("Copy instructions","复制评测指令")}</button>
     <div id="guideNotice" role="status"></div>
@@ -3329,7 +3860,7 @@ function guideDialog(track){
     const task=prompt+"\n\n"+guideText;
     try{
       await navigator.clipboard.writeText(task);
-      notice.textContent=t("Copied. Paste into Codex or Claude Code.","已复制，请粘贴到 Codex 或 Claude Code。");
+      notice.textContent=t("Copied. Paste it into your agent.","已复制，请粘贴给 Agent。");
     }catch{
       modal(t("Copy instructions","复制评测指令"),`<p>${t("Select and copy the text below.","请复制下方选中的内容。")}</p><textarea id="taskText" readonly></textarea>`);
       $("taskText").value=task;
@@ -3338,9 +3869,7 @@ function guideDialog(track){
   });
 }
 </script>
-
-<!-- app.js -->
-<script>
+  <script>
 
 // Chart points use Tables 14–15. Displayed figures are separate data fields.
 function explorer() {
@@ -3425,88 +3954,65 @@ function details(name,index){
   let extra="";
   if(state.cost && options.length>1){
     extra=`<label class="choose">${t("Configuration","实验配置")}<select id="config">${options.map(o=>`<option value="${rows().indexOf(o)}" ${o===r?'selected':''}>${o.config} · ${pct(o.avg)} · ${usd(o.total)}</option>`).join("")}</select>${icon('down')}</label>
-      <p class="small muted">${name==="Avengers-Pro"?t("α controls the performance weight. The appendix lists 21 settings. Figure 6 reports savings from the full sweep.","α 为性能权重。附表列出 21 个配置，图 6 的节省比例基于完整扫描。"):t("CF prioritizes cost, BL balances both objectives and PF prioritizes performance.","CF 优先考虑成本，BL 平衡成本与性能，PF 优先考虑性能。")}</p>`;
+      <p class="small muted">${name==="Avengers-Pro"?t("α controls the performance weight. The appendix lists 21 configurations. Figure 6 reports savings from the full sweep.","α 为性能权重。附表列出 21 个配置，图 6 的节省比例基于完整扫描。"):t("CF prioritizes cost, BL balances both objectives and PF prioritizes performance.","CF 优先考虑成本，BL 平衡成本与性能，PF 优先考虑性能。")}</p>`;
   }
   const fact=(label,val)=>`<div><span>${label}</span><strong>${val}</strong></div>`;
+  const venue=venueLabel(name), src=sources[name];
   modal(`<span class="details-name">${mark(name)}${name}</span>`,`
+    ${venue?`<div class="venue-line"><span class="venue ${src.award?"award":""}">${venue}</span>${src.title?`<span>${src.title}</span>`:""}</div>`:""}
     ${references(name,true)}
     ${extra}
     <div class="facts">${fact("AvgAcc",pct(r.avg))}${state.cost?fact(t("Total cost","总成本"),usd(r.total)):r.gainR!=null?fact('Gain@R',signed(r.gainR))+fact('Gain@B',signed(r.gainB))+fact('Gap@O',r.gapO.toFixed(1)+"%"):""}</div>
-    ${state.cost&&metrics?`<p class="small muted">${t("Across all settings","跨全部配置的论文指标")} · PerfGain ${signed(metrics.perfGain)} · CostSave ${signed(metrics.costSave)} · ParetoDist ${metrics.paretoDist.toFixed(3)}</p>`:""}
+    ${state.cost&&metrics?`<p class="small muted">${t("Across all configurations","跨全部配置的论文指标")} · PerfGain ${signed(metrics.perfGain)} · CostSave ${signed(metrics.costSave)} · ParetoDist ${metrics.paretoDist.toFixed(3)}</p>`:""}
     ${name==="OpenRouter"?`<p class="small muted">${t("OpenRouter uses an external model pool.","OpenRouter 使用独立模型池。")}</p>`:""}
-    ${r.peak?`<p class="small muted">${t("Marked as a test-set peak in Figure 3.","图 3 标注为测试集峰值。")}</p>`:""}
+    ${r.peak?`<p class="small muted">${t("Figure 3 marks this as the peak score on the test set.","图 3 将其标注为测试集上的峰值成绩。")}</p>`:""}
     <div class="subtable"><table><thead><tr><th>${t("Dataset","数据集")}</th><th>${t("Score","得分")}</th>${state.cost?`<th>${t("Cost","费用")}</th>`:""}</tr></thead>
     <tbody>${tr().datasets.map((d,i)=>`<tr><td>${d}</td><td><div class="av"><span>${pct(r.scores[i])}</span><div class="rail"><i style="--ink:${color(name)};width:${r.scores[i]||0}%"></i></div></div></td>${state.cost?`<td>${usd(r.costs[i])}</td>`:""}</tr>`).join("")}</tbody></table></div>
     ${r.scores.includes(null)?`<p class="small muted">${t("A dash indicates missing data for τ²-Bench.","横线表示缺少 τ²-Bench 成绩。")}</p>`:""}
-    <div class="actions">${link(paper(state.cost?20:19),t("Source tables","原始表格"),"paper","bordered")}<button class="primary" data-act="add" data-key="${name}" data-choice="${rows().indexOf(r)}">${icon("compare")}${state.picks.has(name)?t("Remove selection","取消选择"):t('Select for comparison','加入对比')}</button></div>`);
+    <div class="actions">${link(paper(state.cost?20:19),t("Source tables","原始表格"),"paper","bordered")}</div>`);
   if(index!=null && $("config"))$("config").focus({preventScroll:true});
 }
 
-function selection(){
-  const count=state.picks.size;
-  $("selection").innerHTML=count?`<div class="selected"><span>${t(count+" selected", "已选 "+count+" 项")}</span><button data-act="clearPicks">${t("Clear","清空")}</button><button data-act="compare" class="primary">${icon("compare")}${t("Compare","对比")}</button></div>`:"";
-  document.querySelectorAll(".pick input").forEach(el=>{
-    el.checked=state.picks.has(el.value);
-    el.disabled=!el.checked && count>=4;
-    el.closest("[data-row]").classList.toggle("picked",el.checked);
-  });
-}
-function togglePick(name,idx){
-  if(state.picks.has(name))state.picks.delete(name);
-  else if(state.picks.size<4)state.picks.set(name,idx);
-  else return message(t("Select up to 4 entries.","最多选择 4 项。"));
-  selection();
-}
-function compare(){
-  const all=["routers","models","references"].flatMap(g=>representatives(g));
-  const picked=[...state.picks.keys()];
-  for(const row of representatives()){
-    if(picked.length>=2)break;
-    if(!picked.includes(row.name))picked.push(row.name);
-  }
-  modal(t("Compare results","对比成绩"),`<p class="muted">${state.cost?t("Performance–Cost · Choose a specific configuration for each column.","性能与成本 · 每列可独立选择一组配置。"):t("Performance · Compare up to four entries on the same test split.","性能 · 对比同一测试划分上的最多 4 个结果。")}</p>
-  <div id="compareTable"></div>`,true);
-  compareTable(picked.map(n=>state.picks.get(n)??rows().findIndex(r=>r.name===n && all.find(x=>x.name===n).config===r.config)));
-}
-function compareTable(idxs){
-  const opts=["routers","models","references"].map(g=>[g,rows().filter(x=>x.group===g)]);
-  const selected=idxs.map(i=>rows()[i]);
-  const line=(label,values,format,dir=1)=>{
-    const nums=values.filter(v=>v!=null);
-    const best=dir>0?Math.max(...nums):Math.min(...nums);
-    return `<tr><th>${label}</th>${values.map(v=>`<td class="${nums.length>1&&best===v&&new Set(nums).size>1?'winner':''}">${format(v)}</td>`).join("")}</tr>`;
+// "How to read the table": the metric definitions of Section 3.4 of the paper, shown under the table.
+const mVar=s=>`<i>${s}</i>`;
+const mFrac=(n,d)=>`<span class="fr"><span>${n}</span><span>${d}</span></span>`;
+const mParen=s=>`<span class="pa">${s}</span>`;
+const mSum=(v,set)=>`<span class="sum">Σ</span><sub>${v}∈${set}</sub>`;
+const mAcc=x=>`Acc(${mVar(x)},&nbsp;${mVar("d")})`;
+const thetaStar="θ<sup>∗</sup>", thetaDagger="θ<sup>†</sup>";
+function metricRows(){
+  const pc=state.cost&&state.group==="routers", n=tr().datasets.length;
+  const D=mVar("D"), d=mVar("d"), B=mVar("B"), meanD=mFrac("1",`|${D}|`)+mSum(d,D);
+  const rows={
+    avg:pc?["AvgAcc",true,`AvgAcc(${thetaStar})`,t(`AvgAcc of ${thetaStar}, the most accurate configuration`,`准确率最高的配置 ${thetaStar} 的平均准确率`)]
+      :["AvgAcc",true,`${meanD} ${mAcc("a")}`,t(`Mean accuracy over ${n} datasets`,`${n} 个数据集的平均准确率`)],
+    total:pc?[t("Cost","成本"),false,`Cost(${thetaStar})`,t(`Total inference cost of ${thetaStar} in USD`,`${thetaStar} 的推理总费用（美元）`)]
+      :[t("Cost","成本"),false,`${mSum(d,D)} Cost(${mVar("a")},&nbsp;${d})`,t("Total inference cost on the test split, in USD","测试集上的推理总费用（美元）")],
+    gainR:["Gain@R",true,`${meanD} ${mParen("(")}${mFrac(mAcc("a"),mAcc("R"))} − 1${mParen(")")}`,t("Relative gain over Random Router","相对 Random Router 的提升")],
+    gainB:["Gain@B",true,`${meanD} ${mParen("(")}${mFrac(mAcc("a"),mAcc("B"))} − 1${mParen(")")}`,t("Relative gain over Best Single","相对 Best Single 的提升")],
+    gapO:["Gap@O",false,`${meanD} ${mParen("(")}1 − ${mFrac(mAcc("a"),mAcc("O"))}${mParen(")")}`,t("Relative gap to Oracle","与 Oracle 的相对差距")],
+    perfGain:["PerfGain",true,`${mFrac(`AvgAcc(${thetaStar})`,`AvgAcc(${B})`)} − 1`,t("Best accuracy gain over Best Single","相对 Best Single 的最大准确率提升")],
+    costSave:["CostSave",true,`1 − ${mFrac(`Cost(${thetaDagger})`,`Cost(${B})`)}`,t("Largest saving at Best Single’s accuracy; — if never reached","达到 Best Single 准确率时最多省多少；“—”表示未达到")],
+    paretoDist:["ParetoDist",false,`${mFrac("1","|Θ|")}${mSum("θ","Θ")} min<sub>${mVar("ỹ")}<sup>∗</sup>∈${mVar("P")}</sub> ‖θ̃ − ${mVar("ỹ")}<sup>∗</sup>‖<sub>1</sub>`,t("Mean normalized distance to the Pareto frontier","到帕累托前沿的平均归一化距离")],
   };
-  $("compareTable").innerHTML=`<div class="subtable wide"><table class="comparison"><thead><tr><th>${t('Metric','指标')}</th>${idxs.map((idx,j)=>`<th><div class="choose"><select aria-label="${t('Entry','项目')} ${j+1}" data-col="${j}">${opts.map(([g,rs])=>`<optgroup label="${groupLabel(g)}">${rs.map(r=>`<option value="${rows().indexOf(r)}" ${rows().indexOf(r)===idx?'selected':idxs.includes(rows().indexOf(r))?'disabled':''}>${nameWithConfig(r)}</option>`).join("")}</optgroup>`).join("")}</select>${icon("down",15)}</div></th>`).join("")}</tr></thead>
-    <tbody>${line("AvgAcc",selected.map(r=>r.avg),pct)}
-    ${state.cost?line(t("Cost","费用"),selected.map(r=>r.total),usd,-1):""}
-    ${tr().datasets.map((d,i)=>line(d,selected.map(r=>r.scores[i]),pct)).join("")}
-    </tbody></table></div><div class="actions"><span class="small muted">${t("Green marks the best available value.","绿色表示可比较项中的最优值。")}</span>
-    ${idxs.length>2?`<button class="bordered" data-act="removeCol">${t('Remove last','移除末列')}</button>`:""}
-    ${idxs.length<4?`<button class="bordered" data-act="addCol">${t('Add column','添加一列')}</button>`:""}</div>`;
+  return columns().filter(k=>rows[k]).map(k=>rows[k]);
 }
-const compareIds=()=>Array.from(panel.querySelectorAll("[data-col]"),el=>Number(el.value));
-function metrics(cost=state.cost){
-  const notes=metricNotes();
-  const entries=cost?[
-    ["CostSave",true,t("Largest cost reduction among settings that match or beat GPT-5’s 65.96% accuracy. A dash means no setting qualified.","在准确率达到或超过 GPT-5（65.96%）的配置中，相对 GPT-5 节省的最大费用比例。横线表示没有达标的配置。")],
-    ["Peak AvgAcc",true,t("Highest mean accuracy across the 10 datasets among the listed settings.","已列配置中最高的平均准确率，10 个数据集等权计算。")],
-    [t("Cost at peak","对应成本"),false,t("Total inference cost in USD at peak accuracy. Ties use the cheaper setting.","达到最高平均准确率的配置所需的推理总费用（美元）。同分取成本更低的配置。")],
-    ["PerfGain",true,notes.perfGain],
-    ["ParetoDist",false,t("Mean normalized distance from the method’s settings to the accuracy–cost Pareto frontier.","该方法各配置到准确率与成本帕累托前沿的平均归一化距离。")],
-  ]:[
-    ["AvgAcc",true,t("Mean accuracy across 15 equally weighted datasets.","15 个数据集准确率的等权平均值。")],
-    ["Gain@R",true,notes.gainR],
-    ["Gain@B",true,t("Mean relative gain over Qwen3-8B, the best single model, computed per dataset.","先计算各数据集相对最佳单模型 Qwen3-8B 的提升率，再取平均。")],
-    ["Gap@O",false,notes.gapO],
-  ];
-  modal(t("Metrics","指标"),`<div class="switch metric-tracks" role="group" aria-label="${t("Track","赛道")}">
-    <button data-act="metric-track" data-key="cost" aria-pressed="${cost}">${t("Performance–Cost","性能与成本")}</button>
-    <button data-act="metric-track" data-key="performance" aria-pressed="${!cost}">${t("Performance","性能")}</button>
-  </div>
-  <dl class="metric-list">${entries.map(([label,higher,description])=>`<div>
-    <dt>${label} <span aria-label="${higher?t("Higher is better","越高越好"):t("Lower is better","越低越好")}">${higher?"↑":"↓"}</span></dt>
-    <dd>${description}</dd>
-  </div>`).join("")}</dl>`);
+function metricGuide(){
+  const routers=state.group==="routers", Bm=bestSingle(), B=mVar("B");
+  const best=`${Bm.name}, ${pct(Bm.avg)}${state.cost?", "+usd(Bm.total):""}`, bestZh=best.replaceAll(", ","，");
+  const legend=!routers?"":state.cost
+    ?t(`${B}: Best Single (${best}) · ${thetaStar}: most accurate configuration · ${thetaDagger}: cheapest configuration with AvgAcc ≥ AvgAcc(${B})`,
+       `${B}：Best Single（${bestZh}）· ${thetaStar}：准确率最高的配置 · ${thetaDagger}：AvgAcc ≥ AvgAcc(${B}) 的最便宜配置`)
+    :t(`${mAcc("a")}: accuracy of router ${mVar("a")} on dataset ${mVar("d")} · ${mVar("R")}: Random Router · ${B}: Best Single (${best}) · ${mVar("O")}: Oracle`,
+       `${mAcc("a")}：路由方法 ${mVar("a")} 在数据集 ${mVar("d")} 上的准确率 · ${mVar("R")}：Random Router · ${B}：Best Single（${bestZh}）· ${mVar("O")}：Oracle`);
+  const items=metricRows();
+  const dir=h=>`<span class="mg-dir" aria-label="${h?t("Higher is better","越高越好"):t("Lower is better","越低越好")}">${h?"↑":"↓"}</span>`;
+  $("metricGuide").innerHTML=`<div class="metric-guide">
+    <div class="mg-head"><h3>${t("How to read the table","指标说明")}</h3>${link(paper(5),t("Paper §3.4","论文 3.4 节"),"paper","mg-src")}</div>
+    ${legend?`<p class="mg-legend">${legend}</p>`:""}
+    <dl class="mg-grid ${items.length<3?"few":""}">${items.map(([label,higher,formula,desc])=>`<div>
+      <dt>${label} ${dir(higher)}</dt><dd class="mg-formula"><span>${formula}</span></dd><dd class="mg-desc">${desc}</dd></div>`).join("")}</dl>
+  </div>`;
 }
 function exportView(){
   const list=viewRows();
@@ -3535,11 +4041,14 @@ function saveFile(kind){
   document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);
   panel.close();
 }
-function message(s){$("status").textContent=s;setTimeout(()=>$("status").textContent="",2500)}
 function activate(el) {
   const k=el.dataset.key;
   switch(el.dataset.act) {
-    case "cite":cite();break;
+    case "cite":$("citation").scrollIntoView({behavior:"smooth"});break;
+    case "copyBib":copyBib(k);break;
+    case "toBoard":$("masthead").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});break;
+    case "barMetric":state.barMetric=k;overview();break;
+    case "barGroup":state.barGroup=k;overview();break;
     case "home":panel.close();window.scrollTo({top:0});break;
     case "lang":state.cn=!state.cn;banner();render();updateURL();break;
     case "perf":case "cost":switchTrack(el.dataset.act==="cost");break;
@@ -3551,20 +4060,9 @@ function activate(el) {
     case "config":details(rows()[+k].name,+k);break;
     case "point":showPoint(+k);break;
     case "close":panel.close();break;
-    case "add":panel.close();togglePick(k,+el.dataset.choice);break;
-    case "clearPicks":state.picks.clear();selection();break;
-    case "compare":compare();break;
-    case "addCol":{
-      const ids=compareIds(), next=representatives().find(r=>!ids.some(i=>rows()[i].name===r.name));
-      const idx=next?rows().findIndex(r=>r.name===next.name&&r.config===next.config):rows().findIndex((r,i)=>!ids.includes(i));
-      compareTable([...ids,idx]);break;
-    }
-    case "removeCol":compareTable(compareIds().slice(0,-1));break;
-    case "metrics":metrics();break;
-    case "metric-track":metrics(k==="cost");panel.querySelector('[aria-pressed="true"]').focus();break;
     case "guide":guideDialog(currentTrack());break;
     case "downloads":downloadsDialog();break;
-    case "menu":modal("LLMRouterBench",`<div class="nav-menu"><button data-act="compare">${icon("compare")}${t("Compare","方法对比")}</button><button data-act="metrics">${icon("book")}${t("Metrics","指标")}</button>${issueEntry()}${link(github,"GitHub","github")}</div>`);break;
+    case "menu":modal("LLMRouterBench",`<div class="nav-menu"><a href="${pageUrl("awesome.html")}">${icon("paper")}Awesome LLM Router</a>${issueEntry()}${link(github,"GitHub","github")}</div>`);break;
     case "export":exportView();break;
     case "json":case "csv":saveFile(el.dataset.act);break;
   }
@@ -3583,17 +4081,15 @@ document.addEventListener("change",e=>{
     plot();
     return;
   }
-  if(el.matches(".pick input"))togglePick(el.value);
   if(el.id==="config")details(rows()[+el.value].name,+el.value);
   if(el.id==="budget")el.value=state.budget.toFixed(2);
-  if(el.matches("[data-col]"))compareTable(compareIds());
 });
 document.addEventListener("click",e=>{
   $("tooltip").hidden=true;
   const el=e.target.closest("[data-act]");
   if(el)return activate(el);
   const row=e.target.closest("[data-row]");
-  if(row&&!e.target.closest(".pick, a, .ref-links"))details(row.dataset.row);
+  if(row&&!e.target.closest("a, .ref-links"))details(row.dataset.row);
   if(e.target===panel){
     const b=panel.getBoundingClientRect();
     if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)panel.close();

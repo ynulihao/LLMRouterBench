@@ -5,8 +5,8 @@ body:
   - type: markdown
     attributes:
       value: |
-        We recommend following **How to Benchmark Your Router** to generate `submission.zip` and `issue.md` (your Issue draft).
-        Open the guide for [Performance–Cost](https://ynulihao.github.io/LLMRouterBench/?track=cost&guide=1) or [Performance](https://ynulihao.github.io/LLMRouterBench/?track=performance&guide=1), then select **Copy instructions** and paste them into your coding assistant.
+        We recommend following **How to join the leaderboard** on the website to generate `submission.zip` and `issue.md` (your Issue draft).
+        Open the guide for [Performance–Cost](https://ynulihao.github.io/LLMRouterBench/?track=cost&guide=1) or [Performance](https://ynulihao.github.io/LLMRouterBench/?track=performance&guide=1), then select **Copy instructions** and give them to your coding agent, such as Codex or Claude Code.
 
         Enter your router name in the title. Host the ZIP on GitHub Releases, Hugging Face or Zenodo, then paste its download link below. You submit this Issue yourself.
 
@@ -36,12 +36,13 @@ body:
     validations:
       required: true
   - type: textarea
-    id: reproduce
+    id: method
     attributes:
-      label: Reproduction commands
-      description: Paste the commands or give the README path and section containing them. Exclude credentials.
-      placeholder: README.md — Reproduce
-      render: text
+      label: Method description
+      description: Briefly describe how your router works, such as the routing approach, training data and key settings. If there is a paper, please include its arXiv link.
+      placeholder: |
+        A few sentences on how the router picks a model for each query.
+        Paper: https://arxiv.org/abs/xxxx.xxxxx
     validations:
       required: true
   - type: checkboxes
