@@ -8,7 +8,7 @@
 
 [English](README.md) | [中文](README_zh.md)
 
-<a href="https://ynulihao.github.io/LLMRouterBench/"><img src="https://img.shields.io/badge/Leaderboard-View%20live%20results-2854DC?style=for-the-badge" alt="LLMRouterBench Leaderboard"></a>
+<a href="https://llmrouterbench.github.io/"><img src="https://img.shields.io/badge/Leaderboard-View%20live%20results-2854DC?style=for-the-badge" alt="LLMRouterBench Leaderboard"></a>
 
 [![Paper](https://img.shields.io/badge/Paper-arXiv-red.svg)](http://arxiv.org/abs/2601.07206)
 [![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Dataset-yellow.svg)](https://huggingface.co/datasets/NPULH/LLMRouterBench)
@@ -32,7 +32,7 @@
 
 ## News
 
-- **December 2026** — Our [leaderboard](https://ynulihao.github.io/LLMRouterBench/) is now open for [router submissions](https://github.com/ynulihao/LLMRouterBench/issues/new?template=leaderboard_submission.yml).
+- **December 2026** — Our [leaderboard](https://llmrouterbench.github.io/) is now open for [router submissions](https://github.com/ynulihao/LLMRouterBench/issues/new?template=leaderboard_submission.yml).
 - **September 2026**: Our new paper, [**RSI-Router: Evolving Subtask-Level LLM Routing and Skills for Cost-Efficient Agents**](https://arxiv.org/abs/2609.34712), is now available on arXiv!
 - **April 2026**: 🎉🎉🎉 This paper has been accepted to **Findings of ACL 2026**!
 
