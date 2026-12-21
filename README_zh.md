@@ -8,6 +8,8 @@
 
 [English](README.md) | [中文](README_zh.md)
 
+<a href="https://ynulihao.github.io/LLMRouterBench/"><img src="https://img.shields.io/badge/%E6%8E%92%E8%A1%8C%E6%A6%9C-%E6%9F%A5%E7%9C%8B%E5%9C%A8%E7%BA%BF%E7%BB%93%E6%9E%9C-2854DC?style=for-the-badge" alt="LLMRouterBench 排行榜"></a>
+
 [![Paper](https://img.shields.io/badge/Paper-arXiv-red.svg)](http://arxiv.org/abs/2601.07206)
 [![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Dataset-yellow.svg)](https://huggingface.co/datasets/NPULH/LLMRouterBench)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)

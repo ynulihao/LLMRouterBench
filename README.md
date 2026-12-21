@@ -8,7 +8,8 @@
 
 [English](README.md) | [中文](README_zh.md)
 
-[![Leaderboard](https://img.shields.io/badge/Leaderboard-View%20results-2854DC)](https://ynulihao.github.io/LLMRouterBench/)
+<a href="https://ynulihao.github.io/LLMRouterBench/"><img src="https://img.shields.io/badge/Leaderboard-View%20live%20results-2854DC?style=for-the-badge" alt="LLMRouterBench Leaderboard"></a>
+
 [![Paper](https://img.shields.io/badge/Paper-arXiv-red.svg)](http://arxiv.org/abs/2601.07206)
 [![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Dataset-yellow.svg)](https://huggingface.co/datasets/NPULH/LLMRouterBench)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)

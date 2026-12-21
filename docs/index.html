@@ -466,11 +466,10 @@ nav .on:after{display:none}
 .hero-copy{max-width:620px;padding-bottom:30px;pointer-events:auto}
 #hero .hero-title{font-family:-apple-system,BlinkMacSystemFont,"Inter","Helvetica Neue",Arial,sans-serif;font-size:clamp(2.8rem,5.2vw,4.6rem);font-weight:800;letter-spacing:-.045em;line-height:1.02;color:#0f1a2e;margin-top:0}
 .hero-title span{color:#2854dc}
-.hero-sub{font-size:clamp(1.06rem,1.45vw,1.26rem);color:#26354f;margin-top:16px;font-weight:560;letter-spacing:-.01em}
-.hero-lede{color:#5b687d;margin-top:10px;max-width:540px;line-height:1.7;font-size:.98rem}
-.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
-.hero-primary{height:44px;padding:0 20px;border-radius:8px;background:#2854dc;color:#fff;font-weight:600;font-size:.93rem;box-shadow:0 1px 2px #1529531a,0 6px 16px #2854dc26}
-.hero-primary:hover{color:#fff;background:#1d46c8}
+.hero-sub{font-size:clamp(1.06rem,1.4vw,1.22rem);color:#3a475c;margin-top:18px;font-weight:500;line-height:1.55;letter-spacing:-.005em;max-width:560px}
+.hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:32px}
+.hero-primary{height:54px;padding:0 28px;margin-right:6px;border-radius:10px;background:#2854dc;color:#fff;font-weight:650;font-size:1.06rem;letter-spacing:-.005em;box-shadow:0 1px 2px #1529531f,0 10px 24px #2854dc40;transition:background-color .14s,box-shadow .14s,transform .14s}
+.hero-primary:hover{color:#fff;background:#1d46c8;box-shadow:0 1px 2px #1529531f,0 14px 30px #2854dc4d;transform:translateY(-1px)}
 .hero-ghost{height:44px;padding:0 16px;border-radius:8px;border:1px solid #dde2ea;background:#fff;color:#1e2b45;font-size:.92rem;font-weight:550;box-shadow:0 1px 2px #15295308}
 .hero-ghost:hover{color:var(--blue);border-color:#bfccec}
 .hero-ghost .ico{color:#5b687d}
@@ -496,11 +495,10 @@ nav .on:after{display:none}
 }
 @media(max-width:710px){
   #hero{min-height:0}
-  .hero-lede{display:none}
   #hero .hero-title{font-size:clamp(2.2rem,10.6vw,2.7rem)}
   .hero-sub{font-size:1rem;margin-top:10px}
   .hero-cta{margin-top:20px;gap:8px}
-  .hero-primary{height:40px;padding:0 14px;font-size:.88rem}
+  .hero-primary{height:46px;padding:0 20px;font-size:.96rem;margin-right:0}
   .hero-ghost{height:40px;padding:0 11px;font-size:.84rem}
   .hero-stats{margin-top:22px;padding-top:14px;flex-wrap:nowrap}
   .hero-stats>div{padding:0 9px}
@@ -664,6 +662,12 @@ footer{margin-top:0}
 .join{color:var(--blue);background:#f5f8ff;border-color:#cbd8f6;gap:7px}
 .join:hover{color:var(--blue);background:#eaf0ff;border-color:#a9bdf0}
 @media(max-width:710px){.board-intro{flex-direction:column;align-items:flex-start;gap:12px}}
+/* Beta tag on the joining guide, plus a contact note. */
+.beta{display:inline-flex;align-items:center;font:650 .66rem/1 -apple-system,BlinkMacSystemFont,"Inter",Arial,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#8a5a00;background:#fff4d9;border:1px solid #f0d99c;padding:3px 7px;border-radius:99px}
+.heading h2 .beta{margin-left:10px;vertical-align:.35em}
+.guide-beta{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:.84rem;color:#5b687d;line-height:1.55}
+.guide-beta a{display:inline;color:var(--blue)}
+.guide-beta a:hover{text-decoration:underline}
 </style>
 </head>
 <body data-page="board">
@@ -3193,7 +3197,7 @@ function banner() {
     heroSection();
     $("masthead").innerHTML=`<div class="wrap intro board-intro">
       <h1>${t("LLM Routing Leaderboard","大语言模型路由排行榜")}</h1>
-      <button class="bordered join" data-act="guide">${icon("book",16)}${t("How to join the leaderboard","如何加入排行榜")}${icon("next",14)}</button>
+      <button class="bordered join" data-act="guide">${icon("book",16)}${t("How to join the leaderboard","如何加入排行榜")}<span class="beta">Beta</span>${icon("next",14)}</button>
     </div>`;
   }
   $("citation").innerHTML=citeSection();
@@ -3368,10 +3372,9 @@ function heroSection(){
     <div class="wrap hero-inner">
       <div class="hero-copy">
         <h1 class="hero-title">LLM<span>Router</span>Bench</h1>
-        <p class="hero-sub">${t("A Massive Benchmark and Unified Framework for LLM Routing","大规模大语言模型路由基准与统一框架")}</p>
-        <p class="hero-lede">${t("LLM routing assigns each query to the most suitable model from a pool of candidates. LLMRouterBench evaluates routers in two settings: performance-oriented routing and performance–cost trade-off routing.","大语言模型路由为每个查询从多个候选模型中选出最合适的一个。LLMRouterBench 在两种设定下评测路由方法：面向性能的路由，以及性能与成本权衡的路由。")}</p>
+        <p class="hero-sub">${t("LLM routing assigns each query to the most suitable model from a pool of candidates.","大语言模型路由为每个查询从多个候选模型中选出最合适的一个。")}</p>
         <div class="hero-cta">
-          <button class="hero-primary" data-act="toBoard">${t("Explore the leaderboard","查看排行榜")}${icon("down",16)}</button>
+          <button class="hero-primary" data-act="toBoard">${t("Explore the leaderboard","查看排行榜")}${icon("down",18)}</button>
           ${link(data.paper,t("Paper","论文"),"paper","hero-ghost")}${link(dataset,t("Dataset","数据集"),"dataset","hero-ghost")}<button class="hero-ghost" data-act="cite">${icon("book",17)}${t("Cite","引用")}</button>
         </div>
         <dl class="hero-stats">${stats.map(([v,l])=>`<div><dt>${v}</dt><dd>${l}</dd></div>`).join("")}</dl>
@@ -3844,7 +3847,7 @@ function downloadsDialog(){
 }
 
 function guideDialog(track){
-  modal(t("How to join the leaderboard","如何加入排行榜"),`<div class="guide-steps">
+  modal(t("How to join the leaderboard","如何加入排行榜")+'<span class="beta">Beta</span>',`<div class="guide-steps">
     <ol>
       <li>${t("Open your router project in a coding agent, such as <b>Codex</b> or <b>Claude Code</b>.","用编程 Agent 打开你的路由器项目，例如 <b>Codex</b> 或 <b>Claude Code</b>。")}</li>
       <li>${t("Copy the instructions below and give them to the agent. It runs the benchmark and prepares <code>submission.zip</code>.","复制下方指令交给 Agent，由它完成评测并生成 <code>submission.zip</code>。")}</li>
@@ -3853,6 +3856,7 @@ function guideDialog(track){
     </ol>
     <button id="copyGuide" class="primary" type="button">${icon("copy")}${t("Copy instructions","复制评测指令")}</button>
     <div id="guideNotice" role="status"></div>
+    <p class="guide-beta">${t('This submission process is in beta. If you run into any problems, please email <a href="mailto:lihao4@pjlab.org.cn">lihao4@pjlab.org.cn</a>.','提交流程目前处于 Beta 阶段。使用中如有问题，欢迎发邮件至 <a href="mailto:lihao4@pjlab.org.cn">lihao4@pjlab.org.cn</a>。')}</p>
   </div>`);
   const btn=$("copyGuide"), notice=$("guideNotice");
   const prompt=agentTask(track);
